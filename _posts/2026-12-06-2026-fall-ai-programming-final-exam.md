@@ -9,6 +9,10 @@ description: "2026 Fall AI-Programming Final Exam"
 
 {% raw %}
 <style>
+:root { --exam-heading-color: #2563eb }
+html[data-theme="dark"] { --exam-heading-color: #60a5fa }
+.post-header .post-title,
+.post-content h2 { color: var(--exam-heading-color) }
 .post-content .exam-inline-heading { font-size: 1.2em }
 .post-content .exam-formula { overflow-x: auto; padding: .5em 0; margin: .5em 0 }
 </style>
