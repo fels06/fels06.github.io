@@ -4,3755 +4,1148 @@ title: "2026 Fall AI-Programming Final Exam"
 date: 2026-12-06 00:00:00 +0900
 categories: [AI Programming]
 permalink: /2026-fall-ai-programming-final-exam/
-description: "AI 프로그래밍 기말 지식 지도 · 6개 주제 · 66개 개념 · 원문 39쪽"
+description: "2026 Fall AI-Programming Final Exam"
 ---
 
 {% raw %}
-# 지식 지도
+<style>
+.post-content .exam-inline-heading { font-size: 1.2em }
+.post-content .exam-formula { overflow-x: auto; padding: .5em 0; margin: .5em 0 }
+.post-content figure { margin: 1em 0 }
+.post-content figure img { margin: 0; padding: 0 }
+</style>
 
-AI Atlas · AI 프로그래밍 / 기말 학습 지도
+## LeNet-5
 
-6개 주제 · 66개 개념 · 원문 39쪽
+<p><strong>Local receptive fields</strong> 가까운 spatial pattern 파악</p>
 
-강의 노트
+<p><strong>Shared learnable filters</strong> 하나의 커널을 이미지 전체에 sliding하므로 공유</p>
 
-## AI 프로그래밍 기말
+## AlexNet
 
-[원문 39쪽](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=1)
+<p>5 ConV + 3 FC 당시 기준 DeepCNN</p>
 
-### 주제별 개념 분포
+<p>ReLU activation -&gt; No Gradient Vanishing</p>
 
-총 66개
+<p>Live-training data augmentation(Random Crop, Flip, RGB Jitter)</p>
 
-### 주제별 탐색
+<p>CUDA code for GPU 가속</p>
 
-- [CNN &amp; 비디오](#chapter-1) · CNN & VIDEO · 8개
-- [NLP &amp; 시퀀스](#chapter-2) · SEQUENCE MODELS · 8개
-- [Transformer &amp; LLM](#chapter-3) · LANGUAGE MODELS · 14개
-- [ViT &amp; 자기지도학습](#chapter-4) · VISUAL REPRESENTATION · 10개
-- [멀티모달 &amp; VLM](#chapter-5) · VISION–LANGUAGE · 5개
-- [생성 모델](#chapter-6) · GENERATIVE MODELS · 21개
+## ZFNet
 
-### 연결해서 읽기
+<p><strong>DeConvNet</strong> CNN feature를 시각화해서 확인 -&gt; 특정 뉴런이 활성화될 때 입력 이미지의 어떤 부분이 영향을 주었는지 역추적 -&gt; 모델 구조 문제점 파악 후 개선 가능</p>
 
-깊은 모델은 기울기를 어떻게 보존할까?
+<p><strong>First-layer</strong> (11x11-&gt;) 7x7 filter (4-&gt;) 2 stride</p>
 
-[RNN Gradient Flow](#concept-gradient) · [ResNet](#concept-resnet) · [LSTM](#concept-lstm) · [Transformer](#concept-transformer)
+## VGGNet
 
-[수식 모아보기](#formula-index) · [비교표 모아보기](#table-index)
+<p><strong>Small Filters, Deeper Networks</strong> Lower Params But 동일한 Receptive Field</p>
 
-<a id="chapter-1"></a>
+<p>5x5 Filter -&gt; 25 Params VS 3x3 Filters 2 -&gt; 9x2 Params</p>
 
-## CNN &amp; 비디오
+<p>Each Conv have ReLU -&gt; Nonlinearity ↑</p>
 
-CNN & VIDEO
+## GoogLeNet
 
-합성곱 · 수용 영역 · 잔차 연결
+<p><strong>Inception Module</strong> OneLayer-MultiFilter (Parallel) 여러 스케일의 정보를 한 번에 추출</p>
 
-원문 1–2쪽 · 8개 개념
+<p><strong>1x1 Conv</strong> Channel Mixing + Dimensionality Reduction 연산량↓메모리 절약, 성능 유지</p>
 
-- [LeNet-5](#concept-lenet) · 국소 수용 영역과 가중치 공유 · p. 1
-- [AlexNet](#concept-alex) · 깊은 CNN의 학습 · p. 1
-- [ZFNet](#concept-zf) · 활성화에서 입력으로 역추적 · p. 1
-- [VGGNet](#concept-vgg) · 작은 필터를 쌓는 이유 · p. 1
-- [GoogLeNet](#concept-inception) · 병렬 다중 스케일 Inception · p. 1
-- [ResNet](#concept-resnet) · 잔차와 항등 지름길 · p. 1
-- [EfficientNet](#concept-efficient) · 깊이·너비·해상도의 균형 · p. 2
-- [3D Convolution](#concept-conv3) · 시간까지 포함한 수용 영역 · p. 2
+## ResNet
 
-<a id="concept-lenet"></a>
+<p><strong>Residual</strong> Layer를 통과한 H(x) 대신 차이인 F(x) 학습</p>
 
-### LeNet-5
+<p><strong>Identity(Skip) Connection</strong> 추가된 층이 필요없다면 F(x) = 0 학습</p>
 
-#### 국소 수용 영역과 가중치 공유
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>H</mi><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo stretchy="false">)</mo></mrow><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="bold">x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>F</mi><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo stretchy="false">)</mo></mrow><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="bold">x</mi></mrow></mfrac><mo>+</mo><mi mathvariant="bold">I</mi></mrow><annotation encoding="application/x-tex">\frac{\partial H(\mathbf{x})}{\partial\mathbf{x}}=\frac{\partial F(\mathbf{x})}{\partial\mathbf{x}}+\mathbf{I}</annotation></semantics></math></span></div>
 
-원문 [p. 1](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=1)
+<p>H(x) = F(x) + x 이므로 역전파시 Vanishing Gradient 없음</p>
 
-국소 수용 영역(local receptive field)을 통해 가까운 픽셀의 공간 패턴을 읽는다. 학습 가능한 한 필터를 이미지 전체에 슬라이딩해 같은 특징을 서로 다른 위치에서 검출한다.
+<p>shape(F(x)) = shape(x), 만약 차원이 다르면 1x1 Conv Projection Shortcut 사용</p>
 
-##### 특징 추출
+## EfficientNet
 
-입력 영상  
-↓  
-국소 영역  
-↓  
-공유 필터 합성곱  
-↓  
-특징 맵
+<p>Deeper, Wider, Higher-Resolution</p>
 
-##### 강의 원문 대조 · 1개 구간
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><msup><mrow><mi>&#x1D6FC;</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msup></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>w</mi><mo>=</mo><msup><mrow><mi>&#x1D6FD;</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msup></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>r</mi><mo>=</mo><msup><mrow><mi>&#x1D6FE;</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msup></math> 를 통해 균형있게 조정</p>
 
-![원문 1쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p01-82-167.png)
+## 3D Convolution
 
-[p. 1 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=1)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-02.png" alt="2쪽 그림" loading="lazy" style="width:506px;max-width:100%;height:auto"></figure>
 
-##### 연결 탐색
+<p>무슨 행동인지 예측하는 task -&gt; 왜 일어나는지, 다음에는 뭐가 일어날지 이해하는 task</p>
 
-###### 파생된 다음 개념
+## NLP
 
-- [AlexNet](#concept-alex) · 진화 계보 · 공유 필터에서 깊은 CNN으로
-- [3D Convolution](#concept-conv3) · 진화 계보 · 공간 필터를 시간 축으로 확장
+<p><strong>Past Hand-crafted Rules</strong> 언어학자/엔지니어가 규칙 설계</p>
 
-<a id="concept-alex"></a>
+<p><strong>Pattern Matching</strong> if-then-else</p>
 
-### AlexNet
+<p><strong>Current</strong> Models learn from Data (RNN -&gt; LSTM -&gt; Transformers)</p>
 
-#### 깊은 CNN의 학습
+## Text Vectorization
 
-원문 [p. 1](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=1)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-03.png" alt="2쪽 그림" loading="lazy" style="width:276px;max-width:100%;height:auto"></figure>
 
-5개 합성곱층과 3개 완전연결층을 GPU의 CUDA 코드로 학습한다. 양의 입력에서 기울기 1인 ReLU는 포화 활성화보다 기울기 전달에 유리하다.
+<p>소문자 변환, 특수문자 제거, 공백 정리</p>
 
-훈련 중 무작위 자르기(Random Crop), 좌우 반전(Flip), RGB Jitter를 적용해 같은 이미지에서 다양한 학습 예시를 만든다.
+<p>[PAD] Padding [UNK] Vocabulary에 없는 단어</p>
 
-##### 분류
+<p>[EOS] EndOfSequence [BOS] BeginOfSequence</p>
 
-실시간 데이터 증강  
-↓  
-5 Conv + ReLU  
-↓  
-3 FC  
-↓  
-클래스 예측
+<p>의미론적으로 비슷한 것은 가까운 위치에 배치</p>
 
-##### 강의 원문 대조 · 1개 구간
+## Sequence Model
 
-![원문 1쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p01-167-304.png)
+<p>Token Embedding은 순서/문맥 표현X -&gt; RNN같은 거 붙여서 문맥 추론</p>
 
-[p. 1 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=1)
+<p>Text외에도 Audio, Video, TimeSeries, Action</p>
 
-##### 연결 탐색
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-04.png" alt="3쪽 그림" loading="lazy" style="width:572px;max-width:100%;height:auto"></figure>
 
-###### 연결된 이전 개념
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-05.png" alt="3쪽 그림" loading="lazy" style="width:563px;max-width:100%;height:auto"></figure>
 
-- [LeNet-5](#concept-lenet) · 진화 계보 · 공유 필터에서 깊은 CNN으로
+<p><strong class="exam-inline-heading">Many-to-One</strong> f() = tanh</p>
 
-###### 파생된 다음 개념
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-06.png" alt="3쪽 그림" loading="lazy" style="width:572px;max-width:100%;height:auto"></figure>
 
-- [ZFNet](#concept-zf) · 진화 계보 · 첫 층의 특징 시각화
+<p><strong>Long-Term Dependency Problem</strong> h3 에서는 h0에 weight가 계속 곱해져 적은 영향</p>
 
-<a id="concept-zf"></a>
+<p>값이 1보다 크면 발산, 작으면 0에 수렴(가장 과거의 입력 정보 유지 힘듦)</p>
 
-### ZFNet
+<p><strong class="exam-inline-heading">Many-to-Many</strong> One-hot label과 Cross-Entropy Loss</p>
 
-#### 활성화에서 입력으로 역추적
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-07.png" alt="3쪽 그림" loading="lazy" style="width:589px;max-width:100%;height:auto"></figure>
 
-원문 [p. 1](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=1)
+<p><strong class="exam-inline-heading">One-to-Many</strong> Generation Model/Encoder-Decoder</p>
 
-DeConvNet으로 특정 뉴런을 활성화한 입력 위치와 패턴을 시각화한다. 첫 층이 세밀한 정보를 놓치는 현상을 관찰한 뒤 필터와 보폭을 줄인다.
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-08.png" alt="4쪽 그림" loading="lazy" style="width:486px;max-width:100%;height:auto"></figure>
 
-##### 구조 개선
+<p>Outputs are generated autoregressively</p>
 
-특징 활성화 선택  
-↓  
-입력 공간으로 역투영  
-↓  
-첫 층 11×11 → 7×7  
-↓  
-stride 4 → 2
+<p><strong>Teacher Forcing</strong> 학습 시에 이전 데이터를 모델이 예측한 단어가 아닌 정답으로</p>
 
-##### 강의 원문 대조 · 1개 구간
+<p>Decoder는 매 시점마다 예측 후 Loss 계산/학습</p>
 
-![원문 1쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p01-304-404.png)
+<p>[EOS] or maximum lenght까지 계속 예측</p>
 
-[p. 1 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=1)
+<p><strong>Beam Search</strong> 초기값을 잘못 예측하면 이후에도 영향이 있음</p>
 
-##### 연결 탐색
+<p>-&gt; (상위 K개의 후보)모든 단어에 대한 확률을 곱해 전체 문장 확률이 높은 것을 선택</p>
 
-###### 연결된 이전 개념
+## RNN Gradient Flow
 
-- [AlexNet](#concept-alex) · 진화 계보 · 첫 층의 특징 시각화
+### ❖ Recurrent State Update
 
-###### 파생된 다음 개념
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="bold">h</mi><mi>t</mi></msub><mo>=</mo><mi>tanh</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><msub><mi mathvariant="bold">h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi mathvariant="bold">W</mi><mrow><mi>x</mi><mi>h</mi></mrow></msub><msub><mi mathvariant="bold">x</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{h}_t=\tanh(\mathbf{W}_{hh}\mathbf{h}_{t-1}+\mathbf{W}_{xh}\mathbf{x}_t)</annotation></semantics></math></span></div>
 
-- [VGGNet](#concept-vgg) · 진화 계보 · 작은 필터를 쌓아 깊이 확장
+### ❖ Local Jacobian
 
-<a id="concept-vgg"></a>
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mi>t</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>=</mo><mi mathvariant="normal">diag</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><msup><mrow><mi>tanh</mi><mo>⁡</mo></mrow><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><msub><mi mathvariant="bold">h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi mathvariant="bold">W</mi><mrow><mi>x</mi><mi>h</mi></mrow></msub><msub><mi mathvariant="bold">x</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo fence="true">)</mo></mrow><msub><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\frac{\partial\mathbf{h}_t}{\partial\mathbf{h}_{t-1}}=\operatorname{diag}\!\left(\tanh^{\prime}(\mathbf{W}_{hh}\mathbf{h}_{t-1}+\mathbf{W}_{xh}\mathbf{x}_t)\right)\mathbf{W}_{hh}</annotation></semantics></math></span></div>
 
-### VGGNet
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mi>t</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>=</mo><mi mathvariant="normal">diag</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msubsup><mi mathvariant="bold">h</mi><mi>t</mi><mn>2</mn></msubsup><mo stretchy="false">)</mo><msub><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><mspace width="2em"/><msubsup><mi mathvariant="bold">h</mi><mi>t</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi mathvariant="bold">h</mi><mi>t</mi></msub><mo>⊙</mo><msub><mi mathvariant="bold">h</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\frac{\partial\mathbf{h}_t}{\partial\mathbf{h}_{t-1}}=\operatorname{diag}(1-\mathbf{h}_t^2)\mathbf{W}_{hh}\qquad \mathbf{h}_t^2=\mathbf{h}_t\odot\mathbf{h}_t</annotation></semantics></math></span></div>
 
-#### 작은 필터를 쌓는 이유
+### ❖ Transpose of Local Jacobian
 
-원문 [p. 1](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=1)
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mi>t</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo fence="true">)</mo></mrow><mi mathvariant="normal">⊤</mi></msup><mo>=</mo><msubsup><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow><mi mathvariant="normal">⊤</mi></msubsup><mi mathvariant="normal">diag</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msubsup><mi mathvariant="bold">h</mi><mi>t</mi><mn>2</mn></msubsup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\left(\frac{\partial\mathbf{h}_t}{\partial\mathbf{h}_{t-1}}\right)^\top=\mathbf{W}_{hh}^{\top}\operatorname{diag}(1-\mathbf{h}_t^2)</annotation></semantics></math></span></div>
 
-stride 1로 3×3 필터를 두 번 쌓으면 5×5 수용 영역을 얻는다. 입력·중간·출력 채널 수가 같고 bias를 제외할 때 작은 필터의 매개변수가 더 적다. 매 층 뒤 ReLU를 넣으므로 비선형 변환도 늘어난다.
+<p>대각행렬은 transpose 동일</p>
 
-<a id="vgg-2"></a>
+<p>● Backprop repeatedly multiplies the same weight <math><msubsup><mi mathvariant="bold">W</mi><mi>hh</mi><mo>⊤</mo></msubsup></math> at every step.</p>
 
-##### 필터 가중치 수
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="script">L</mi><mi>t</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>=</mo><msubsup><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow><mi mathvariant="normal">⊤</mi></msubsup><mi mathvariant="normal">diag</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msubsup><mi mathvariant="bold">h</mi><mi>t</mi><mn>2</mn></msubsup><mo stretchy="false">)</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="script">L</mi><mi>t</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mi>t</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\partial\mathcal{L}_t}{\partial\mathbf{h}_{t-1}}=\mathbf{W}_{hh}^{\top}\operatorname{diag}(1-\mathbf{h}_t^2)\frac{\partial\mathcal{L}_t}{\partial\mathbf{h}_t}</annotation></semantics></math></span></div>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>25</mn><msup><mi>C</mi><mn>2</mn></msup><mspace width="1em"/><mtext>vs.</mtext><mspace width="1em"/><mn>2</mn><mo stretchy="false">(</mo><msup><mn>3</mn><mn>2</mn></msup><msup><mi>C</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>=</mo><mn>18</mn><msup><mi>C</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">25C^2\quad\text{vs.}\quad 2(3^2C^2)=18C^2</annotation></semantics></math></span></div>
+<p>● Gradient contribution through an early time step:</p>
 
-<a id="vgg-3"></a>
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="script">L</mi><mi>t</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="script">L</mi><mi>t</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mi>t</mi></msub></mrow></mfrac><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mi>t</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>⋯</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mn>2</mn></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mn>1</mn></msub></mrow></mfrac><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mn>1</mn></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\partial\mathcal{L}_t}{\partial\mathbf{W}_{hh}}=\frac{\partial\mathcal{L}_t}{\partial\mathbf{h}_t}\frac{\partial\mathbf{h}_t}{\partial\mathbf{h}_{t-1}}\cdots\frac{\partial\mathbf{h}_2}{\partial\mathbf{h}_1}\frac{\partial\mathbf{h}_1}{\partial\mathbf{W}_{hh}}</annotation></semantics></math></span></div>
 
-| 구조 | 수용 영역 | 채널 쌍당 가중치 | ReLU |
-| --- | --- | --- | --- |
-| 5×5 한 층 | 5×5 | 25 | 1회 |
-| 3×3 두 층 | 5×5 | 18 | 2회 |
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="script">L</mi><mi>t</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub></mrow></mfrac><mo>=</mo><mrow><mo fence="true">[</mo><mi mathvariant="normal">diag</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msubsup><mi mathvariant="bold">h</mi><mn>1</mn><mn>2</mn></msubsup><mo stretchy="false">)</mo><mrow><mo fence="true">(</mo><msubsup><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow><mi mathvariant="normal">⊤</mi></msubsup><mi mathvariant="normal">diag</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msubsup><mi mathvariant="bold">h</mi><mn>2</mn><mn>2</mn></msubsup><mo stretchy="false">)</mo><mo fence="true">)</mo></mrow><mo>⋯</mo><mrow><mo fence="true">(</mo><msubsup><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow><mi mathvariant="normal">⊤</mi></msubsup><mi mathvariant="normal">diag</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msubsup><mi mathvariant="bold">h</mi><mi>t</mi><mn>2</mn></msubsup><mo stretchy="false">)</mo><mo fence="true">)</mo></mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="script">L</mi><mi>t</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">h</mi><mi>t</mi></msub></mrow></mfrac><mo fence="true">]</mo></mrow><msubsup><mi mathvariant="bold">h</mi><mn>0</mn><mi mathvariant="normal">⊤</mi></msubsup></mrow><annotation encoding="application/x-tex">\frac{\partial\mathcal{L}_t}{\partial\mathbf{W}_{hh}}=\left[\operatorname{diag}(1-\mathbf{h}_1^2)\left(\mathbf{W}_{hh}^{\top}\operatorname{diag}(1-\mathbf{h}_2^2)\right)\cdots\left(\mathbf{W}_{hh}^{\top}\operatorname{diag}(1-\mathbf{h}_t^2)\right)\frac{\partial\mathcal{L}_t}{\partial\mathbf{h}_t}\right]\mathbf{h}_0^\top</annotation></semantics></math></span></div>
 
-##### 강의 원문 대조 · 1개 구간
+### ❖ Gradient Contributions Across Time
 
-![원문 1쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p01-404-512.png)
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">∥</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="script">L</mi><mi>t</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub></mrow></mfrac><mo fence="true">∥</mo></mrow><mo>≤</mo><mi>C</mi><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>t</mi></munderover><mo stretchy="false">∥</mo><msub><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><msup><mo stretchy="false">∥</mo><mrow><mi>t</mi><mo>−</mo><mi>k</mi></mrow></msup><mo>=</mo><mi>C</mi><mfrac><mrow><mn>1</mn><mo>−</mo><mo stretchy="false">∥</mo><msub><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><msup><mo stretchy="false">∥</mo><mi>t</mi></msup></mrow><mrow><mn>1</mn><mo>−</mo><mo stretchy="false">∥</mo><msub><mi mathvariant="bold">W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><mo stretchy="false">∥</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\left\lVert\frac{\partial\mathcal{L}_t}{\partial\mathbf{W}_{hh}}\right\rVert\le C\sum_{k=1}^t\lVert\mathbf{W}_{hh}\rVert^{t-k}=C\frac{1-\lVert\mathbf{W}_{hh}\rVert^t}{1-\lVert\mathbf{W}_{hh}\rVert}</annotation></semantics></math></span></div>
 
-[p. 1 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=1)
+<p>● Earlier contributions pass through more repeated multiplications.</p>
 
-##### 연결 탐색
+<p>Long-term Dependency와 동일하게 Weight가 1보다 크면 explode, 작으면 vanish</p>
 
-###### 연결된 이전 개념
+## LSTM (Long Short-Term Memory)
 
-- [ZFNet](#concept-zf) · 진화 계보 · 작은 필터를 쌓아 깊이 확장
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-12.png" alt="5쪽 그림" loading="lazy" style="width:522px;max-width:100%;height:auto"></figure>
 
-###### 파생된 다음 개념
+### Forget Gate
 
-- [GoogLeNet](#concept-inception) · 진화 계보 · 여러 수용 영역을 병렬 결합
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-13.png" alt="5쪽 그림" loading="lazy" style="width:647px;max-width:100%;height:auto"></figure>
 
-<a id="concept-inception"></a>
+### Input Gate
 
-### GoogLeNet
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-14.png" alt="5쪽 그림" loading="lazy" style="width:657px;max-width:100%;height:auto"></figure>
 
-#### 병렬 다중 스케일 Inception
+### Output Gate
 
-원문 [p. 1](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=1)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-15.png" alt="5쪽 그림" loading="lazy" style="width:633px;max-width:100%;height:auto"></figure>
 
-한 모듈이 서로 다른 크기의 필터와 풀링을 병렬 적용한다. 경로별 특징을 채널 축으로 이어 붙여 국소 패턴과 넓은 패턴을 함께 보존한다. 큰 합성곱 앞의 1×1 Conv는 같은 위치의 채널을 혼합하고 채널 수를 줄여 연산량과 메모리를 절약한다.
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtable columnspacing="0em"><mtr><mtd columnalign="right"><msub><mrow><mi>&#x1D41F;</mi></mrow><mrow><mi>t</mi></mrow></msub></mtd><mtd columnalign="left"><mo>=</mo><mi>&#x1D70E;</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D414;</mi></mrow><mrow><mi>f</mi></mrow></msub><msub><mrow><mi>&#x1D421;</mi></mrow><mrow><mi>t</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D416;</mi></mrow><mrow><mi>f</mi></mrow></msub><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D41B;</mi></mrow><mrow><mi>f</mi></mrow></msub><mo>)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><msub><mrow><mi>&#x1D422;</mi></mrow><mrow><mi>t</mi></mrow></msub></mtd><mtd columnalign="left"><mo>=</mo><mi>&#x1D70E;</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D414;</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>&#x1D421;</mi></mrow><mrow><mi>t</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D416;</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D41B;</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><msub><mrow><mi>&#x1D428;</mi></mrow><mrow><mi>t</mi></mrow></msub></mtd><mtd columnalign="left"><mo>=</mo><mi>&#x1D70E;</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D414;</mi></mrow><mrow><mi>o</mi></mrow></msub><msub><mrow><mi>&#x1D421;</mi></mrow><mrow><mi>t</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D416;</mi></mrow><mrow><mi>o</mi></mrow></msub><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D41B;</mi></mrow><mrow><mi>o</mi></mrow></msub><mo>)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><msub><mrow><mi>&#x1D41C;</mi></mrow><mrow><mi>t</mi></mrow></msub></mtd><mtd columnalign="left"><mo>=</mo><msub><mrow><mi>&#x1D41F;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo largeop="false">&#x2299;</mo><msub><mrow><mi>&#x1D41C;</mi></mrow><mrow><mi>t</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D422;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo largeop="false">&#x2299;</mo><mrow intent=":function"><mi>tanh</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D414;</mi></mrow><mrow><mi>c</mi></mrow></msub><msub><mrow><mi>&#x1D421;</mi></mrow><mrow><mi>t</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D416;</mi></mrow><mrow><mi>c</mi></mrow></msub><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D41B;</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>)</mo></mrow></mrow></mtd></mtr><mtr><mtd columnalign="right"><msub><mrow><mi>&#x1D421;</mi></mrow><mrow><mi>t</mi></mrow></msub></mtd><mtd columnalign="left"><mo>=</mo><msub><mrow><mi>&#x1D428;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo largeop="false">&#x2299;</mo><mrow intent=":function"><mi>tanh</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D41C;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>)</mo></mrow></mrow></mtd></mtr></mtable></math></div>
 
-##### 병렬 분기
+## Why a single RNN is Not Ideal
 
-입력 특징 맵  
-↓  
-1×1 ∥ 1×1→3×3 ∥ 1×1→5×5 ∥ Pool→1×1  
-↓  
-채널 축 Concat
+<p><strong>Role1(Encoding) </strong>입력 문장 읽고 이해<strong> / Role2(Decoding) </strong>출력 문장 생성</p>
 
-##### 강의 원문 대조 · 1개 구간
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-16.png" alt="6쪽 그림" loading="lazy" style="width:719px;max-width:100%;height:auto"></figure>
 
-![원문 1쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p01-512-593.png)
+<p><strong>Encoder</strong> 각 hidden state는 현재까지 읽은 입력 요약(마지막은 문장 전체 요약)</p>
 
-[p. 1 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=1)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-17.png" alt="6쪽 그림" loading="lazy" style="width:764px;max-width:100%;height:auto"></figure>
 
-##### 연결 탐색
+<p><strong>Decoder</strong> Encoder의 최종 output을 input으로 / 시작 [BOS] token / autoregressive 생성</p>
 
-###### 연결된 이전 개념
+<p>현재 출력이 다음 출력에 영향 / [EOS] token에서 종료 / 학습할 때 Teacher forcing</p>
 
-- [VGGNet](#concept-vgg) · 진화 계보 · 여러 수용 영역을 병렬 결합
+## Attention
 
-###### 파생된 다음 개념
+<p><strong>Motivation</strong> Seq2Seq에서는 문장을 하나의 vector로 압축 -&gt; Information Bottleneck</p>
 
-- [ResNet](#concept-resnet) · 진화 계보 · 잔차 연결로 깊은 층 학습
+<p>Earlier Inputs Are Forgotten</p>
 
-<a id="concept-resnet"></a>
+<p><strong>Key Idea</strong> Encoder의 모든 hidden state를 참조</p>
 
-### ResNet
+<p><strong>Query</strong> 입력 문장 중 어떤 단어를 참조해야 하는지</p>
 
-#### 잔차와 항등 지름길
+<p><strong>Key</strong> query를 무엇과 비교할 것인지</p>
 
-원문 [p. 1](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=1)
+<p><strong>Value</strong> key와 대응되는 정보</p>
 
-층이 출력 전체 H(x)를 새로 만들도록 하는 대신, 입력에서 바뀔 부분 F(x)를 학습한다. 추가 변환이 필요 없는 층은 F(x)=0으로 항등 사상을 구현할 수 있다. 역전파에서 항등 경로가 미분의 곱을 우회한다.
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-18.png" alt="7쪽 그림" loading="lazy" style="width:677px;max-width:100%;height:auto"></figure>
 
-<a id="resnet-2"></a>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-19.png" alt="7쪽 그림" loading="lazy" style="width:689px;max-width:100%;height:auto"></figure>
 
-##### 잔차 학습
+## Transformers
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>x</mi><mo separator="true">,</mo><mspace width="2em"/><mi>H</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">F(x)=H(x)-x,\qquad H(x)=F(x)+x</annotation></semantics></math></span></div>
+<p><strong>Remove Recurrence</strong> 순차적이 아닌 모든 token을 동시에 처리(Decoder는 순차적)</p>
 
-<a id="resnet-3"></a>
+<p><strong>Self-Attention</strong> Encoder에서 각 단어가 문장 내 모든 단어를 참조</p>
 
-##### 항등 경로의 미분
+<p><strong>Masked Self-Attention</strong> Decoder에서 이전 단어만 참조(미래 단어는 Mask)</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>H</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>F</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>x</mi></mrow></mfrac><mo>+</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">\frac{\partial H}{\partial x}=\frac{\partial F}{\partial x}+I</annotation></semantics></math></span></div>
+<p><strong>Cross-Attention</strong> Decoder Query는 Encoder Output 참조</p>
 
-##### 두 경로의 합
+<p><strong>Positional Encoding</strong> 정보가 동시에 들어가므로 위치 정보를 임베딩에 더함</p>
 
-입력 x  
-↓  
-잔차 F(x) ∥ 지름길 x  
-↓  
-원소별 덧셈  
-↓  
-출력 H(x)
+### How Queries, Keys, and Values Are Computed
 
-공간 크기와 채널 수가 맞아야 두 경로를 더할 수 있다. 차원이 바뀌면 1×1 합성곱으로 투영하며 필요에 따라 stride도 맞춘다.
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-20.png" alt="8쪽 그림" loading="lazy" style="width:281px;max-width:100%;height:auto"></figure>
 
-<a id="resnet-6"></a>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-21.png" alt="8쪽 그림" loading="lazy" style="width:328px;max-width:100%;height:auto"></figure>
 
-##### Projection shortcut
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="bold">a</mi><mn>1</mn></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><mi mathvariant="normal">Softmax</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mfrac><mrow><msub><mi mathvariant="bold">q</mi><mn>1</mn></msub><msubsup><mi mathvariant="bold">k</mi><mi>i</mi><mi mathvariant="normal">⊤</mi></msubsup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac><mo fence="true">)</mo></mrow><msub><mi mathvariant="bold">v</mi><mi>i</mi></msub><mo>=</mo><mn>0.95</mn><msub><mi mathvariant="bold">v</mi><mn>1</mn></msub><mo>+</mo><mn>0.02</mn><msub><mi mathvariant="bold">v</mi><mn>2</mn></msub><mo>+</mo><mn>0.03</mn><msub><mi mathvariant="bold">v</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\mathbf{a}_1=\sum_{i=1}^{3}\operatorname{Softmax}\!\left(\frac{\mathbf{q}_1\mathbf{k}_i^\top}{\sqrt{d_k}}\right)\mathbf{v}_i=0.95\mathbf{v}_1+0.02\mathbf{v}_2+0.03\mathbf{v}_3</annotation></semantics></math></span></div>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>W</mi><mi>s</mi></msub><mi>x</mi></mrow><annotation encoding="application/x-tex">H(x)=F(x)+W_s x</annotation></semantics></math></span></div>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-23.png" alt="8쪽 그림" loading="lazy" style="width:474px;max-width:100%;height:auto"></figure>
 
-##### 강의 원문 대조 · 1개 구간
+<p>Block이 쌓일수록 Global한 의미</p>
 
-![원문 1쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p01-593-778.png)
+### Transformer Encoder Applications
 
-[p. 1 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=1)
+<p><strong>Sentence Embedding</strong> 각 hidden 값을 하나로 합침(보통 Mean Pooling)</p>
 
-##### 연결 탐색
+<p>Classification([CLS] token활용 Sequence-level Prediction) or Regression(Token-level Prediciton)에 활용 / [PAD] token으로 input의 문장 길이 고정</p>
 
-###### 연결된 이전 개념
+### Transformer Encoder Architecture
 
-- [GoogLeNet](#concept-inception) · 진화 계보 · 잔차 연결로 깊은 층 학습
-- [RNN Gradient Flow](#concept-gradient) · 문제 → 해결 · 깊이 축의 기울기 소실 → 항등 지름길
+<p><strong>Input Emedding</strong> 모든 token은 같은 크기의 vector(Trainable or Fixed)</p>
 
-###### 파생된 다음 개념
+<p><strong>Multi-Head</strong> 각 Head를 병렬로, 다른 관점으로(하나는 문법, 하나는 의미 이런식)</p>
 
-- [EfficientNet](#concept-efficient) · 진화 계보 · 깊이·너비·해상도 균형
+<p><strong>Combine Multi-Head</strong> 그냥 Concat함</p>
 
-###### 공유 기법
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-24.png" alt="9쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
-- [FFN &amp; LayerNorm](#concept-ffn) · 공유 기법 · 잔차 연결
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-25.png" alt="9쪽 그림" loading="lazy" style="width:653px;max-width:100%;height:auto"></figure>
 
-<a id="concept-efficient"></a>
+### Attention Variations
 
-### EfficientNet
+<p><strong>Full</strong> 모든 query key를 확인하므로 n x n</p>
 
-#### 깊이·너비·해상도의 균형
+<p><strong>Sparse</strong> Local to Global -&gt; n or nlogn</p>
 
-원문 [p. 2](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=2)
+<p><strong>Linear</strong> 계산 순서를 바꿈 -&gt; n</p>
 
-연산 예산을 늘릴 때 층 수만 키우면 다른 축이 병목이 된다. Compound Scaling은 하나의 계수 φ로 네트워크 깊이 d, 채널 너비 w, 입력 해상도 r을 함께 조정한다.
+### Feed-Forward Layer
 
-<a id="efficient-2"></a>
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>FFN</mtext><mrow intent=":fenced"><mo>(</mo><msub><mover accent="true"><mrow><mi>&#x1D421;</mi></mrow><mo>~</mo></mover><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow><mo>=</mo><mtext>ReLU</mtext><mrow intent=":fenced"><mo>(</mo><msub><mover accent="true"><mrow><mi>&#x1D421;</mi></mrow><mo>~</mo></mover><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>&#x1D416;</mi></mrow><mn>1</mn></msub><mo>+</mo><msub><mrow><mi>&#x1D41B;</mi></mrow><mn>1</mn></msub><mo>)</mo></mrow><msub><mrow><mi>&#x1D416;</mi></mrow><mn>2</mn></msub><mo>+</mo><msub><mrow><mi>&#x1D41B;</mi></mrow><mn>2</mn></msub></math></div>
 
-##### 복합 스케일링
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-26.png" alt="9쪽 그림" loading="lazy" style="width:347px;max-width:100%;height:auto"></figure>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo>=</mo><msup><mi>α</mi><mi>ϕ</mi></msup><mo separator="true">,</mo><mspace width="1em"/><mi>w</mi><mo>=</mo><msup><mi>β</mi><mi>ϕ</mi></msup><mo separator="true">,</mo><mspace width="1em"/><mi>r</mi><mo>=</mo><msup><mi>γ</mi><mi>ϕ</mi></msup></mrow><annotation encoding="application/x-tex">d=\alpha^\phi,\quad w=\beta^\phi,\quad r=\gamma^\phi</annotation></semantics></math></span></div>
+<p><strong>No Cross-token Mixing(Position-wise)</strong> 각 token은 독립적으로(동일한 Weight)</p>
 
-##### 강의 원문 대조 · 1개 구간
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x1D407;</mi><mo>=</mo><mtext>LayerNorm</mtext><mrow intent=":fenced"><mo>(</mo><mover accent="true"><mrow><mi>&#x1D407;</mi></mrow><mo>~</mo></mover><mo>+</mo><mtext>FFN</mtext><mrow intent=":fenced"><mo>(</mo><mover accent="true"><mrow><mi>&#x1D407;</mi></mrow><mo>~</mo></mover><mo>)</mo></mrow><mo>)</mo></mrow></math></div>
 
-![원문 2쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p02-82-165.png)
+<p>No Gradient Vanishing -&gt; Deeper Network / Stable Training</p>
 
-[p. 2 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=2)
+### Multiple Encoder Blocks
 
-##### 연결 탐색
+<p>Deeper layers, Richers contextual information</p>
 
-###### 연결된 이전 개념
+<p>Next Block Uses Previous Output -&gt; Representation Refinement</p>
 
-- [ResNet](#concept-resnet) · 진화 계보 · 깊이·너비·해상도 균형
+<p>Same Sequence Length</p>
 
-<a id="concept-conv3"></a>
-
-### 3D Convolution
-
-#### 시간까지 포함한 수용 영역
-
-원문 [p. 2](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=2)
-
-RGB 비디오에서 시간·높이·너비 세 축으로 커널을 이동한다. 입력 채널 3개를 모두 합산하는 커널 하나가 출력 채널 하나를 만든다. stride 1, padding 0인 예에서 시간은 5−3+1=3, 공간은 각각 32−3+1=30이다.
-
-##### 비디오 텐서 · T × H × W × C
-
-5×32×32×3 입력  
-↓  
-3×3×3×3 필터 4개  
-↓  
-3×30×30×4 출력
-
-행동을 분류하는 데서 출발해 사건이 왜 일어나는지, 다음에 무엇이 일어날지 추론하는 비디오 이해의 입력 표현으로 쓸 수 있다.
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 2쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p02-165-358.png)
-
-[p. 2 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=2)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [LeNet-5](#concept-lenet) · 진화 계보 · 공간 필터를 시간 축으로 확장
-
-<a id="chapter-2"></a>
-
-## NLP &amp; 시퀀스
-
-SEQUENCE MODELS
-
-토큰 임베딩 · RNN · LSTM
-
-원문 2–6쪽 · 8개 개념
-
-- [NLP 패러다임](#concept-nlp) · 규칙에서 데이터 학습으로 · p. 2
-- [Text Vectorization](#concept-vector) · 문자열을 임베딩으로 · p. 2
-- [Sequence Model](#concept-seq) · 입력과 출력의 네 가지 대응 · p. 3
-- [RNN](#concept-rnn) · 시간에 걸쳐 공유되는 은닉 상태 · p. 3–4
-- [RNN Gradient Flow](#concept-gradient) · 장기 의존성과 기울기 소실·폭발 · p. 3–4
-- [Teacher Forcing](#concept-teacher) · 학습 입력과 추론 입력의 차이 · p. 4, 6, 12
-- [LSTM](#concept-lstm) · 세 게이트로 읽고 쓰는 기억 · p. 5–6
-- [Seq2Seq](#concept-seq2seq) · 고정 길이 문맥 벡터의 병목 · p. 6–7
-
-<a id="concept-nlp"></a>
-
-### NLP 패러다임
-
-#### 규칙에서 데이터 학습으로
-
-원문 [p. 2](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=2)
-
-과거에는 언어학자와 엔지니어가 if–then–else 규칙을 직접 설계해 패턴을 매칭했다. 데이터 기반 모델은 예시에서 표현과 예측 함수를 학습한다.
-
-##### 문맥 처리의 변화
-
-Hand-crafted Rules  
-↓  
-Pattern Matching  
-↓  
-RNN  
-↓  
-LSTM  
-↓  
-Transformer
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 2쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p02-358-466.png)
-
-[p. 2 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=2)
-
-##### 연결 탐색
-
-###### 파생된 다음 개념
-
-- [Text Vectorization](#concept-vector) · 진화 계보 · 규칙에서 토큰 표현 학습으로
-
-<a id="concept-vector"></a>
-
-### Text Vectorization
-
-#### 문자열을 임베딩으로
-
-원문 [p. 2](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=2)
-
-“Cary Grant is an American actor.”를 소문자로 바꾸고 특수문자와 공백을 정리한다. 토큰별 정수 ID는 어휘표의 위치이며 수의 크기에 의미적 순서가 있는 것은 아니다.
-
-##### 5단계
-
-① 표준화 · cary grant is an american actor  
-↓  
-② 토큰화 · cary / grant / is / an / american / actor  
-↓  
-③ 인덱싱 · 1, 2, 3, 4, 5, 6  
-↓  
-④ 원-핫 · ID 위치만 1  
-↓  
-⑤ 임베딩 · 정수 ID로 행 조회
-
-그림의 3차원 벡터는 차례로 (0.1,0.3,−0.2), (0.5,−0.1,0.2), (−0.1,0.7,0.2), (0.1,0.2,0.4), (0.3,−0.1,0.1), (0.6,0.2,0.1)이다. 학습된 공간에서는 의미가 비슷한 토큰이 가까워질 수 있다. 고정된 단어별 조회만으로 순서와 문맥은 구별하기 어렵다.
-
-<a id="vector-4"></a>
-
-| 특수 토큰 | 쓰임 |
-| --- | --- |
-| \[PAD\] | 배치 길이를 맞추는 빈 위치 |
-| \[UNK\] | 어휘표에 없는 토큰 |
-| \[BOS\] | 시퀀스 시작 |
-| \[EOS\] | 시퀀스 종료 |
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 2쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p02-466-778.png)
-
-[p. 2 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=2)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [NLP 패러다임](#concept-nlp) · 진화 계보 · 규칙에서 토큰 표현 학습으로
-
-###### 파생된 다음 개념
-
-- [Sequence Model](#concept-seq) · 진화 계보 · 벡터에 순서 도입
-
-<a id="concept-seq"></a>
-
-### Sequence Model
-
-#### 입력과 출력의 네 가지 대응
-
-원문 [p. 3](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=3)
-
-텍스트·오디오·비디오·시계열·행동 데이터는 순서가 의미를 가진다. 같은 임베딩도 앞선 입력에 따라 다른 은닉 상태로 읽힌다.
-
-<a id="seq-2"></a>
-
-| 대응 | 입력 → 출력 | 강의 예시 |
-| --- | --- | --- |
-| One-to-One | 1 → 1 | 이미지 분류 |
-| Many-to-One | 시퀀스 → 1 | 문장 분류 |
-| One-to-Many | 1 → 시퀀스 | 이미지 캡셔닝 |
-| Many-to-Many | 시퀀스 → 시퀀스 | 위치별 다음 토큰 예측 |
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 3쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p03-82-287.png)
-
-[p. 3 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=3)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Text Vectorization](#concept-vector) · 진화 계보 · 벡터에 순서 도입
-
-###### 파생된 다음 개념
-
-- [RNN](#concept-rnn) · 진화 계보 · 상태를 시간에 걸쳐 전달
-
-<a id="concept-rnn"></a>
-
-### RNN
-
-#### 시간에 걸쳐 공유되는 은닉 상태
-
-원문 [p. 3](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=3)
-
-Feedforward는 현재 입력만 본다. 순환 신경망은 같은 가중치로 직전 상태와 현재 입력을 결합한다. 문장 분류는 마지막 상태를, 다음 토큰 예측은 매 위치의 상태를 읽는다.
-
-<a id="rnn-2"></a>
-
-##### Feedforward와 recurrent
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>W</mi><mrow><mi>x</mi><mi>h</mi></mrow></msub><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>W</mi><mrow><mi>x</mi><mi>h</mi></mrow></msub><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_t=f(W_{xh}x_t),\qquad h_t=f(W_{xh}x_t+W_{hh}h_{t-1})</annotation></semantics></math></span></div>
-
-<a id="rnn-3"></a>
-
-##### 출력 헤드
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>W</mi><mrow><mi>h</mi><mi>y</mi></mrow></msub><msub><mi>h</mi><mi>T</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>t</mi></msub><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>W</mi><mrow><mi>h</mi><mi>y</mi></mrow></msub><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat y=g(W_{hy}h_T),\qquad \hat y_t=g(W_{hy}h_t)</annotation></semantics></math></span></div>
-
-<a id="rnn-4"></a>
-
-| 출력 함수 g | 용도 |
-| --- | --- |
-| softmax | 다중 클래스 확률 |
-| sigmoid | 이진 분류 확률 |
-| identity | 연속값 회귀 |
-
-##### Many-to-Many
-
-I → love 예측  
-↓  
-love → this 예측  
-↓  
-this → class 예측  
-↓  
-각 위치의 원-핫 정답과 교차 엔트로피
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 3쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p03-287-778.png)
-
-[p. 3 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=3)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Sequence Model](#concept-seq) · 진화 계보 · 상태를 시간에 걸쳐 전달
-
-###### 파생된 다음 개념
-
-- [LSTM](#concept-lstm) · 진화 계보 · 게이트로 긴 기억 보존
-- [RNN Gradient Flow](#concept-gradient) · 진화 계보 · 시간 축 오차 역전파
-
-<a id="concept-gradient"></a>
-
-### RNN Gradient Flow
-
-#### 장기 의존성과 기울기 소실·폭발
-
-원문 [p. 3](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=3) · [p. 4](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=4)
-
-tanh 순환에서 여러 시점을 거슬러 올라가면 같은 순환 가중치와 활성화 미분이 반복해서 곱해진다. 오래된 입력일수록 곱셈 경로가 길다. 반복되는 야코비안의 크기와 방향에 따라 신호가 줄거나 커지며, tanh 포화도 소실에 기여한다.
-
-<a id="gradient-2"></a>
-
-##### 상태 갱신
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><mi>tanh</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>W</mi><mrow><mi>x</mi><mi>h</mi></mrow></msub><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_t=\tanh(W_{hh}h_{t-1}+W_{xh}x_t)</annotation></semantics></math></span></div>
-
-<a id="gradient-3"></a>
-
-##### 국소 야코비안
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>J</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi>h</mi><mi>t</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>=</mo><mi mathvariant="normal">diag</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>h</mi><mi>t</mi><mn>2</mn></msubsup><mo stretchy="false">)</mo><msub><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><mo separator="true">,</mo><mspace width="1em"/><msubsup><mi>h</mi><mi>t</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>h</mi><mi>t</mi></msub><mo>⊙</mo><msub><mi>h</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">J_t=\frac{\partial h_t}{\partial h_{t-1}}=\operatorname{diag}(1-h_t^2)W_{hh},\quad h_t^2=h_t\odot h_t</annotation></semantics></math></span></div>
-
-<a id="gradient-4"></a>
-
-##### 전치와 역전파
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">∇</mi><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></msub><msub><mi>L</mi><mi>t</mi></msub><mo>=</mo><msubsup><mi>J</mi><mi>t</mi><mi mathvariant="normal">⊤</mi></msubsup><msub><mi mathvariant="normal">∇</mi><msub><mi>h</mi><mi>t</mi></msub></msub><msub><mi>L</mi><mi>t</mi></msub><mo>=</mo><msubsup><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow><mi mathvariant="normal">⊤</mi></msubsup><mi mathvariant="normal">diag</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>h</mi><mi>t</mi><mn>2</mn></msubsup><mo stretchy="false">)</mo><msub><mi mathvariant="normal">∇</mi><msub><mi>h</mi><mi>t</mi></msub></msub><msub><mi>L</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\nabla_{h_{t-1}} L_t=J_t^\top\nabla_{h_t}L_t=W_{hh}^\top\operatorname{diag}(1-h_t^2)\nabla_{h_t}L_t</annotation></semantics></math></span></div>
-
-<a id="gradient-5"></a>
-
-##### 초기 시점의 기여
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mrow><msub><mi mathvariant="normal">∇</mi><msub><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub></msub><msub><mi>L</mi><mi>t</mi></msub><mo fence="true">∣</mo></mrow><mn>1</mn></msub><mo>=</mo><mrow><mo fence="true">[</mo><msub><mi>D</mi><mn>1</mn></msub><msubsup><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow><mi mathvariant="normal">⊤</mi></msubsup><msub><mi>D</mi><mn>2</mn></msub><mo>⋯</mo><msubsup><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow><mi mathvariant="normal">⊤</mi></msubsup><msub><mi>D</mi><mi>t</mi></msub><msub><mi mathvariant="normal">∇</mi><msub><mi>h</mi><mi>t</mi></msub></msub><msub><mi>L</mi><mi>t</mi></msub><mo fence="true">]</mo></mrow><msubsup><mi>h</mi><mn>0</mn><mi mathvariant="normal">⊤</mi></msubsup><mo separator="true">,</mo><mspace width="1em"/><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><mi mathvariant="normal">diag</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\left.\nabla_{W_{hh}}L_t\right|_{1}=\left[D_1W_{hh}^{\top}D_2\cdots W_{hh}^{\top}D_t\nabla_{h_t}L_t\right]h_0^\top,\quad D_i=\operatorname{diag}(1-h_i^2)</annotation></semantics></math></span></div>
-
-<a id="gradient-6"></a>
-
-##### 누적 크기의 상계
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi mathvariant="normal">∇</mi><msub><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub></msub><msub><mi>L</mi><mi>t</mi></msub><mi mathvariant="normal">∥</mi><mo>≤</mo><mi>C</mi><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>t</mi></munderover><msup><mi>a</mi><mrow><mi>t</mi><mo>−</mo><mi>k</mi></mrow></msup><mo>=</mo><mi>C</mi><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>a</mi><mi>t</mi></msup></mrow><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"/><mi>a</mi><mo>=</mo><mi mathvariant="normal">∥</mi><msub><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><mi mathvariant="normal">∥</mi><mo mathvariant="normal">≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\|\nabla_{W_{hh}} L_t\|\le C\sum_{k=1}^{t}a^{t-k}=C\frac{1-a^t}{1-a},\quad a=\|W_{hh}\|\ne1</annotation></semantics></math></span></div>
-
-a=1이면 합은 t이다. a&gt;1은 폭발 가능성을 뜻한다. ResNet은 깊이 축에 지름길을, LSTM은 시간 축에 셀 경로를 만들며 Self-Attention은 먼 위치를 직접 연결한다.
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 3쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p03-550-610.png)
-
-[p. 3 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=3)
-
-![원문 4쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p04-401-778.png)
-
-[p. 4 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=4)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [RNN](#concept-rnn) · 진화 계보 · 시간 축 오차 역전파
-
-###### 파생된 다음 개념
-
-- [ResNet](#concept-resnet) · 문제 → 해결 · 깊이 축의 기울기 소실 → 항등 지름길
-- [LSTM](#concept-lstm) · 문제 → 해결 · 장기 의존성 → 셀 상태의 덧셈 경로
-- [Transformer](#concept-transformer) · 문제 → 해결 · 긴 순환 경로 → 위치 간 직접 어텐션
-
-<a id="concept-teacher"></a>
-
-### Teacher Forcing
-
-#### 학습 입력과 추론 입력의 차이
-
-원문 [p. 4](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=4) · [p. 6](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=6) · [p. 12](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=12)
-
-자기회귀 모델의 현재 출력은 이전 토큰에 조건을 둔다. 학습 중에는 정답 시퀀스를 오른쪽으로 한 칸 옮겨 입력하고 매 위치의 예측과 정답으로 손실을 계산한다. 추론에서는 모델이 실제 선택한 토큰이 다음 입력이 되어 초기 오차가 이어질 수 있다.
-
-##### 학습
-
-\[BOS\]와 정답 접두사  
-↓  
-다음 단어 분포  
-↓  
-정답과 교차 엔트로피  
-↓  
-위치별 손실 합산
-
-##### 생성
-
-\[BOS\]  
-↓  
-다음 토큰 선택  
-↓  
-임베딩해 재입력  
-↓  
-\[EOS\] 또는 최대 길이
-
-##### 강의 원문 대조 · 3개 구간
-
-![원문 4쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p04-82-401.png)
-
-[p. 4 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=4)
-
-![원문 6쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p06-369-550.png)
-
-[p. 6 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=6)
-
-![원문 12쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p12-83-317.png)
-
-[p. 12 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=12)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Seq2Seq](#concept-seq2seq) · 진화 계보 · 이전 정답 토큰 입력
-
-###### 파생된 다음 개념
-
-- [Autoregressive Decoding](#concept-decoding) · 진화 계보 · 추론 시 직접 다음 토큰 선택
-
-###### 공유 기법
-
-- [Transformer Prior](#concept-vqstage) · 공유 기법 · 정답 접두사로 다음 토큰 학습
-
-<a id="concept-lstm"></a>
-
-### LSTM
-
-#### 세 게이트로 읽고 쓰는 기억
-
-원문 [p. 5](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=5) · [p. 6](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=6)
-
-##### 셀 상태와 게이트의 신호 흐름
-
-![셀 상태와 게이트의 신호 흐름](/assets/2026-fall-ai-programming-final-exam/lstm.svg)
-
-장기 기억 c와 단기 은닉 상태 h를 분리한다. 이전 셀에 forget gate를 곱하고 새로운 후보를 input gate로 조절해 더한다. ⊙는 원소별 곱이다.
-
-<a id="lstm-2"></a>
-
-##### ① Forget · 1에 가까우면 보존
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>t</mi></msub><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><msub><mi>U</mi><mi>f</mi></msub><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>W</mi><mi>f</mi></msub><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>b</mi><mi>f</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f_t=\sigma(U_fh_{t-1}+W_fx_t+b_f)</annotation></semantics></math></span></div>
-
-<a id="lstm-3"></a>
-
-##### ② Input · 1에 가까우면 기록
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>i</mi><mi>t</mi></msub><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><msub><mi>U</mi><mi>i</mi></msub><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>W</mi><mi>i</mi></msub><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">i_t=\sigma(U_ih_{t-1}+W_ix_t+b_i)</annotation></semantics></math></span></div>
-
-<a id="lstm-4"></a>
-
-##### ③ Output · 1에 가까우면 노출
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>o</mi><mi>t</mi></msub><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><msub><mi>U</mi><mi>o</mi></msub><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>W</mi><mi>o</mi></msub><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>b</mi><mi>o</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">o_t=\sigma(U_oh_{t-1}+W_ox_t+b_o)</annotation></semantics></math></span></div>
-
-<a id="lstm-5"></a>
-
-##### ④ 셀 상태 갱신
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>c</mi><mi>t</mi></msub><mo>=</mo><msub><mi>f</mi><mi>t</mi></msub><mo>⊙</mo><msub><mi>c</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>i</mi><mi>t</mi></msub><mo>⊙</mo><mi>tanh</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>U</mi><mi>c</mi></msub><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>W</mi><mi>c</mi></msub><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>b</mi><mi>c</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c_t=f_t\odot c_{t-1}+i_t\odot\tanh(U_ch_{t-1}+W_cx_t+b_c)</annotation></semantics></math></span></div>
-
-<a id="lstm-6"></a>
-
-##### ⑤ 은닉 상태 읽기
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><msub><mi>o</mi><mi>t</mi></msub><mo>⊙</mo><mi>tanh</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>c</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_t=o_t\odot\tanh(c_t)</annotation></semantics></math></span></div>
-
-##### 장기 기억 경로
-
-이전 c  
-↓  
-forget × c ∥ input × 후보  
-↓  
-두 경로 더하기  
-↓  
-새 c
-
-##### 단기 출력 경로
-
-새 c  
-↓  
-tanh  
-↓  
-output gate로 선택  
-↓  
-새 h
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 5쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p05-82-778.png)
-
-[p. 5 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=5)
-
-![원문 6쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p06-80-163.png)
-
-[p. 6 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=6)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [RNN](#concept-rnn) · 진화 계보 · 게이트로 긴 기억 보존
-- [RNN Gradient Flow](#concept-gradient) · 문제 → 해결 · 장기 의존성 → 셀 상태의 덧셈 경로
-
-###### 파생된 다음 개념
-
-- [Seq2Seq](#concept-seq2seq) · 진화 계보 · 입력과 출력의 역할 분리
-
-<a id="concept-seq2seq"></a>
-
-### Seq2Seq
-
-#### 고정 길이 문맥 벡터의 병목
-
-원문 [p. 6](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=6)
-
-입력을 읽고 요약하는 인코더와 출력 문장을 쓰는 디코더의 역할을 분리한다. 0으로 시작한 인코더가 “keep learning until you succeed”를 순서대로 읽으면 마지막 상태가 전체 문맥 벡터다. 긴 문장의 세부 정보가 한 벡터에 몰린다.
-
-##### Encoder → Decoder
-
-h₀ = 0  
-↓  
-토큰별 h₁ … h₅  
-↓  
-최종 hT → 초기 s₀  
-↓  
-\[BOS\]  
-↓  
-출력 토큰 임베딩 재입력  
-↓  
-\[EOS\]
-
-그림에서 분포 \[0.10, 0.75, 0.08, 0.07\]에서 선택한 토큰은 \[0,1,0,0\]이고 임베딩은 \[1.27,−0.74,1.09\]이다. 훈련에는 정답 토큰을 쓴다.
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 6쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p06-163-552.png)
-
-[p. 6 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=6)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [LSTM](#concept-lstm) · 진화 계보 · 입력과 출력의 역할 분리
-
-###### 파생된 다음 개념
-
-- [Attention](#concept-attention) · 진화 계보 · 출력마다 입력에 재접근
-- [Teacher Forcing](#concept-teacher) · 진화 계보 · 이전 정답 토큰 입력
-- [Attention](#concept-attention) · 문제 → 해결 · 고정 문맥 벡터 병목 → 전체 상태 참조
-
-<a id="chapter-3"></a>
-
-## Transformer &amp; LLM
-
-LANGUAGE MODELS
-
-Attention · 디코딩 · 미세조정
-
-원문 6–14쪽 · 14개 개념
-
-- [Attention](#concept-attention) · 매 출력 시점에 입력을 다시 읽기 · p. 6–7
-- [Transformer](#concept-transformer) · 순환을 대체하는 세 가지 어텐션 · p. 7–12
-- [Scaled Dot-Product](#concept-qkv) · Q·K·V 행렬의 차원 추적 · p. 7–9
-- [Multi-Head Attention](#concept-multi) · 서로 다른 투영을 병렬 학습 · p. 9
-- [FFN &amp; LayerNorm](#concept-ffn) · 문맥을 섞은 뒤 위치별 변환 · p. 8–11
-- [Positional Encoding](#concept-pos) · 토큰 순서를 표현하는 방법 · p. 7, 10
-- [Encoder 응용](#concept-encuse) · 토큰 표현에서 문장 표현으로 · p. 8, 10
-- [Autoregressive Decoding](#concept-decoding) · 확률을 다음 토큰으로 바꾸기 · p. 4, 11–13
-- [Decoder-only &amp; KV cache](#concept-decoder) · 접두사 조건과 인과 마스크 · p. 11–13
-- [BERT](#concept-bert) · 양방향 문맥으로 빈칸 복원 · p. 13
-- [GPT](#concept-gpt) · 접두사로 다음 토큰 예측 · p. 12–13
-- [LLM Fine-Tuning](#concept-tuning) · 전체 미세조정·선호 학습·PEFT · p. 13–14
-- [LoRA](#concept-lora) · 가중치 변화의 저랭크 분해 · p. 14
-- [Adapter Tuning](#concept-adapter) · 잔차 경로의 병목 모듈 · p. 14
-
-<a id="concept-attention"></a>
-
-### Attention
-
-#### 매 출력 시점에 입력을 다시 읽기
-
-원문 [p. 6](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=6) · [p. 7](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=7)
-
-Seq2Seq의 정보 병목을 줄이기 위해 디코더가 모든 인코더 은닉 상태에 접근한다. Query는 지금 필요한 정보, Key는 비교할 표지, Value는 그 위치에서 가져올 정보다.
-
-<a id="attention-2"></a>
-
-##### 정합 점수
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mrow><mi>t</mi><mi>i</mi></mrow></msub><mo>=</mo><mi mathvariant="normal">score</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>q</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>k</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">e_{ti}=\operatorname{score}(q_t,k_i)</annotation></semantics></math></span></div>
-
-<a id="attention-3"></a>
-
-##### 가중치와 문맥
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>α</mi><mrow><mi>t</mi><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>e</mi><mrow><mi>t</mi><mi>i</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><mi>j</mi></munder><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>e</mi><mrow><mi>t</mi><mi>j</mi></mrow></msub><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>a</mi><mi>t</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mrow><mi>t</mi><mi>i</mi></mrow></msub><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_{ti}=\frac{\exp(e_{ti})}{\sum_j\exp(e_{tj})},\qquad a_t=\sum_i\alpha_{ti}v_i</annotation></semantics></math></span></div>
-
-##### 번역 예시
-
-stay / with / me → K,V  
-↓  
-이전 디코더 상태 → Q  
-↓  
-각 단어의 점수 → softmax  
-↓  
-가중합 aₜ  
-↓  
-이전 단어와 aₜ → 다음 상태
-
-첫 시점에는 s₁=g(s₀,\[BOS; a₁\]). “내 / 곁에 / 있어”를 생성할 때마다 입력 세 위치의 가중치가 바뀐다.
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 6쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p06-552-778.png)
-
-[p. 6 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=6)
-
-![원문 7쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p07-80-510.png)
-
-[p. 7 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=7)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Seq2Seq](#concept-seq2seq) · 진화 계보 · 출력마다 입력에 재접근
-- [Seq2Seq](#concept-seq2seq) · 문제 → 해결 · 고정 문맥 벡터 병목 → 전체 상태 참조
-
-###### 파생된 다음 개념
-
-- [Transformer](#concept-transformer) · 진화 계보 · 어텐션 중심 구조
-
-###### 공유 기법
-
-- [Craiyon](#concept-craiyon) · 공유 기법 · Encoder–Decoder cross-attention
-
-<a id="concept-transformer"></a>
-
-### Transformer
-
-#### 순환을 대체하는 세 가지 어텐션
-
-원문 [p. 7](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=7) · [p. 11](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=11)
-
-인코더는 순환 없이 모든 입력 위치를 병렬 처리한다. 디코더 학습도 causal mask와 정답 입력으로 병렬화할 수 있다. 생성된 토큰을 다시 넣는 추론은 순차적이다. 위치 정보를 임베딩에 더해 순서를 구별한다.
-
-<a id="transformer-2"></a>
-
-| 연산 | Query | Key / Value | 참조 가능 위치 |
-| --- | --- | --- | --- |
-| Encoder self-attention | 입력 | 같은 입력 | 유효한 입력 전체 |
-| Decoder masked self-attention | 출력 접두사 | 같은 접두사 | 현재와 과거 |
-| Decoder cross-attention | 디코더 상태 | 최종 인코더 상태 | 패딩을 제외한 입력 전체 |
-
-##### Encoder
-
-토큰 + 위치  
-↓  
-Multi-Head Self-Attention  
-↓  
-Add &amp; Norm  
-↓  
-FFN  
-↓  
-Add &amp; Norm  
-↓  
-다음 블록
-
-##### Decoder
-
-한 칸 이동한 출력  
-↓  
-Masked Self-Attention  
-↓  
-Cross-Attention  
-↓  
-FFN  
-↓  
-어휘 로짓
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 7쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p07-510-778.png)
-
-[p. 7 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=7)
-
-![원문 11쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p11-249-438.png)
-
-[p. 11 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=11)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Attention](#concept-attention) · 진화 계보 · 어텐션 중심 구조
-- [RNN Gradient Flow](#concept-gradient) · 문제 → 해결 · 긴 순환 경로 → 위치 간 직접 어텐션
-
-###### 파생된 다음 개념
-
-- [Scaled Dot-Product](#concept-qkv) · 진화 계보 · 문맥 결합을 행렬로 계산
-- [Decoder-only &amp; KV cache](#concept-decoder) · 진화 계보 · 인과 디코더 활용
-- [BERT](#concept-bert) · 진화 계보 · 양방향 인코더 사전학습
-- [Positional Encoding](#concept-pos) · 진화 계보 · 토큰에 위치 부여
-- [Vision Transformer](#concept-vit) · 진화 계보 · 패치를 토큰으로 처리
-
-<a id="concept-qkv"></a>
-
-### Scaled Dot-Product
-
-#### Q·K·V 행렬의 차원 추적
-
-원문 [p. 8](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=8) · [p. 7](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=7)
-
-##### Q와 K가 가중치를 만들고 V가 값을 제공한다
-
-![Q와 K가 가중치를 만들고 V가 값을 제공한다](/assets/2026-fall-ai-programming-final-exam/qkv.svg)
-
-같은 입력 X를 서로 다른 학습 행렬로 투영한다. 각 query가 모든 key와 내적하고 √dₖ로 나눠 큰 차원에서 점수가 과도하게 커지는 현상을 줄인다. softmax는 key 축에서 합이 1이 되도록 적용한다.
-
-<a id="qkv-2"></a>
-
-##### 선형 투영
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>X</mi><msup><mi>W</mi><mi>Q</mi></msup><mo separator="true">,</mo><mspace width="1em"/><mi>K</mi><mo>=</mo><mi>X</mi><msup><mi>W</mi><mi>K</mi></msup><mo separator="true">,</mo><mspace width="1em"/><mi>V</mi><mo>=</mo><mi>X</mi><msup><mi>W</mi><mi>V</mi></msup></mrow><annotation encoding="application/x-tex">Q=XW^Q,\quad K=XW^K,\quad V=XW^V</annotation></semantics></math></span></div>
-
-<a id="qkv-3"></a>
-
-##### 차원 예시
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>X</mi><mrow><mi>n</mi><mo>×</mo><mi>m</mi></mrow></msub><msubsup><mi>W</mi><mrow><mi>m</mi><mo>×</mo><mi>p</mi></mrow><mi>Q</mi></msubsup><mo>=</mo><msub><mi>Q</mi><mrow><mi>n</mi><mo>×</mo><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">X_{n\times m}W^Q_{m\times p}=Q_{n\times p}</annotation></semantics></math></span></div>
-
-<a id="qkv-4"></a>
-
-##### Scaled dot-product attention
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mi mathvariant="normal">softmax</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi mathvariant="normal">⊤</mi></msup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac><mo>+</mo><mi>M</mi><mo fence="true">)</mo></mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">A=\operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V</annotation></semantics></math></span></div>
-
-##### 행렬 곱
-
-Q (n×dₖ) · Kᵀ (dₖ×n)  
-↓  
-점수 (n×n)  
-↓  
-스케일·마스크·행 softmax  
-↓  
-V (n×dᵥ)와 곱  
-↓  
-문맥 (n×dᵥ)
-
-<a id="qkv-6"></a>
-
-##### 3개 입력의 첫 출력
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>0.95</mn><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mn>0.02</mn><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><mn>0.03</mn><msub><mi>v</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">a_1=0.95v_1+0.02v_2+0.03v_3</annotation></semantics></math></span></div>
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 8쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p08-82-673.png)
-
-[p. 8 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=8)
-
-![원문 7쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p07-82-505.png)
-
-[p. 7 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=7)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Transformer](#concept-transformer) · 진화 계보 · 문맥 결합을 행렬로 계산
-
-###### 파생된 다음 개념
-
-- [Multi-Head Attention](#concept-multi) · 진화 계보 · 여러 투영으로 병렬화
-
-###### 공유 기법
-
-- [Vision Transformer](#concept-vit) · 공유 기법 · 패치 self-attention
-
-<a id="concept-multi"></a>
-
-### Multi-Head Attention
-
-#### 서로 다른 투영을 병렬 학습
-
-원문 [p. 9](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=9)
-
-각 head는 독립적인 Q/K/V 투영으로 문법이나 의미처럼 서로 다른 관계를 학습할 수 있다. 그림에서는 0\~7의 여덟 출력을 채널 방향으로 이어 붙인 뒤 Wᴼ로 원래 모델 폭에 투영한다. 다른 블록은 따로 학습한 가중치를 쓴다.
-
-<a id="multi-2"></a>
-
-##### 각 head
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>j</mi></msub><mo>=</mo><mi mathvariant="normal">Attn</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>X</mi><msubsup><mi>W</mi><mi>j</mi><mi>Q</mi></msubsup><mo separator="true">,</mo><mi>X</mi><msubsup><mi>W</mi><mi>j</mi><mi>K</mi></msubsup><mo separator="true">,</mo><mi>X</mi><msubsup><mi>W</mi><mi>j</mi><mi>V</mi></msubsup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Z_j=\operatorname{Attn}(XW_j^Q,XW_j^K,XW_j^V)</annotation></semantics></math></span></div>
-
-<a id="multi-3"></a>
-
-##### 출력 결합
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>=</mo><mi mathvariant="normal">Concat</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>Z</mi><mn>0</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>Z</mi><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><msup><mi>W</mi><mi>O</mi></msup></mrow><annotation encoding="application/x-tex">H=\operatorname{Concat}(Z_0,\ldots,Z_{h-1})W^O</annotation></semantics></math></span></div>
-
-<a id="multi-4"></a>
-
-| 방식 | 계산량 · 시퀀스 길이 n 기준 | 방식의 차이 |
-| --- | --- | --- |
-| Full | O(n²) | 모든 query–key 쌍 |
-| Sparse | O(n) 또는 O(n log n) | 지역·전역 연결 중 일부만 선택 |
-| Linear | O(n) · 특징 차원 고정 | 커널 특징과 곱셈 순서 변경, 정규화 방식에 따라 근사 |
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 9쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p09-82-553.png)
-
-[p. 9 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=9)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Scaled Dot-Product](#concept-qkv) · 진화 계보 · 여러 투영으로 병렬화
-
-###### 파생된 다음 개념
-
-- [FFN &amp; LayerNorm](#concept-ffn) · 진화 계보 · 토큰별 비선형 변환
-
-<a id="concept-ffn"></a>
-
-### FFN &amp; LayerNorm
-
-#### 문맥을 섞은 뒤 위치별 변환
-
-원문 [p. 9](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=9) · [p. 10](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=10) · [p. 8](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=8)
-
-어텐션은 토큰 간 정보를 섞는다. Position-wise FFN은 같은 가중치로 각 행을 독립적으로 변환한다. 잔차와 LayerNorm이 깊은 모델의 기울기 흐름과 학습 안정성을 돕는다.
-
-<a id="ffn-2"></a>
-
-##### 위치별 MLP
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mo stretchy="false">(</mo><msub><mover accent="true"><mi>h</mi><mo>~</mo></mover><mi>i</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">ReLU</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mover accent="true"><mi>h</mi><mo>~</mo></mover><mi>i</mi></msub><msub><mi>W</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy="false">)</mo><msub><mi>W</mi><mn>2</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\mathrm{FFN}(\tilde h_i)=\operatorname{ReLU}(\tilde h_iW_1+b_1)W_2+b_2</annotation></semantics></math></span></div>
-
-<a id="ffn-3"></a>
-
-##### 강의의 post-norm 표기
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>=</mo><mi mathvariant="normal">LayerNorm</mi><mo>⁡</mo><mo stretchy="false">(</mo><mover accent="true"><mi>H</mi><mo>~</mo></mover><mo>+</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mo stretchy="false">(</mo><mover accent="true"><mi>H</mi><mo>~</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H=\operatorname{LayerNorm}(\tilde H+\mathrm{FFN}(\tilde H))</annotation></semantics></math></span></div>
-
-##### 차원 보존
-
-n×m 입력  
-↓  
-W₁ (m×r)  
-↓  
-n×r 활성화  
-↓  
-W₂ (r×m)  
-↓  
-n×m 출력
-
-“the train left the station”의 다섯 위치는 블록을 쌓아도 유지된다. 다음 블록은 이전 블록의 출력을 받아 문맥 표현을 정교화한다. “dreams make everything possible”의 원-핫 토큰 tᵢ는 어휘 크기 \|V\|, 임베딩 xᵢ와 블록 출력 hᵢ는 d\_model 차원이다. 입력 임베딩은 학습하거나 고정할 수 있다.
-
-##### 강의 원문 대조 · 3개 구간
-
-![원문 9쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p09-553-778.png)
-
-[p. 9 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=9)
-
-![원문 10쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p10-80-400.png)
-
-[p. 10 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=10)
-
-![원문 8쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p08-515-670.png)
-
-[p. 8 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=8)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Multi-Head Attention](#concept-multi) · 진화 계보 · 토큰별 비선형 변환
-
-###### 파생된 다음 개념
-
-- [Encoder 응용](#concept-encuse) · 진화 계보 · 블록 출력으로 하위 과제 수행
-
-###### 공유 기법
-
-- [ResNet](#concept-resnet) · 공유 기법 · 잔차 연결
-
-<a id="concept-pos"></a>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-27.png" alt="10쪽 그림" loading="lazy" style="width:611px;max-width:100%;height:auto"></figure>
 
 ### Positional Encoding
 
-#### 토큰 순서를 표현하는 방법
+<p><strong>Why?</strong> Self-Attention은 token을 병렬 처리하므로 순서 정보가 없음</p>
 
-원문 [p. 10](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=10)
+<p>Input = Token Embedding + Positional Encoding</p>
 
-토큰 임베딩에 위치 벡터를 더한다. pos는 위치, i는 차원 쌍의 인덱스, d\_model은 임베딩 폭이다. 차원별 주파수가 달라 여러 거리 척도의 위치를 나타낸다.
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtable columnspacing="0em"><mtr><mtd columnalign="right"><mi>P</mi><mi>E</mi><mrow intent=":fenced"><mo>(</mo><mi>p</mi><mi>o</mi><mi>s</mi><mo>,</mo><mn>2</mn><mi>i</mi><mo>)</mo></mrow></mtd><mtd columnalign="left"><mo>=</mo><mrow intent=":function"><mi>sin</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><mfrac><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><msup><mn>10000</mn><mrow><mn>2</mn><mi>i</mi><mo>/</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub></mrow></msup></mfrac><mo>)</mo></mrow></mrow></mtd></mtr><mtr><mtd columnalign="right"><mi>P</mi><mi>E</mi><mrow intent=":fenced"><mo>(</mo><mi>p</mi><mi>o</mi><mi>s</mi><mo>,</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mtd><mtd columnalign="left"><mo>=</mo><mrow intent=":function"><mi>cos</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><mfrac><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><msup><mn>10000</mn><mrow><mn>2</mn><mi>i</mi><mo>/</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub></mrow></msup></mfrac><mo>)</mo></mrow></mrow></mtd></mtr></mtable></math></div>
 
-<a id="pos-2"></a>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mi>o</mi><mi>s</mi></math> token 위치 / <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>d</mi></mrow><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub></math> 단어를 표현하는 벡터 차원 크기 / <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>i</mi></math> 단어의 벡터의인덱스</p>
 
-##### 짝수 차원
+<p><strong class="exam-inline-heading">Positional Encoding VS Embedding</strong> 둘 다 위치 정보 제공</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi><mo separator="true">,</mo><mn>2</mn><mi>i</mi></mrow></msub><mo>=</mo><mi>sin</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mfrac><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><msup><mn>10000</mn><mrow><mn>2</mn><mi>i</mi><mi mathvariant="normal">/</mi><msub><mi>d</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow></msub></mrow></msup></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">PE_{pos,2i}=\sin\!\left(\frac{pos}{10000^{2i/d_{\rm model}}}\right)</annotation></semantics></math></span></div>
+<p><strong>Encoding</strong> 학습 파라미터X, 공식으로 계산 But 모든 작업에 동일한 위치 정보(최적화X)</p>
 
-<a id="pos-3"></a>
+<p><strong>Embedding</strong> 학습 파라미터O, 최적화 가능, 구현 단순 But 학습된 최대 길이 넘기기X</p>
 
-##### 홀수 차원
+### Positional Encoding Trends
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi><mo separator="true">,</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>cos</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mfrac><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><msup><mn>10000</mn><mrow><mn>2</mn><mi>i</mi><mi mathvariant="normal">/</mi><msub><mi>d</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow></msub></mrow></msup></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">PE_{pos,2i+1}=\cos\!\left(\frac{pos}{10000^{2i/d_{\rm model}}}\right)</annotation></semantics></math></span></div>
+<p><strong>Fixed</strong> Original Transformer(Sin/Cos)</p>
 
-<a id="pos-4"></a>
+<p><strong>Learnable, Relative, RoPE(Rotation), AliBi(Linear Bias) </strong></p>
 
-| 표현 | 장점 | 제약·기제 |
-| --- | --- | --- |
-| Fixed sin/cos | 추가 파라미터 없이 새 위치 계산 | 태스크별로 위치 벡터를 학습하지 않음 |
-| Learnable absolute | 구현이 간단하고 태스크에 맞춰 최적화 | 학습된 위치표의 길이 제약 |
-| Relative | 상대 거리 반영 | 위치 간 차이를 사용 |
-| RoPE | 상대 위치를 내적에 반영 | Q와 K를 위치에 따라 회전 |
-| ALiBi | 거리 편향을 직접 부여 | 어텐션 점수에 선형 편향 추가 |
+## Autoregressive Decoding
 
-##### 강의 원문 대조 · 1개 구간
+<p><strong>Generation </strong>one by one</p>
 
-![원문 10쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p10-400-778.png)
+<p><strong>Goal</strong> predict the next token</p>
 
-[p. 10 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=10)
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtable columnspacing="0em"><mtr><mtd columnalign="right"><mover accent="true"><mrow><mi>&#x1D416;</mi></mrow><mo>^</mo></mover></mtd><mtd columnalign="left"><mo>=</mo><mrow intent=":function"><munder><mi>max</mi><mrow><mi>&#x1D416;</mi></mrow></munder><mo>&#x2061;</mo><mrow><mrow intent=":nary"><munderover><mo stretchy="false">&#x220F;</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></munderover><mrow><mi>p</mi></mrow></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D432;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>&#x2223;</mo><msub><mrow><mi>&#x1D432;</mi></mrow><mn>1</mn></msub><mo>,</mo><mo>&#x22EF;</mo><mo>,</mo><msub><mrow><mi>&#x1D432;</mi></mrow><mrow><mi>t</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>&#x1D421;</mi></mrow><mn>1</mn></msub><mo>,</mo><mo>&#x22EF;</mo><mo>,</mo><msub><mrow><mi>&#x1D421;</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>;</mo><mi>&#x1D416;</mi><mo>)</mo></mrow></mrow></mrow></mtd></mtr><mtr><mtd columnalign="right"><mi>&#x2112;</mi></mtd><mtd columnalign="left"><mo>=</mo><mo>&#x2212;</mo><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></munderover><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow><mi>p</mi></mrow></mrow></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D432;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>&#x2223;</mo><msub><mrow><mi>&#x1D432;</mi></mrow><mn>1</mn></msub><mo>,</mo><mo>&#x22EF;</mo><mo>,</mo><msub><mrow><mi>&#x1D432;</mi></mrow><mrow><mi>t</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>&#x1D421;</mi></mrow><mn>1</mn></msub><mo>,</mo><mo>&#x22EF;</mo><mo>,</mo><msub><mrow><mi>&#x1D421;</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>;</mo><mi>&#x1D416;</mi><mo>)</mo></mrow></mtd></mtr></mtable></math></div>
 
-##### 연결 탐색
+### Masked Multi-Head Self-Attention
 
-###### 연결된 이전 개념
+<p><strong>Purpose</strong> Decoder는 Autoregressive하게 생성하므로 미래 단어를 보면 안됨 -&gt; Mask</p>
 
-- [Transformer](#concept-transformer) · 진화 계보 · 토큰에 위치 부여
+<p><strong>Mechanism</strong> Mask = −∞ (Softmax를 사용하면 0이 됨)</p>
 
-###### 공유 기법
+### Multi-Head Cross-Attention
 
-- [Vision Transformer](#concept-vit) · 공유 기법 · 위치 임베딩
+<p><strong>How It Works</strong> Decoder는 Encoder의 최종 hidden state에 attention 수행</p>
 
-<a id="concept-encuse"></a>
+<p>Q(Decoder hidden State) K,V(Encoder hidden State), No-Mask</p>
 
-### Encoder 응용
+<p><strong class="exam-inline-heading">Feed-Forward Layer</strong> Encoder의 FFN과 동일</p>
 
-#### 토큰 표현에서 문장 표현으로
+### Linear Head &amp; Decoding
 
-원문 [p. 8](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=8)
+<p><strong>Linear </strong>hidden state를 vocabulary 크기만큼의 logits으로 변환(No Activation)</p>
 
-\[CLS\]를 앞에 붙여 마지막 블록의 해당 상태를 시퀀스 분류에 사용한다. Mean Pooling은 유효 토큰들의 은닉 상태를 평균해 문장 벡터를 만든다. \[PAD\]는 길이를 통일하며 마스크로 어텐션과 평균에서 제외한다. 위치별 헤드로 토큰 수준 분류나 회귀도 가능하다.
+<p><strong>Weight tying</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>W</mi><mo>=</mo><msup><mrow><mi>E</mi></mrow><mrow><mi>T</mi></mrow></msup></math> Output Weight = Input Embedding Transpose</p>
 
-<a id="encuse-2"></a>
+<p><strong>Softmax</strong> logits을 확률(probability)로 변환</p>
 
-##### 마스크 평균
+<p><strong>Training</strong> Cross-entropy Loss</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>h</mi><mo>ˉ</mo></mover><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>m</mi><mi>i</mi></msub><msub><mi>h</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>m</mi><mi>i</mi></msub></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"/><msub><mi>m</mi><mi>i</mi></msub><mo>=</mo><mn mathvariant="bold">1</mn><mo stretchy="false">[</mo><msub><mi>x</mi><mi>i</mi></msub><mo mathvariant="normal">≠</mo><mtext>[PAD]</mtext><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\bar h=\frac{\sum_i m_i h_i}{\sum_i m_i},\quad m_i=\mathbf1[x_i\ne\text{[PAD]}]</annotation></semantics></math></span></div>
+<p><strong>Inference</strong> 생성할 다음 token을 logits으로부터 선택</p>
 
-##### 강의 원문 대조 · 1개 구간
+<p>Greedy(argmax), Sampling(Temperature, Top-k), Beam Search 등</p>
 
-![원문 8쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p08-673-778.png)
+<p>[EOS] or 최대 길이까지 반복</p>
 
-[p. 8 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=8)
+### Training(Encoder-Decoder)
 
-##### 연결 탐색
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-28.png" alt="12쪽 그림" loading="lazy" style="width:763px;max-width:100%;height:auto"></figure>
 
-###### 연결된 이전 개념
+### Inference(Encoder-Decoder)
 
-- [FFN &amp; LayerNorm](#concept-ffn) · 진화 계보 · 블록 출력으로 하위 과제 수행
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-29.png" alt="12쪽 그림" loading="lazy" style="width:742px;max-width:100%;height:auto"></figure>
 
-<a id="concept-decoding"></a>
+<p><strong class="exam-inline-heading">Decoder-only Transformers</strong> no cross-attention</p>
 
-### Autoregressive Decoding
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-30.png" alt="12쪽 그림" loading="lazy" style="width:739px;max-width:100%;height:auto"></figure>
 
-#### 확률을 다음 토큰으로 바꾸기
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-31.png" alt="13쪽 그림" loading="lazy" style="width:729px;max-width:100%;height:auto"></figure>
 
-원문 [p. 11](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=11) · [p. 13](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=13)
+### Next-Token Prediction  Masked Language Modeling(주변 문맥-&gt;빈칸 채우기)
 
-선형 헤드는 최종 상태를 어휘 크기의 로짓으로 바꾼다. 입력 임베딩과 출력 행렬을 공유할 수 있다. 소프트맥스로 확률을 계산하고 학습에서는 관측된 시퀀스의 우도를 최대화한다.
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-32.png" alt="13쪽 그림" loading="lazy" style="width:265px;max-width:100%;height:auto"></figure>
 
-<a id="decoding-2"></a>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-33.png" alt="13쪽 그림" loading="lazy" style="width:250px;max-width:100%;height:auto"></figure>
 
-##### 조건부 우도
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mover accent="true"><mrow><mi>&#x1D432;</mi></mrow><mo>^</mo></mover><mo>=</mo><mrow intent=":fenced"><mo>[</mo><mtable><mtr><mtd><msub><mrow><mi>y</mi></mrow><mn>1</mn></msub></mtd></mtr><mtr><mtd><mo>&#x22EE;</mo></mtd></mtr><mtr><mtd><msub><mrow><mi>y</mi></mrow><mrow><mi>n</mi></mrow></msub></mtd></mtr></mtable><mo>]</mo></mrow><mo>,</mo><mo>&#x2003;</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><mfrac><msup><mrow><mi>e</mi></mrow><mrow><msub><mrow><mi>z</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>/</mo><mi>&#x1D70F;</mi></mrow></msup><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msup><mrow><mi>e</mi></mrow><mrow><msub><mrow><mi>z</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>/</mo><mi>&#x1D70F;</mi></mrow></msup></mrow></mfrac></math></div>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>W</mi><mo>^</mo></mover><mo>=</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>W</mi></munder><munderover><mo>∏</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mi>p</mi><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>y</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo separator="true">,</mo><msub><mi>h</mi><mrow><mn>1</mn><mo>:</mo><mi>n</mi></mrow></msub><mo separator="true">;</mo><mi>W</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat W=\arg\max_W\prod_{t=1}^T p(y_t\mid y_{&lt;t},h_{1:n};W)</annotation></semantics></math></span></div>
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x1D70F;</mi><mo>&#x3E;</mo><mn>1</mn><mo>&#xA0;</mo><mi>D</mi><mi>i</mi><mi>v</mi><mi>e</mi><mi>r</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>y</mi><mo>&#xA0;</mo><mo>/</mo><mo>&#xA0;</mo><mi>&#x1D70F;</mi><mo>&#x3C;</mo><mn>1</mn><mo>&#xA0;</mo><mi>F</mi><mi>i</mi><mi>d</mi><mi>e</mi><mi>l</mi><mi>i</mi><mi>t</mi><mi>y</mi></math></div>
 
-<a id="decoding-3"></a>
+<p>High Fidelity -&gt; Deterministic Decoding / High Diversity -&gt; Stochastic Decoding</p>
 
-##### 교차 엔트로피 · NLL
+## BERT
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mo>−</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>y</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo separator="true">,</mo><msub><mi>h</mi><mrow><mn>1</mn><mo>:</mo><mi>n</mi></mrow></msub><mo separator="true">;</mo><mi>W</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal L=-\sum_{t=1}^T\log p(y_t\mid y_{&lt;t},h_{1:n};W)</annotation></semantics></math></span></div>
+### Encoder-only Transformer
 
-<a id="decoding-4"></a>
+<p><strong>Input Embedding</strong> token+segment+position(All Embedding Learnable)</p>
 
-##### Weight tying
+<p><strong>Masked Language Modeling</strong> 빈칸 채우기 잘함</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><msup><mi>E</mi><mi mathvariant="normal">⊤</mi></msup></mrow><annotation encoding="application/x-tex">W_{\rm out}=E^\top</annotation></semantics></math></span></div>
+<p><strong>Next Sentence Prediction</strong> 문장 A,B 받아서 B가 A 뒤에 오는 문장이 맞는지(이진 분류)</p>
 
-<a id="decoding-5"></a>
+<p><strong>Today </strong>이제 Contextual Word Embedding 발사대</p>
 
-##### Temperature scaling
+## LLM Fine-Tuning
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mi>k</mi></msub><mi mathvariant="normal">/</mi><mi>τ</mi><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><mi>τ</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">p_k(\tau)=\frac{\exp(z_k/\tau)}{\sum_i\exp(z_i/\tau)}</annotation></semantics></math></span></div>
+<p><strong>Full</strong> tuning all params / High computation&amp;memory cost</p>
 
-<a id="decoding-6"></a>
+<p><strong>RLHF</strong>(RL from Human Feedback) 인간 선호도로 Reward Model 학습 후 강화 학습</p>
 
-| 전략 | 선택 규칙 | 결과 |
-| --- | --- | --- |
-| Greedy | 매 시점 argmax | 결정적, 전역 최적 보장 없음 |
-| Temperature | τ&gt;1이면 평탄, 0&lt;τ&lt;1이면 뾰족 | 높을수록 다양성, 낮을수록 고확률 토큰 집중 |
-| Top-k sampling | 상위 k개만 남겨 재정규화 후 표본 추출 | 극저확률 후보 제거 |
-| Beam Search | 각 접두사를 확장해 누적 로그확률 상위 K개 유지 | 문장 단위 후보를 비교, 탐색 비용 증가 |
+<p><strong>PEFT</strong>(Parameter-Efficient Fine-tuning) 일부 작은 파라미터 집합만 학습</p>
 
-##### 강의 원문 대조 · 3개 구간
+## LoRA
 
-![원문 11쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p11-82-249.png)
+<p>기존 가중치 W + low-rank Adapter</p>
 
-[p. 11 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=11)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-34.png" alt="14쪽 그림" loading="lazy" style="width:276px;max-width:100%;height:auto"></figure>
 
-![원문 11쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p11-438-778.png)
+## Adapter tuning
 
-[p. 11 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=11)
+<p>Residual Path 안에 작은 learnable Bottleneck Adapter(4096-&gt;64-&gt;4096) 삽입</p>
 
-![원문 13쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p13-386-483.png)
+<p>이때 64가 Bottleneck Dimension이고 Adapter의 크기 결정</p>
 
-[p. 13 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=13)
+<p>기존 모델 weight는 freeze, Adapater weight만 update</p>
 
-##### 연결 탐색
+<p>추론 시에도 Adapter 계속 사용, LoRA와 달리 합치지 않음</p>
 
-###### 연결된 이전 개념
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-35.png" alt="14쪽 그림" loading="lazy" style="width:350px;max-width:100%;height:auto"></figure>
 
-- [Teacher Forcing](#concept-teacher) · 진화 계보 · 추론 시 직접 다음 토큰 선택
+## Vision Transformer
 
-<a id="concept-decoder"></a>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-36.png" alt="14쪽 그림" loading="lazy" style="width:726px;max-width:100%;height:auto"></figure>
 
-### Decoder-only &amp; KV cache
+<p><strong>Lower Inductive Bias</strong> CNN은 Locality, Translation Equivariance 가정</p>
 
-#### 접두사 조건과 인과 마스크
+<p>ViT는 이러한 가정없이 더 자유롭게 패턴 학습(이후에는 locality 추가)</p>
 
-원문 [p. 12](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=12) · [p. 13](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=13)
+<p><strong>Global Self-Attention</strong> 모든 patch를 동시에 참조 가능</p>
 
-##### 5개 출력 위치의 인과 마스크
+## Metric Learning
 
-0　−∞　−∞　−∞　−∞  
-0　0　−∞　−∞　−∞  
-0　0　0　−∞　−∞  
-0　0　0　0　−∞  
-0　0　0　0　0
+<p><strong>Goal</strong> 유사한 샘플을 Embedding space에서 가깝게 학습</p>
 
-행은 예측 위치, 열은 디코더 입력 위치다. −∞에 해당하는 softmax 가중치는 0이다.
+<p><strong>Task</strong> 샘플들 사이의 의미 있는 거리를 계산할 수 있도록 학습</p>
 
-Encoder–Decoder는 입력을 한 번 인코딩하고 디코더 각 층에서 그 출력에 별도 K/V 투영을 적용한다. Decoder-only는 입력을 같은 시퀀스의 prefix로 붙이고 causal self-attention으로 조건을 읽는다. 생성 시 층별로 지난 토큰의 K/V를 저장해 새 토큰의 Q·K·V만 계산한다. 새 Q는 캐시 전체에 어텐션하므로 캐시 메모리는 길이와 함께 증가한다.
+<p><strong>Lables</strong> Relative relationship</p>
 
-<a id="decoder-2"></a>
+<p><strong>Easy Data Collection</strong> No-need labeling / 비슷한 시각이나 장소의 사진 = positive pair</p>
 
-##### 미래 위치 차단
+<p><strong>Automatic Positive Pair Generation</strong> Fliip, mask, Color Jitter, Crop etc.</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>j</mi><mo>≤</mo><mi>i</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>j</mi><mo>&gt;</mo><mi>i</mi></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">M_{ij}=\begin{cases}0&amp;j\le i\\-\infty&amp;j&gt;i\end{cases}</annotation></semantics></math></span></div>
+### Embedding Space and Distance Metric
 
-##### 학습 예
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>Euclidean&#xA0;distance:&#xA0;</mtext><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow><mo>&#x2212;</mo><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow><mo fence="true">&#x2016;</mo></mrow></math></div>
 
-dreams make everything possible  
-↓  
-\[BOS\] 꿈은 무엇이든 가능케 해  
-↓  
-목표 · 꿈은 / 무엇이든 / 가능케 / 해 / \[EOS\]  
-↓  
-5개 교차 엔트로피의 합
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>Cosine&#xA0;distance:&#xA0;</mtext><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow><mo>&#x22C5;</mo><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow></mrow><mrow><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow><mo fence="true">&#x2016;</mo></mrow></mrow></mfrac></math></div>
 
-<a id="decoder-4"></a>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-37.png" alt="15쪽 그림" loading="lazy" style="width:536px;max-width:100%;height:auto"></figure>
 
-| 예측 대상 | 볼 수 있는 목표측 입력 | 가리는 정답 입력 |
-| --- | --- | --- |
-| y₁ | \[BOS\] | y₁\~y₄ |
-| y₂ | \[BOS\], y₁ | y₂\~y₄ |
-| y₃ | \[BOS\], y₁, y₂ | y₃\~y₄ |
-| y₄ | \[BOS\], y₁, y₂, y₃ | y₄ |
-| \[EOS\] | \[BOS\], y₁\~y₄ | 없음 |
+## Contrastive Loss: Pairwise Distance
 
-예시 추론은 “learn deeply think independently”를 조건으로 “깊이 / 배우고 / 스스로 / 생각하라 / \[EOS\]”를 차례로 선택한다. encoder–decoder는 입력·출력 어휘가 다를 수 있고, 강의의 decoder-only 예시는 하나의 어휘를 쓴다.
+<p><strong>Concept</strong> 유사한 pair는 가깝게, 다른 pair는 margin <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>&#x1D6FC;</mi></math> 이상 떨어지도록</p>
 
-##### 강의 원문 대조 · 2개 구간
+<p><strong>Labeling</strong> Positive pair = 1 / Negative Pair = 0</p>
 
-![원문 12쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p12-82-778.png)
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x2112;</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>N</mi></mrow></mfrac><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><msubsup><mrow><mi>D</mi></mrow><mrow><mi>i</mi></mrow><mn>2</mn></msubsup><mo>+</mo><mrow intent=":fenced"><mo>(</mo><mn>1</mn><mo>&#x2212;</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow><mo>&#x22C5;</mo><msup><mrow><mi>m</mi><mi>a</mi><mi>x</mi><mrow intent=":fenced"><mo>(</mo><mn>0</mn><mo>,</mo><mi>&#x1D6FC;</mi><mo>&#x2212;</mo><msub><mrow><mi>D</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>)</mo></mrow></mrow></math></div>
 
-[p. 12 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=12)
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>i</mi></math> pair index / <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>D</mi></mrow><mrow><mi>i</mi></mrow></msub></math> distance between two embeddings / <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>&#x1D6FC;</mi></math> margin threshold</p>
 
-![원문 13쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p13-80-285.png)
+<p>positive면 거리를 0에 가깝게, Negative면 최소한의 거리 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>&#x1D6FC;</mi></math>까지 밀어냄</p>
 
-[p. 13 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=13)
+<p><strong>Limit</strong> Pairwise Comparsion 만으로는 Embedding Space의 전체 구조 반영X</p>
 
-##### 연결 탐색
+## Triplet Loss: Relative Distance
 
-###### 연결된 이전 개념
+<p><strong>Objective</strong> Contrastive와 다르게 각 pair가 아닌 Anchor를 조정</p>
 
-- [Transformer](#concept-transformer) · 진화 계보 · 인과 디코더 활용
+<p><strong>A Triplet</strong> Anchor <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msubsup><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>A</mi></mrow></msubsup></math> Positive(Anchor와 동일) <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msubsup><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>P</mi></mrow></msubsup></math> Negative(Anchor와 다름) <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msubsup><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>N</mi></mrow></msubsup></math></p>
 
-###### 파생된 다음 개념
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x2112;</mi><mo>=</mo><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><msub><mrow intent=":fenced"><mo>[</mo><msubsup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msubsup><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>A</mi></mrow></msubsup><mo>)</mo></mrow><mo>&#x2212;</mo><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msubsup><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>P</mi></mrow></msubsup><mo>)</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mo>&#x2212;</mo><msubsup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msubsup><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>A</mi></mrow></msubsup><mo>)</mo></mrow><mo>&#x2212;</mo><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msubsup><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>N</mi></mrow></msubsup><mo>)</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mi>&#x1D6FC;</mi><mo>]</mo></mrow><mo>+</mo></msub></mrow></math></div>
 
-- [GPT](#concept-gpt) · 진화 계보 · 다음 토큰 사전학습
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>d</mi><mrow intent=":fenced"><mo>(</mo><mi>A</mi><mo>,</mo><mi>P</mi><mo>)</mo></mrow><mo>+</mo><mi>&#x1D6FC;</mi><mo>&#x2264;</mo><mi>d</mi><mrow intent=":fenced"><mo>(</mo><mi>A</mi><mo>,</mo><mi>N</mi><mo>)</mo></mrow></math></div>
 
-###### 공유 기법
+## SimCLR(Self-Supervised Contrastive Learning)
 
-- [GPT](#concept-gpt) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [PixelCNN](#concept-pixelcnn) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [Transformer Prior](#concept-vqstage) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [DALL-E](#concept-dalle) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [Craiyon](#concept-craiyon) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
+<p><strong>Training</strong> 2 views <strong>Inference </strong>1 view</p>
 
-<a id="concept-bert"></a>
+<p><strong>Positive Pair</strong> 하나의 데이터를 2개로 증강시켜 사용 -&gt; 의미적 정보 학습</p>
 
-### BERT
+<p>(원본 이미지를 사용하면 low-level feature만 이용하는 shorcut 학습할 수도..)</p>
 
-#### 양방향 문맥으로 빈칸 복원
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-38.png" alt="16쪽 그림" loading="lazy" style="width:507px;max-width:100%;height:auto"></figure>
 
-원문 [p. 13](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=13)
+<p>Shared Encoder <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi></math> / Projection Head <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>g</mi></math></p>
 
-Encoder-only Transformer의 입력은 학습 가능한 token, segment, position embedding의 합이다. MLM은 가려진 토큰을 양쪽 문맥으로 예측한다. NSP는 문장 B가 문장 A 다음에 오는지 판별하는 이진 과제다. 사전학습한 문맥 의존 임베딩을 하위 과제에 사용한다.
+<p><strong>Batch</strong> 1 Batch = N images / 2N views / 1 view = 1 Positive &amp; 2N-2 Negative</p>
 
-<a id="bert-2"></a>
+<p><strong>Loss</strong> 생성된 모든 2N views에 대해서</p>
 
-| 모델 | 가시 문맥 | 사전학습 목표 |
-| --- | --- | --- |
-| BERT | 좌우 문맥 | Masked Language Modeling + Next Sentence Prediction |
-| GPT | 앞선 토큰 | Next-Token Prediction |
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x2113;</mi><mrow intent=":fenced"><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo></mrow><mo>=</mo><mo>&#x2212;</mo><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mfrac><msup><mrow><mi>e</mi></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>/</mo><mi>&#x1D70F;</mi><mo>)</mo></mrow></msup><mrow intent=":nary"><munder><mo stretchy="false">&#x2211;</mo><mrow><mi>k</mi><mo>&#x2260;</mo><mi>i</mi></mrow></munder><msup><mrow><mi>e</mi></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>/</mo><mi>&#x1D70F;</mi><mo>)</mo></mrow></msup></mrow></mfrac></mrow></math></div>
 
-##### 강의 원문 대조 · 1개 구간
+<p>나머지 2N-1개의 후보 중에서 j가 i의 positive pair일 확률(Softmax)</p>
 
-![원문 13쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p13-483-645.png)
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x2112;</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>N</mi></mrow></mfrac><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><mrow intent=":fenced"><mo>[</mo><mi>&#x2113;</mi><mrow intent=":fenced"><mo>(</mo><mn>2</mn><mi>k</mi><mo>&#x2212;</mo><mn>1</mn><mo>,</mo><mn>2</mn><mi>k</mi><mo>)</mo></mrow><mo>+</mo><mi>&#x2113;</mi><mrow intent=":fenced"><mo>(</mo><mn>2</mn><mi>k</mi><mo>,</mo><mn>2</mn><mi>k</mi><mo>&#x2212;</mo><mn>1</mn><mo>)</mo></mrow><mo>]</mo></mrow></mrow></math></div>
 
-[p. 13 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=13)
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>n</mi><mi>c</mi><mi>h</mi><mi>o</mi><mi>r</mi><mo>&#xA0;</mo><mi>i</mi></math>에 대해 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mi>o</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>i</mi><mi>v</mi><mi>e</mi><mo>&#xA0;</mo><mi>j</mi></math>를 나머지 2N-2개의 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>N</mi><mi>e</mi><mi>g</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>v</mi><mi>e</mi></math>로부터 구분하는 Loss</p>
 
-##### 연결 탐색
+<p>InfoNCE Loss -&gt; Global하게 일관된 Embedding Space</p>
 
-###### 연결된 이전 개념
+<p><strong>Single Image Input</strong> no multi-view(Encoder가 general visual feature를 학습했으므로)</p>
 
-- [Transformer](#concept-transformer) · 진화 계보 · 양방향 인코더 사전학습
+<p><strong>Linear Probe</strong> Encoder frozen, Train only a Linear Layer -&gt; 학습된 표현 품질 평가</p>
 
-###### 파생된 다음 개념
+<p><strong>Fine-tuning</strong> Encoder+classifier both trainable</p>
 
-- [LLM Fine-Tuning](#concept-tuning) · 진화 계보 · 사전학습 표현 적응
+## MoCo: Momentum Contrast
 
-<a id="concept-gpt"></a>
+<p><strong>Motiviation</strong> SimCLR은 많은 Negative 필요 -&gt; 큰 Batch 필요 -&gt; 대신 Queue를 사용</p>
 
-### GPT
+<p><strong>Main Idea</strong> 계산된 표현들을 Queue에 저장 -&gt; 이걸 Negative로 사용</p>
 
-#### 접두사로 다음 토큰 예측
+<p>Current image view -&gt; query / augmented view -&gt; Positive Key</p>
 
-원문 [p. 13](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=13)
+<p>Queue에 저장된 표현 -&gt; Negative Key</p>
 
-Decoder-only Transformer에서 한 칸 앞선 입력을 보고 각 위치의 다음 토큰을 예측한다. “나보기가 / 역겨워”로 “가실”을 예측할 때 뒤의 “때에는”은 볼 수 없다. BERT의 빈칸 예측은 이 뒤 문맥도 활용할 수 있다.
+<p><strong>Queue</strong> Insert New keys / Pop Old keys</p>
 
-<a id="gpt-2"></a>
+<table><thead><tr><th><strong>비교 항목</strong></th><th><strong>Large Batch(SimCLR)</strong></th><th><strong>Queue(MoCo)</strong></th></tr></thead><tbody><tr><td><strong>Negative 샘플 출처</strong></td><td>현재 미니배치 내 데이터</td><td>큐(Queue)에 저장된 키 표현(Key representations)</td></tr><tr><td><strong>연산 방식</strong></td><td>수많은 샘플에 대한 순전파 및 역전파 수행</td><td>저장된 키들과의 유사도만 계산</td></tr><tr><td><strong>메모리 비용</strong></td><td><strong>높음</strong>: 역전파를 위해 모든 활성화 값(activations)을 저장해야 함</td><td><strong>낮음</strong>: 그래디언트 계산에서 분리된(detached) 특징 벡터만 저장함</td></tr></tbody></table>
 
-##### 다음 토큰 학습
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-39.png" alt="17쪽 그림" loading="lazy" style="width:440px;max-width:100%;height:auto"></figure>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></msub><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>t</mi></munder><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>x</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal L_{\rm NTP}=-\sum_t\log p_\theta(x_t\mid x_{&lt;t})</annotation></semantics></math></span></div>
+<p><strong>Why Momentum Encoder?</strong> Key Encoder가 너무 빠르게 변하면 Queue에 저장된 오래된 Key들과 현재 Key들 사이의 일관성이 없어짐 -&gt; 관성을 줘서 천천히 업데이트</p>
 
-##### 강의 원문 대조 · 1개 구간
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" mathcolor="#000000"><mi mathcolor="#1F1F1F">&#x1D73D;</mi><mo mathcolor="#1F1F1F">&#x2190;</mo><mi mathcolor="#1F1F1F">&#x1D73D;</mi><mo mathcolor="#1F1F1F">&#x2212;</mo><mi mathcolor="#1F1F1F">&#x1D702;</mi><msub><mrow><mi mathcolor="#1F1F1F">&#x1D6FB;</mi></mrow><mrow><mi mathcolor="#1F1F1F">&#x1D73D;</mi></mrow></msub><mi mathcolor="#1F1F1F">&#x2112;</mi><mrow intent=":fenced"><mo>(</mo><mi mathcolor="#1F1F1F">&#x1D73D;</mi><mo>)</mo></mrow></math> Query Encoder updated by backpropagation</p>
 
-![원문 13쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p13-285-386.png)
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" mathcolor="#000000"><mi mathcolor="#1F1F1F">&#x1D753;</mi><mo mathcolor="#1F1F1F">&#x2190;</mo><mi mathcolor="#1F1F1F">m</mi><mi mathcolor="#1F1F1F">&#x1D753;</mi><mo mathcolor="#1F1F1F">+</mo><mrow intent=":fenced"><mo>(</mo><mn mathcolor="#1F1F1F">1</mn><mo mathcolor="#1F1F1F">&#x2212;</mo><mi mathcolor="#1F1F1F">m</mi><mo>)</mo></mrow><mi mathcolor="#1F1F1F">&#x1D73D;</mi></math> Key Encoder updated by momentum</p>
 
-[p. 13 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=13)
+## BYOL: Bootstrap Your Own Latent
 
-##### 연결 탐색
+<p><strong>Motivation</strong> Negative -&gt; 큰 batch/queue -&gt; 없애버리자</p>
 
-###### 연결된 이전 개념
+<p><strong>Main Idea</strong> 하나의 증강된 뷰에서 얻은 표현을 이용해, 다른 증강된 뷰의 표현을 예측하도록 학습</p>
 
-- [Decoder-only &amp; KV cache](#concept-decoder) · 진화 계보 · 다음 토큰 사전학습
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-40.png" alt="18쪽 그림" loading="lazy" style="width:641px;max-width:100%;height:auto"></figure>
 
-###### 파생된 다음 개념
+<p><strong>Online Network(Student)</strong> Updated by backpropagation</p>
 
-- [LLM Fine-Tuning](#concept-tuning) · 진화 계보 · 학습한 모델을 과제에 맞춤
+<p><strong>Target Network(Teacher)</strong> Updated by momentum</p>
 
-###### 공유 기법
+## DINO: Self-Distillation with No Lables
 
-- [Decoder-only &amp; KV cache](#concept-decoder) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [PixelCNN](#concept-pixelcnn) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [Transformer Prior](#concept-vqstage) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [DALL-E](#concept-dalle) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [Craiyon](#concept-craiyon) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
+<p><strong>Motivation</strong> Teacher Network의 출력 분포를 맞추도록(No-labels&amp;Negative)</p>
 
-<a id="concept-tuning"></a>
+<p><strong>Main Idea</strong> Student, Teacher는 BYOL과 동일하게 학습</p>
 
-### LLM Fine-Tuning
+<p><strong>Input</strong> Teacher – Global view / Student – Global&amp;Local View</p>
 
-#### 전체 미세조정·선호 학습·PEFT
+<p><strong>Cropping</strong> 객체를 인식하는 의미적 표현 학습 유도</p>
 
-원문 [p. 13](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=13)
+<p><strong>Distribution Matching</strong> Teacher와 Student 사이의 Cross-Entropy</p>
 
-Full tuning은 모든 매개변수를 갱신하므로 메모리와 계산량이 크다. RLHF는 인간의 응답 선호를 수집하고 보상 모델을 학습한 뒤 그 보상을 이용해 언어 모델 정책을 강화학습한다. PEFT는 작은 매개변수 집합으로 조정 비용을 낮춘다. RLHF는 학습 신호에 관한 구분이며 전체 조정이나 PEFT와 결합할 수 있다.
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x2112;</mi><mo>=</mo><mo>&#x2212;</mo><mrow intent=":nary"><munder><mo stretchy="false">&#x2211;</mo><mrow><mi>k</mi></mrow></munder><mrow intent=":function"><mi>sg</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><msubsup><mrow><mi>p</mi></mrow><mrow><mi>t</mi></mrow><mrow><mi>k</mi></mrow></msubsup><mo>)</mo></mrow></mrow></mrow><msubsup><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow><mi>p</mi></mrow></mrow><mrow><mi>s</mi></mrow><mrow><mi>k</mi></mrow></msubsup></math></div>
 
-##### RLHF
+<p><strong>Centering</strong> Softmax 전에 Teacher Logits의 이동 평균을 빼는 방식</p>
 
-후보 응답  
-↓  
-사람의 선호 비교  
-↓  
-Reward Model 학습  
-↓  
-보상 기반 정책 조정
+<p>(특정 출력 차원 하나가 지나치게 dominant되는 현상 방지)</p>
 
-##### 강의 원문 대조 · 1개 구간
+<p><strong>Sharpening</strong> Teacher가 더욱 확신을 가진 목표 분포를 생성하도록 유도</p>
 
-![원문 13쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p13-645-778.png)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-42.png" alt="19쪽 그림" loading="lazy" style="width:503px;max-width:100%;height:auto"></figure>
 
-[p. 13 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=13)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-41.png" alt="19쪽 그림" loading="lazy" style="width:269px;max-width:100%;height:auto"></figure>
 
-##### 연결 탐색
+<p>Pseudo-Label Distribution 사용</p>
 
-###### 연결된 이전 개념
+<p>계산량 많음 But richer supervision</p>
 
-- [GPT](#concept-gpt) · 진화 계보 · 학습한 모델을 과제에 맞춤
-- [BERT](#concept-bert) · 진화 계보 · 사전학습 표현 적응
+## MAE: Masked Autoencoder
 
-###### 파생된 다음 개념
+<p><strong>Motivation</strong> Masked Image Patch를 복원해보자!!</p>
 
-- [LoRA](#concept-lora) · 진화 계보 · 저랭크 변화량 학습
-- [Adapter Tuning](#concept-adapter) · 진화 계보 · 잔차 경로에 병목 삽입
+<p><strong>Main Idea</strong> Masking Image Patch -&gt; Only Encoder Input visible patches</p>
 
-<a id="concept-lora"></a>
+<p>-&gt; 가벼운 decoder로 masked patch 복원</p>
 
-### LoRA
+### Masked Reconstruction
 
-#### 가중치 변화의 저랭크 분해
+<p><strong>Patchify and Mask</strong> 여러 개의 patch로 분할 -&gt; random masking</p>
 
-원문 [p. 14](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=14)
+<p><strong>Asymmetric Encoder-Decoder</strong> Encoder는 보이는것만, Decoder는 Mask Token 추가</p>
 
-사전학습 가중치 W는 고정하고 작은 두 행렬 A, B를 학습한다. 그림에서는 A를 정규분포로, B를 0으로 초기화해 처음에는 기존 출력과 같다. 학습한 변화량은 추론 전에 W에 병합할 수 있다.
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-43.png" alt="19쪽 그림" loading="lazy" style="width:477px;max-width:100%;height:auto"></figure>
 
-<a id="lora-2"></a>
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x2112;</mi><mo>=</mo><mfrac><mn>1</mn><mrow intent=":fenced"><mo fence="true">|</mo><mi>&#x2133;</mi><mo fence="true">|</mo></mrow></mfrac><mrow intent=":nary"><munder><mo stretchy="false">&#x2211;</mo><mrow><mi>i</mi><mo>&#x2208;</mo><mi>&#x2133;</mi></mrow></munder><msup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>&#x2212;</mo><msub><mover accent="true"><mrow><mi>&#x1D431;</mi></mrow><mo>^</mo></mover><mrow><mi>i</mi></mrow></msub><mo fence="true">&#x2016;</mo></mrow><mn>2</mn></msup></mrow></math></div>
 
-##### 저랭크 갱신
+<p><strong>Reconstruction Loss</strong> computed only on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>&#x2133;</mi></math> Masked Patch</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>=</mo><mo stretchy="false">(</mo><mi>W</mi><mo>+</mo><mi>B</mi><mi>A</mi><mo stretchy="false">)</mo><mi>x</mi><mo separator="true">,</mo><mspace width="1em"/><mi>A</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>r</mi><mo>×</mo><mi>d</mi></mrow></msup><mo separator="true">,</mo><mspace width="1em"/><mi>B</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>d</mi><mo>×</mo><mi>r</mi></mrow></msup><mo separator="true">,</mo><mspace width="1em"/><mi>r</mi><mo>≪</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">h=(W+BA)x,\quad A\in\mathbb R^{r\times d},\quad B\in\mathbb R^{d\times r},\quad r\ll d</annotation></semantics></math></span></div>
+## JEPA: Joint-Embedding Predictive Architecture
 
-##### 두 경로
+<p><strong>Motivation</strong> pixel 복원은 color,texture,detail 강조 -&gt; Masked 표현 에측</p>
 
-입력 x  
-↓  
-고정 W · x ∥ A로 축소 → B로 확대  
-↓  
-두 출력의 합
+<p><strong>Main Idea</strong> Encode visible context regions&amp;target regions in latent space</p>
 
-##### 강의 원문 대조 · 1개 구간
+<p>보이는 영역의 표현을 이용해 가려진 영역의 표현을 예측하도록 학습</p>
 
-![원문 14쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p14-82-313.png)
+<p><strong>Key Shift</strong> Pixel space -&gt; Representation space</p>
 
-[p. 14 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=14)
+### Context-to-Target Prediction
 
-##### 연결 탐색
+<p><strong>Context Encoder</strong> input = visible context patches -&gt; output = context representation</p>
 
-###### 연결된 이전 개념
+<p><strong>Target Encoder</strong> input = full image -&gt; output = representation for all patches</p>
 
-- [LLM Fine-Tuning](#concept-tuning) · 진화 계보 · 저랭크 변화량 학습
+<p>target에 해당하는 표현들만 선택 / Updated by momentum(EMA)</p>
 
-<a id="concept-adapter"></a>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-44.png" alt="20쪽 그림" loading="lazy" style="width:374px;max-width:100%;height:auto"></figure>
 
-### Adapter Tuning
+<p><strong>Predictor</strong> target representation 예측(가벼운 ViT)</p>
 
-#### 잔차 경로의 병목 모듈
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mover accent="true"><mrow><mi>&#x1D433;</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>e</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mrow><mi>g</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>x</mi><mi>t</mi></mrow></msub><mo>,</mo><msub><mrow><mi>&#x1D426;</mi></mrow><mrow><mi>t</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>e</mi><mi>t</mi></mrow></msub><mo>)</mo></mrow><mo>,</mo><mo>&#x2003;</mo><mi>&#x2112;</mi><mo>=</mo><mfrac><mn>1</mn><mrow intent=":fenced"><mo fence="true">|</mo><mi>&#x2133;</mi><mo fence="true">|</mo></mrow></mfrac><msup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><msub><mover accent="true"><mrow><mi>&#x1D433;</mi></mrow><mo>^</mo></mover><mrow><mi>t</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>e</mi><mi>t</mi></mrow></msub><mo>&#x2212;</mo><mrow intent=":function"><mi>sg</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>t</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>e</mi><mi>t</mi></mrow></msub><mo>)</mo></mrow></mrow><mo fence="true">&#x2016;</mo></mrow><mn>2</mn></msup></math></div>
 
-원문 [p. 14](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=14)
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>x</mi><mi>t</mi></mrow></msub></math> Context Encoder output <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>&#x1D426;</mi></mrow><mrow><mi>t</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>e</mi><mi>t</mi></mrow></msub></math> target location <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>&#x2133;</mi></math> # of target</p>
 
-어텐션과 FFN 다음의 잔차 경로에 작은 모듈을 넣고 원래 가중치를 동결한다. 병목 차원은 추가 파라미터 수를 결정한다. 비선형성을 포함해 추론 시에도 모듈을 통과한다.
+<p><strong>Target Mask Token</strong> shared learnable token&amp;positional embedding</p>
 
-##### 강의의 병목 예시
+<table><thead><tr><th>Method</th><th>Input Target</th><th>Prediction Space</th><th>Learns</th></tr></thead><tbody><tr><td>MAE</td><td>Masked patches</td><td>Pixel space</td><td>Visual details</td></tr><tr><td>I-JEPA</td><td>Target region</td><td>Latent space</td><td>Semantic structure</td></tr></tbody></table>
 
-4096차원  
-↓  
-64차원 down-project  
-↓  
-비선형 활성화  
-↓  
-4096차원 up-project  
-↓  
-잔차 더하기
+## CLIP: Contrastive Language-Image Pretraining
 
-<a id="adapter-3"></a>
+<p><strong>Input</strong> Inference – image or text / Training – both</p>
 
-| 기법 | 학습 대상 | 추론 시 |
-| --- | --- | --- |
-| LoRA | 저랭크 A, B | BA를 기존 W에 병합 가능 |
-| Adapter | 삽입한 병목층 | 모듈 유지 |
+<p><strong>Output</strong> Image&amp;text embedding in shared space</p>
 
-##### 강의 원문 대조 · 1개 구간
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-46.png" alt="21쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
-![원문 14쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p14-313-602.png)
+<p><strong>Web-based Image-Text Pairs</strong> Caption, Alt text, Metadata, Surrounding Context</p>
 
-[p. 14 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=14)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-47.png" alt="21쪽 그림" loading="lazy" style="width:667px;max-width:100%;height:auto"></figure>
 
-##### 연결 탐색
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-48.png" alt="21쪽 그림" loading="lazy" style="width:647px;max-width:100%;height:auto"></figure>
 
-###### 연결된 이전 개념
+### Objective
 
-- [LLM Fine-Tuning](#concept-tuning) · 진화 계보 · 잔차 경로에 병목 삽입
+<p><strong>Image-Text Pair Alignment</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mtext>Sim</mtext><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>I</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow><mo>&#x2191;</mo></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mtext>Sim</mtext><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>I</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow><mo>&#x2193;</mo></math></p>
 
-<a id="chapter-4"></a>
+### Shared Embedding Learning
 
-## ViT &amp; 자기지도학습
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-49.png" alt="22쪽 그림" loading="lazy" style="width:595px;max-width:100%;height:auto"></figure>
 
-VISUAL REPRESENTATION
+### Contrastive InfoNCE Loss
 
-패치 · 대조 학습 · 자기 증류
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>&#x2112;</mi><mrow><mi>I</mi><mo>&#x2192;</mo><mi>T</mi></mrow></msub><mo>=</mo><mo>&#x2212;</mo><mfrac><mn>1</mn><mrow><mi>N</mi></mrow></mfrac><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mfrac><msup><mrow><mi>e</mi></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>/</mo><mi>&#x1D70F;</mi><mo>)</mo></mrow></msup><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><msup><mrow><mi>e</mi></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>/</mo><mi>&#x1D70F;</mi><mo>)</mo></mrow></msup></mrow></mfrac></mrow></mrow></math></div>
 
-원문 14–20쪽 · 10개 개념
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>&#x2112;</mi><mrow><mi>T</mi><mo>&#x2192;</mo><mi>I</mi></mrow></msub><mo>=</mo><mo>&#x2212;</mo><mfrac><mn>1</mn><mrow><mi>N</mi></mrow></mfrac><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mfrac><msup><mrow><mi>e</mi></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>/</mo><mi>&#x1D70F;</mi><mo>)</mo></mrow></msup><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><msup><mrow><mi>e</mi></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>/</mo><mi>&#x1D70F;</mi><mo>)</mo></mrow></msup></mrow></mfrac></mrow></mrow></math></div>
 
-- [Vision Transformer](#concept-vit) · 이미지 패치를 토큰으로 · p. 14–15
-- [Metric Learning](#concept-metric) · 거리로 학습하는 상대적 관계 · p. 15
-- [Contrastive Loss](#concept-contrast) · 쌍별 거리와 절대 마진 · p. 15
-- [Triplet Loss](#concept-triplet) · 기준 샘플에 대한 상대적 거리 · p. 16
-- [SimCLR](#concept-simclr) · 배치 안의 두 뷰로 대조 학습 · p. 16–17
-- [MoCo](#concept-moco) · 메모리 큐와 모멘텀 인코더 · p. 17
-- [BYOL](#concept-byol) · 음성 샘플 없는 표현 예측 · p. 18
-- [DINO](#concept-dino) · 전역 뷰의 분포를 부분 뷰로 예측 · p. 18–19
-- [MAE](#concept-mae) · 가린 패치의 픽셀 복원 · p. 19–20
-- [I-JEPA](#concept-jepa) · 픽셀에서 잠재 표현 예측으로 · p. 20
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>&#x2112;</mi><mrow><mtext>CLIP</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow intent=":fenced"><mo>(</mo><msub><mi>&#x2112;</mi><mrow><mi>I</mi><mo>&#x2192;</mo><mi>T</mi></mrow></msub><mo>+</mo><msub><mi>&#x2112;</mi><mrow><mi>T</mi><mo>&#x2192;</mo><mi>I</mi></mrow></msub><mo>)</mo></mrow></math></div>
 
-<a id="concept-vit"></a>
+### Inference
 
-### Vision Transformer
+<p><strong>Zero-Shot Prediction</strong> 분류하고 싶은 text label 쭉 넣어서 유사도 가장 높은거 선택</p>
 
-#### 이미지 패치를 토큰으로
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-50.png" alt="22쪽 그림" loading="lazy" style="width:635px;max-width:100%;height:auto"></figure>
 
-원문 [p. 14](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=14) · [p. 15](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=15)
+<p><strong>Prompt Templates </strong>Example for “dog”: “A photo of a _____, a type of pet.”</p>
 
-##### 패치 격자에서 토큰열로
+<p><strong>Prompt Ensembling</strong> Many Prompts -&gt; Embeddings -&gt; Avg -&gt; 1 Context Prompt</p>
 
-![패치 격자에서 토큰열로](/assets/2026-fall-ai-programming-final-exam/vit.svg)
+<p>이렇게 만들어진 Context Prompt쓰면 성능 올라감여(ImageNet Top-1 3.5%정도 ㅋ)</p>
 
-이미지의 각 패치를 하나의 토큰으로 취급한다. 패치 크기 P×P와 채널 C가 주어지면 패치 하나는 P²C차원이다. 선형 투영과 학습 가능한 위치 임베딩을 거쳐 Encoder에 넣고 최종 \[CLS\]로 분류한다.
+## SigLIP: Sigmoid Loss for Langauage Image Pretraining
 
-##### 6단계
+<p><strong>Main Idea</strong> CLIP과 동일한 Dual-Encoder / Sigmoid Loss 사용</p>
 
-① H×W×C를 N=HW/P²개 패치로 분할  
-↓  
-② 패치를 P²C 벡터로 펴기  
-↓  
-③ 아핀 변환으로 D차원 임베딩  
-↓  
-④ \[CLS\] 앞에 추가  
-↓  
-⑤ 위치 임베딩 더하기  
-↓  
-⑥ (N+1)×D를 Encoder로
+<p>Image-text pair를 이진 분류 문제로(Matched Pair -&gt; Positive)</p>
 
-##### 분류 경로
+<p><strong>Similarity</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>&#x1D6FC;</mi><mo>&#x22C5;</mo><mrow intent=":fenced"><mo>(</mo><msubsup><mrow><mi>I</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>T</mi></mrow></msubsup><msub><mrow><mi>T</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow><mo>+</mo><mi>b</mi></math></p>
 
-임베딩된 패치  
-↓  
-Norm → Multi-Head Attention → 잔차  
-↓  
-Norm → MLP → 잔차  
-↓  
-L개 블록 반복  
-↓  
-\[CLS\] → 분류 헤드
+<p><strong>Pair Label</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mrow intent=":fenced"><mo>{</mo><mtable><mtr><mtd><mo>+</mo><mn>1</mn><mo>,</mo></mtd><mtd><mi>i</mi><mo>=</mo><mi>j</mi></mtd></mtr><mtr><mtd><mo>&#x2212;</mo><mn>1</mn><mo>,</mo></mtd><mtd><mi>i</mi><mo>&#x2260;</mo><mi>j</mi></mtd></mtr></mtable></mrow></math></p>
 
-CNN의 locality와 평행이동 등변성(translation equivariance) 가정에 비해 ViT의 공간적 귀납 편향은 약하다. 첫 층부터 모든 패치를 참조할 수 있어 전역 관계에 유연하지만 충분한 데이터가 중요하다. 후속 설계는 지역성을 도입하기도 한다.
+<p><strong>Sigmoid Loss</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>&#x2112;</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi><mi>m</mi><mi>o</mi><mi>i</mi><mi>d</mi></mrow></msub><mo>=</mo><mo>&#x2212;</mo><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><mi>&#x1D70E;</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>)</mo></mrow><mo>)</mo></mrow></mrow></math> Positive면 유사도가 커지도록 학습</p>
 
-##### 강의 원문 대조 · 2개 구간
+<p>각 image-text pair에 대해 독립적으로 loss 계산 -&gt; global softmax 정규화 필요없음</p>
 
-![원문 14쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p14-602-778.png)
+<p>-&gt; Loss를 여러 장치에 나눠서 계산 가능</p>
 
-[p. 14 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=14)
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x2112;</mi><mo>=</mo><mo>&#x2212;</mo><mfrac><mn>1</mn><mrow><mi>N</mi></mrow></mfrac><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow><mi>&#x1D70E;</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>)</mo></mrow></mrow></mrow></mrow></mrow></math></div>
 
-![원문 15쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p15-80-165.png)
+<p><strong>Advantage</strong> 단순한 목표 / 메모리 효율성 높음 / small batch에서도 좋음 / 분산학습</p>
 
-[p. 15 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=15)
+## BLIP: Bootstrapping Language-Image Pretraining
 
-##### 연결 탐색
+<p><strong>Bootstrapping</strong> Web data는 노이즈가 많거나 부정확한 Caption이 있음</p>
 
-###### 연결된 이전 개념
+<p><strong>Captioner</strong> Synthetic captions  <strong>Filter</strong> remove noisy or mismatched pairs</p>
 
-- [Transformer](#concept-transformer) · 진화 계보 · 패치를 토큰으로 처리
+<p><strong>Process </strong>Noisy web data -&gt; Captioner + Filter -&gt; Cleaner Supervision -&gt; Better model</p>
 
-###### 파생된 다음 개념
+<p>CLIP은 image-text관계 집중 BLIP은 이미지 이해 및 언어 생성</p>
 
-- [Metric Learning](#concept-metric) · 진화 계보 · 시각 표현의 거리 학습으로 연결
-- [MAE](#concept-mae) · 진화 계보 · 패치를 가려 자기지도 학습
+<p><strong>Unimodal Encoder</strong> image-text 독립적으로 Encoding <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi><mo>&#x2192;</mo><msub><mrow><mi>f</mi></mrow><mrow><mi>I</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>I</mi><mo>)</mo></mrow><mo>,</mo><mo>&#x2003;</mo><mo>&#x2003;</mo><mi>T</mi><mo>&#x2192;</mo><msub><mrow><mi>f</mi></mrow><mrow><mi>T</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>T</mi><mo>)</mo></mrow></math></p>
 
-###### 공유 기법
+<p><strong>Image-Grounded Text Encoder</strong> image-text matching(Filter) <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi><mo>&#x2190;</mo><mtext>CrossAttention</mtext><mrow intent=":fenced"><mo>(</mo><mi>T</mi><mo>,</mo><mi>I</mi><mo>)</mo></mrow></math></p>
 
-- [CLIP](#concept-clip) · 공유 기법 · 패치와 \[CLS\]로 시각 표현 추출
-- [Positional Encoding](#concept-pos) · 공유 기법 · 위치 임베딩
-- [Scaled Dot-Product](#concept-qkv) · 공유 기법 · 패치 self-attention
+<p><strong>Image-Grounded Text Decoder</strong> image Captioning</p>
 
-<a id="concept-metric"></a>
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>T</mi><mo fence="false">|</mo><mi>I</mi><mo>)</mo></mrow><mo>=</mo><mrow intent=":nary"><munderover><mo stretchy="false">&#x220F;</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>L</mi></mrow></munderover><mrow><mi>p</mi></mrow></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>w</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>&#x2223;</mo><msub><mrow><mi>w</mi></mrow><mrow><mo>&#x3C;</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>I</mi><mo>)</mo></mrow></math></div>
 
-### Metric Learning
+<p><strong>ITC(Image-Text Contrastive)</strong> Bidirectional Text Self-Attention (no image Cross-Attention)</p>
 
-#### 거리로 학습하는 상대적 관계
+<p><strong>ITM(Image-Text Matching)</strong> Bidirectional Text Self-Attention + Image Cross-Attention</p>
 
-원문 [p. 15](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=15)
+<p><strong>LM(Language Modeling)</strong> Causal Self-Attention + Image Cross-Attention</p>
 
-유사한 샘플의 거리를 줄이고 의미가 다른 샘플을 구분하는 임베딩을 학습한다. 강아지 둘이 가까이, 고양이와 사람이 더 멀리 있는 공간이 강의 예시다. 클래스 라벨 없이 같은 이미지의 flip·mask·color jitter·crop, 가까운 시각·장소 등의 단서로 positive를 만들 수 있다. 다른 이미지로 만든 negative에 실제로 같은 의미가 섞일 수도 있다.
+<p><strong>ITC Loss</strong> Align image-text</p>
 
-<a id="metric-2"></a>
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>&#x2112;</mi><mrow><mtext>ITC</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow intent=":fenced"><mo>(</mo><msub><mi>&#x2112;</mi><mrow><mi>I</mi><mo>&#x2192;</mo><mi>T</mi></mrow></msub><mo>+</mo><msub><mi>&#x2112;</mi><mrow><mi>T</mi><mo>&#x2192;</mo><mi>I</mi></mrow></msub><mo>)</mo></mrow></math></div>
 
-##### 유클리드 거리
+<p><strong>ITM Loss</strong> Verifiy image-text (Binary Cross-entropy loss)</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi>E</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">∥</mi><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">)</mo><msub><mi mathvariant="normal">∥</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">D_E(x_i,x_k)=\|f(x_i)-f(x_k)\|_2</annotation></semantics></math></span></div>
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>&#x2112;</mi><mrow><mtext>ITM</mtext></mrow></msub><mo>=</mo><mo>&#x2212;</mo><mrow intent=":fenced"><mo>[</mo><mi>y</mi><msub><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow><mi>p</mi></mrow></mrow><mrow><mi>m</mi><mi>a</mi><mi>t</mi><mi>c</mi><mi>h</mi></mrow></msub><mo>+</mo><mrow intent=":fenced"><mo>(</mo><mn>1</mn><mo>&#x2212;</mo><mi>y</mi><mo>)</mo></mrow><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><mn>1</mn><mo>&#x2212;</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>m</mi><mi>a</mi><mi>t</mi><mi>c</mi><mi>h</mi></mrow></msub><mo>)</mo></mrow></mrow><mo>]</mo></mrow></math></div>
 
-<a id="metric-3"></a>
+<p><strong>LM Loss</strong> Generates caption tokens(image-conditioned) (Softmax Negative Log-likelihood)</p>
 
-##### 코사인 거리
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>&#x2112;</mi><mrow><mtext>LM</mtext></mrow></msub><mo>=</mo><mo>&#x2212;</mo><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>L</mi></mrow></munderover><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow><mi>p</mi></mrow></mrow></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>w</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>&#x2223;</mo><msub><mrow><mi>w</mi></mrow><mrow><mo>&#x3C;</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>&#x1D408;</mi><mo>)</mo></mrow></math></div>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi>C</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mi mathvariant="normal">⊤</mi></msup><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mi mathvariant="normal">∥</mi><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msub><mi mathvariant="normal">∥</mi><mn>2</mn></msub><mi mathvariant="normal">∥</mi><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">)</mo><msub><mi mathvariant="normal">∥</mi><mn>2</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">D_C(x_i,x_k)=1-\frac{f(x_i)^\top f(x_k)}{\|f(x_i)\|_2\|f(x_k)\|_2}</annotation></semantics></math></span></div>
+## Florence-2
 
-##### 강의 원문 대조 · 1개 구간
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-51.png" alt="24쪽 그림" loading="lazy" style="width:739px;max-width:100%;height:auto"></figure>
 
-![원문 15쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p15-165-552.png)
+### One Inference for Many Vision Tasks
 
-[p. 15 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=15)
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x1D432;</mi><mo>=</mo><msub><mrow><mi>f</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>,</mo><mi>&#x1D42D;</mi><mo>)</mo></mrow></math></div>
 
-##### 연결 탐색
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>&#x1D432;</mi></math> generated output sequence / <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>&#x1D431;</mi></math> input image / <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>&#x1D42D;</mi></math> task prompt</p>
 
-###### 연결된 이전 개념
+### Autogressive Sequence Generation
 
-- [Vision Transformer](#concept-vit) · 진화 계보 · 시각 표현의 거리 학습으로 연결
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D432;</mi><mo>&#x2223;</mo><mi>&#x1D431;</mi><mo>,</mo><mi>&#x1D42D;</mi><mo>)</mo></mrow><mo>=</mo><mrow intent=":nary"><munderover><mo stretchy="false">&#x220F;</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><mrow><mi>p</mi></mrow></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D432;</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>&#x2223;</mo><msub><mrow><mi>&#x1D432;</mi></mrow><mrow><mo>&#x3C;</mo><mi>k</mi></mrow></msub><mo>,</mo><mi>&#x1D431;</mi><mo>,</mo><mi>&#x1D42D;</mi><mo>)</mo></mrow></math></div>
 
-###### 파생된 다음 개념
+### Training Loss: Token-level NLL
 
-- [SimCLR](#concept-simclr) · 진화 계보 · 증강 뷰를 대조
-- [Contrastive Loss](#concept-contrast) · 진화 계보 · 쌍의 거리 제약
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>m</mi><mi>a</mi><mi>t</mi><mi>h</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>L</mi><mo>=</mo><mo>&#x2212;</mo><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow><mi>p</mi></mrow></mrow></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D432;</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>&#x2223;</mo><msub><mrow><mi>&#x1D432;</mi></mrow><mrow><mo>&#x3C;</mo><mi>k</mi></mrow></msub><mo>,</mo><mi>&#x1D431;</mi><mo>,</mo><mi>&#x1D42D;</mi><mo>)</mo></mrow></math></div>
 
-<a id="concept-contrast"></a>
+## Generative Modeling
 
-### Contrastive Loss
+<p><strong>Data and Distribution </strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow></math> unknown true distribution / <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mi>d</mi><mi>a</mi><mi>t</mi><mi>a</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow></math> 경험적 분포</p>
 
-#### 쌍별 거리와 절대 마진
+<p>{<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow intent=":fenced"><mo>{</mo><msup><mrow><mi>&#x1D431;</mi></mrow><mrow intent=":fenced"><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>,</mo><msup><mrow><mi>&#x1D431;</mi></mrow><mrow intent=":fenced"><mo>(</mo><mn>2</mn><mo>)</mo></mrow></msup><mo>,</mo><mo>&#x22EF;</mo><mo>,</mo><msup><mrow><mi>&#x1D431;</mi></mrow><mrow intent=":fenced"><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msup><mo>}</mo></mrow><mo>&#x223C;</mo><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow></math> samples</p>
 
-원문 [p. 15](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=15)
+<p><strong>Training</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>&#x2248;</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>d</mi><mi>a</mi><mi>t</mi><mi>a</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow></math> 모델 분포가 경험적 분포를 잘 근사하도록</p>
 
-y=1인 positive는 거리 D를 0으로 줄인다. y=0인 negative는 거리가 마진 α보다 작을 때만 불이익을 받는다. 쌍별 제약만으로 전체 공간의 상대적인 순서를 직접 지정하기 어렵다.
+<p><strong>Explicit Learning</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow></math> 를 직접 계산</p>
 
-<a id="contrast-2"></a>
+<p><strong>Implicit Learning</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow></math>를 계산하지 않고도 샘플 생성 가능</p>
 
-##### 쌍별 목적함수
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-52.png" alt="25쪽 그림" loading="lazy" style="width:603px;max-width:100%;height:auto"></figure>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mrow><mo fence="true">[</mo><msub><mi>y</mi><mi>i</mi></msub><msubsup><mi>D</mi><mi>i</mi><mn>2</mn></msubsup><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>α</mi><mo>−</mo><msub><mi>D</mi><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal L=\frac1N\sum_{i=1}^N\left[y_iD_i^2+(1-y_i)\max(0,\alpha-D_i)^2\right]</annotation></semantics></math></span></div>
+## Autoencoders
 
-##### 강의 원문 대조 · 1개 구간
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-53.png" alt="25쪽 그림" loading="lazy" style="width:603px;max-width:100%;height:auto"></figure>
 
-![원문 15쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p15-552-778.png)
+### Reconsturction Loss - MSE
 
-[p. 15 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=15)
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x2112;</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>N</mi></mrow></mfrac><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><msup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><msup><mrow><mi>&#x1D431;</mi></mrow><mrow intent=":fenced"><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msup><mo>&#x2212;</mo><msup><mover accent="true"><mrow><mi>&#x1D431;</mi></mrow><mo>^</mo></mover><mrow intent=":fenced"><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msup><mo fence="true">&#x2016;</mo></mrow><mn>2</mn></msup></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mi>N</mi></mrow></mfrac><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>a</mi></mrow></munderover><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>b</mi></mrow></munderover><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><msup><mrow intent=":fenced"><mo>(</mo><msubsup><mrow><mi>x</mi></mrow><mrow><mi>i</mi><mi>j</mi><mi>k</mi></mrow><mrow intent=":fenced"><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msubsup><mo>&#x2212;</mo><msubsup><mover accent="true"><mrow><mi>x</mi></mrow><mo>^</mo></mover><mrow><mi>i</mi><mi>j</mi><mi>k</mi></mrow><mrow intent=":fenced"><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msubsup><mo>)</mo></mrow><mn>2</mn></msup></mrow></mrow></mrow></mrow></math></div>
 
-##### 연결 탐색
+### Reconstruction Loss – Cross-entropy
 
-###### 연결된 이전 개념
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x2112;</mi><mo>=</mo><mo>&#x2212;</mo><mfrac><mn>1</mn><mrow><mi>N</mi></mrow></mfrac><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>C</mi></mrow></munderover><msubsup><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>c</mi></mrow><mrow intent=":fenced"><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msubsup></mrow></mrow><msubsup><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mover accent="true"><mrow><mi>&#x1D431;</mi></mrow><mo>^</mo></mover></mrow><mrow><mi>c</mi></mrow><mrow intent=":fenced"><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msubsup><mo>&#x27F9;</mo><mo>&#x2212;</mo><mfrac><mn>1</mn><mrow><mi>N</mi></mrow></mfrac><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>a</mi></mrow></munderover><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>b</mi></mrow></munderover><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>l</mi><mo>=</mo><mn>1</mn></mrow><mn>256</mn></munderover><msubsup><mrow><mi>x</mi></mrow><mrow><mi>i</mi><mi>j</mi><mi>k</mi><mi>l</mi></mrow><mrow intent=":fenced"><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msubsup></mrow></mrow></mrow></mrow></mrow><msubsup><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>^</mo></mover></mrow><mrow><mi>i</mi><mi>j</mi><mi>k</mi><mi>l</mi></mrow><mrow intent=":fenced"><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msubsup></math></div>
 
-- [Metric Learning](#concept-metric) · 진화 계보 · 쌍의 거리 제약
+<p><strong>Purpose</strong> 고차원 데이터를 저차원의 의미 있는 표현으로 압축하는 것</p>
 
-###### 파생된 다음 개념
+<p><strong>Applications</strong> Encoder가 만든 latent vecotr를 feature로 활용</p>
 
-- [Triplet Loss](#concept-triplet) · 진화 계보 · 기준점 중심의 상대 거리
+<p>여러 데이터 타입에 적용 가능(image, audio, text..)</p>
 
-<a id="concept-triplet"></a>
+<p><strong>Training Strategy</strong> decoder는 training에서 encoder가 좋은 표현을 학습하도록 돕기 위해서만 사용되고 버려짐 ㅠㅠ</p>
 
-### Triplet Loss
+## Denoising Autoencoder
 
-#### 기준 샘플에 대한 상대적 거리
+<p><strong>Key Idea</strong> Input data + noise -&gt; noise-robust한 표현 학습 가능</p>
 
-원문 [p. 16](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=16)
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x2112;</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>N</mi></mrow></mfrac><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><msup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><msup><mrow><mi>&#x1D431;</mi></mrow><mrow intent=":fenced"><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msup><mo>&#x2212;</mo><mi>g</mi><mrow intent=":fenced"><mo>(</mo><mi>h</mi><mrow intent=":fenced"><mo>(</mo><msup><mover accent="true"><mrow><mi>&#x1D431;</mi></mrow><mo>~</mo></mover><mrow intent=":fenced"><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msup><mo>)</mo></mrow><mo>)</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mn>2</mn></msup></mrow></math></div>
 
-Anchor A를 기준으로 같은 의미의 Positive P와 다른 의미의 Negative N을 동시에 비교한다. 양성 거리에 마진을 더한 값이 음성 거리보다 작으면 그 세 쌍의 손실은 0이다.
+## Variational Autoencoder (VAE)
 
-<a id="triplet-2"></a>
+<p><strong>Key Idea</strong> latent space에서의 확률분포를 학습하여 samlping과 generation</p>
 
-##### 세 샘플의 마진
+<p>실제 분포 계산 어려워서 근사해서 씀 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>q</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo fence="false">|</mo><mi>x</mi><mo>)</mo></mrow><mo>&#x2248;</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo fence="false">|</mo><mi>x</mi><mo>)</mo></mrow></math></p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">[</mo><mi mathvariant="normal">∥</mi><mi>f</mi><mo stretchy="false">(</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><mi mathvariant="normal">∥</mi><mi>f</mi><mo stretchy="false">(</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>N</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mi>α</mi><msub><mo stretchy="false">]</mo><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">\mathcal L=\sum_i[\|f(A_i)-f(P_i)\|_2^2-\|f(A_i)-f(N_i)\|_2^2+\alpha]_+</annotation></semantics></math></span></div>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-54.png" alt="26쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
-<a id="triplet-3"></a>
+<p><strong>Encoder</strong> input x의 평균과 표준편차 출력 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>q</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo>&#x2223;</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>&#x1D4A9;</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D707;</mi><mrow intent=":fenced"><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>,</mo><msup><mrow><mi>&#x1D70E;</mi></mrow><mn>2</mn></msup><mrow intent=":fenced"><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>)</mo></mrow></math></p>
 
-##### 목표 관계
+<p>입력 데이터마다 서로 다른 평균과 분산을 갖는 분포가 만들어짐</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>P</mi><mo stretchy="false">)</mo><mo>+</mo><mi>α</mi><mo>≤</mo><mi>d</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>N</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><mo stretchy="false">[</mo><mi>u</mi><msub><mo stretchy="false">]</mo><mo>+</mo></msub><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">d(A,P)+\alpha\le d(A,N),\quad [u]_+=\max(0,u)</annotation></semantics></math></span></div>
+<p><strong>Prior</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mi>&#x1D4A9;</mi><mrow intent=":fenced"><mo>(</mo><mn>0</mn><mo>,</mo><mi>I</mi><mo>)</mo></mrow></math> 데이터와 무관한 표준정규분포</p>
 
-##### 강의 원문 대조 · 1개 구간
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-55.png" alt="26쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
-![원문 16쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p16-82-233.png)
+<p><strong>Objective</strong> 직접 계산할 수 없으므로 하한선을 만들어 그 값을 키우는 형식</p>
 
-[p. 16 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=16)
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo stretchy="false">)</mo><mo>≥</mo><munder><munder><mrow><msub><mi mathvariant="double-struck">E</mi><mrow><mi mathvariant="bold">z</mi><mo>∼</mo><msub><mi>q</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi mathvariant="bold">z</mi><mo>∣</mo><mi mathvariant="bold">x</mi><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">[</mo><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo>∣</mo><mi mathvariant="bold">z</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><mo stretchy="true">⏟</mo></munder><mtext>Reconstruction</mtext></munder><mo>−</mo><munder><munder><mrow><msub><mi>D</mi><mrow><mi>K</mi><mi>L</mi></mrow></msub><mrow><mo fence="true">(</mo><msub><mi>q</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi mathvariant="bold">z</mi><mo>∣</mo><mi mathvariant="bold">x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mi>p</mi><mo stretchy="false">(</mo><mi mathvariant="bold">z</mi><mo stretchy="false">)</mo><mo fence="true">)</mo></mrow></mrow><mo stretchy="true">⏟</mo></munder><mtext>Regularization</mtext></munder></mrow><annotation encoding="application/x-tex">\log p_{\theta}(\mathbf{x})\ge\underbrace{\mathbb{E}_{\mathbf{z}\sim q_{\phi}(\mathbf{z}\mid\mathbf{x})}[\log p_\theta(\mathbf{x}\mid\mathbf{z})]}_{\text{Reconstruction}}-\underbrace{D_{KL}\left(q_\phi(\mathbf{z}\mid\mathbf{x})\Vert p(\mathbf{z})\right)}_{\text{Regularization}}</annotation></semantics></math></span></div>
 
-##### 연결 탐색
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>q</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo fence="false">|</mo><mi>x</mi><mo>)</mo></mrow></math> Encoder <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>x</mi><mo fence="false">|</mo><mi>z</mi><mo>)</mo></mrow></math> Decoder</p>
 
-###### 연결된 이전 개념
+<p><strong>Reconstruction</strong> Decoder가 원본 데이터를 잘 복원하도록</p>
 
-- [Contrastive Loss](#concept-contrast) · 진화 계보 · 기준점 중심의 상대 거리
+<p>가로(a), 세로(b), RGB(3), pixel intensity(256) -&gt; Cross-Entropy</p>
 
-<a id="concept-simclr"></a>
+<p><strong>Regularization</strong> Encoder가 만드는 latent 분포가 표준정규분포에 가깝게</p>
 
-### SimCLR
+### ❖ Loss Function
 
-#### 배치 안의 두 뷰로 대조 학습
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>θ</mi><mo separator="true">,</mo><mi>ϕ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mrow><mo fence="true">[</mo><mo>−</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi mathvariant="bold">z</mi><mo>∼</mo><msub><mi>q</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi mathvariant="bold">z</mi><mo>∣</mo><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo></mrow></msub><mrow><mo fence="true">[</mo><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo>∣</mo><mi mathvariant="bold">z</mi><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow><mo>+</mo><msub><mi>D</mi><mrow><mi>K</mi><mi>L</mi></mrow></msub><mrow><mo fence="true">(</mo><msub><mi>q</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi mathvariant="bold">z</mi><mo>∣</mo><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mi>p</mi><mo stretchy="false">(</mo><mi mathvariant="bold">z</mi><mo stretchy="false">)</mo><mo fence="true">)</mo></mrow><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal L(\theta,\phi)=\frac{1}{N}\sum_{n=1}^{N}\left[-\mathbb{E}_{\mathbf z\sim q_\phi(\mathbf z\mid \mathbf x^{(n)})}\left[\log p_\theta(\mathbf x^{(n)}\mid\mathbf z)\right]+D_{KL}\left(q_\phi(\mathbf z\mid\mathbf x^{(n)})\Vert p(\mathbf z)\right)\right]</annotation></semantics></math></span></div>
 
-원문 [p. 16](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=16)
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>q</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi mathvariant="bold">z</mi><mo>∣</mo><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo><mo>:</mo><mi mathvariant="script">N</mi><mrow><mo fence="true">(</mo><mi mathvariant="bold-italic">μ</mi><mo stretchy="false">(</mo><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo><mo separator="true">,</mo><msup><mi mathvariant="bold-italic">σ</mi><mn>2</mn></msup><mo stretchy="false">(</mo><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo><mi mathvariant="bold">I</mi><mo fence="true">)</mo></mrow><mspace width="2em"/><mi>p</mi><mo stretchy="false">(</mo><mi mathvariant="bold">z</mi><mo stretchy="false">)</mo><mo>:</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mn mathvariant="bold">0</mn><mo separator="true">,</mo><mi mathvariant="bold">I</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q_\phi(\mathbf z\mid\mathbf x^{(n)}) : \mathcal{N}\left(\boldsymbol{\mu}(\mathbf x^{(n)}),\boldsymbol{\sigma}^{2}(\mathbf x^{(n)})\mathbf I\right)\qquad p(\mathbf z):\mathcal{N}(\mathbf 0,\mathbf I)</annotation></semantics></math></span></div>
 
-이미지 N장을 각각 두 번 독립적으로 증강해 2N개 뷰를 만든다. 같은 원본에서 나온 짝 하나는 positive, 자신을 제외한 나머지 2N−2개가 negative다. 양쪽 뷰에 증강을 적용하면 저수준의 동일한 픽셀만으로 푸는 지름길을 줄일 수 있다.
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>a</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>b</mi></munderover><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><munderover><mo>∑</mo><mrow><mi>l</mi><mo>=</mo><mn>1</mn></mrow><mn>256</mn></munderover><msubsup><mi>x</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi><mi>l</mi></mrow><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msubsup><mi>log</mi><mo>⁡</mo><msubsup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mrow><mi>i</mi><mi>j</mi><mi>k</mi><mi>l</mi></mrow><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">-\sum_{i=1}^{a}\sum_{j=1}^{b}\sum_{k=1}^{3}\sum_{l=1}^{256}x_{ijkl}^{(n)}\log\hat{x}_{ijkl}^{(n)}</annotation></semantics></math></span></div>
 
-##### 두 경로 · 가중치 공유
+<div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><mrow><mo stretchy="false">∣</mo><mi mathvariant="bold">z</mi><mo stretchy="false">∣</mo></mrow></munderover><mrow><mo fence="true">(</mo><msubsup><mi>μ</mi><mi>r</mi><mn>2</mn></msubsup><mo stretchy="false">(</mo><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo><mo>+</mo><msubsup><mi>σ</mi><mi>r</mi><mn>2</mn></msubsup><mo stretchy="false">(</mo><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo><mo>−</mo><mi>log</mi><mo>⁡</mo><msubsup><mi>σ</mi><mi>r</mi><mn>2</mn></msubsup><mo stretchy="false">(</mo><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo><mo>−</mo><mn>1</mn><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{1}{2}\sum_{r=1}^{\lvert\mathbf z\rvert}\left(\mu_r^2(\mathbf x^{(n)})+\sigma_r^2(\mathbf x^{(n)})-\log\sigma_r^2(\mathbf x^{(n)})-1\right)</annotation></semantics></math></span></div>
 
-동일 이미지 → 증강 i / j  
-↓  
-공유 Encoder f → hᵢ / hⱼ  
-↓  
-Projection Head g → zᵢ / zⱼ  
-↓  
-2N−1개 후보에서 짝 찾기
+<p><strong>Generative Process</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>&#x1D433;</mi><mo>&#x223C;</mo><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D433;</mi><mo>)</mo></mrow><mo>=</mo><mi>&#x1D4A9;</mi><mrow intent=":fenced"><mo>(</mo><mn>0</mn><mo>,</mo><mi>&#x1D408;</mi><mo>)</mo></mrow></math> / <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>&#x1D431;</mi><mo>&#x223C;</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo fence="false">|</mo><mi>&#x1D433;</mi><mo>)</mo></mrow></math></p>
 
-<a id="simclr-3"></a>
+<p><strong>Works </strong>Encoder가 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>q</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo fence="false">|</mo><mi>x</mi><mo>)</mo></mrow></math>를 prior <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo>)</mo></mrow></math>와 비슷해지도록 학습 -&gt; 의미있는 latent space</p>
 
-##### InfoNCE · 한 방향
+<p>-&gt;학습 후 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo>)</mo></mrow></math> 에서 임의의 데이터를 뽑아도 decoder가 의미있는 데이터 생성 가능</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">ℓ</mi><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>log</mi><mo>⁡</mo><mfrac><mrow><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi mathvariant="normal">/</mi><mi>τ</mi><mo stretchy="false">)</mo></mrow><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo mathvariant="normal">≠</mo><mi>i</mi></mrow><mrow><mn>2</mn><mi>N</mi></mrow></munderover><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mi mathvariant="normal">/</mi><mi>τ</mi><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"/><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ell(i,j)=-\log\frac{\exp(s_{ij}/\tau)}{\sum_{k\ne i}^{2N}\exp(s_{ik}/\tau)},\quad s_{ij}=\cos(z_i,z_j)</annotation></semantics></math></span></div>
+<p><strong>Posterior Collapse</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>q</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo fence="false">|</mo><mi>x</mi><mo>)</mo></mrow></math>가 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo>)</mo></mrow></math>와 지나치게 같아지면 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>z</mi></math>에 input data 영향이 없어짐</p>
 
-<a id="simclr-4"></a>
+<p>-&gt; decoder가 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>z</mi></math>를 무시하게 되고, latent variable이 쓸모없어짐 ㅠ</p>
 
-##### 모든 뷰의 대칭 평균
+<p><strong>KL Annealing</strong> 학습 초반에 KL 항의 영향을 작게 두고 점차 늘림</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>N</mi></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mo stretchy="false">[</mo><mi mathvariant="normal">ℓ</mi><mo stretchy="false">(</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mi>k</mi><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="normal">ℓ</mi><mo stretchy="false">(</mo><mn>2</mn><mi>k</mi><mo separator="true">,</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\mathcal L=\frac1{2N}\sum_{k=1}^N[\ell(2k-1,2k)+\ell(2k,2k-1)]</annotation></semantics></math></span></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>&#x1D737;</mi></math><strong>-VAE</strong> KL 항의 가중치를 줄여 latent variable이 더 많은 정보를 담도록</p>
 
-<a id="simclr-5"></a>
+### Interpretable Latent Space
 
-| 평가 | 인코더 f | 분류 헤드 | 입력 |
-| --- | --- | --- | --- |
-| Linear Probe | 동결 | 선형층만 학습 | 단일 뷰 h |
-| Fine-tuning | 함께 갱신 | 함께 학습 | 단일 뷰 h |
+<p><strong>Interpolation</strong> 근처 latent vector들은 비슷한 output을 생성</p>
 
-##### 강의 원문 대조 · 1개 구간
+<p><strong>Attribute Control</strong> smile 방향으로 latent vector를 이동시키면 웃는 정도를 조절 가능</p>
 
-![원문 16쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p16-233-778.png)
+## Metrics for Generative Models
 
-[p. 16 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=16)
+### Inception Score (IS) ↑
 
-##### 연결 탐색
+<p>각 이미지가 특정 클래스로 높은 확률을 가져야함(Fidelity)</p>
 
-###### 연결된 이전 개념
+<p>생성된 이미지들이 다양한 클래스를 포함해야함(Diversity)</p>
 
-- [Metric Learning](#concept-metric) · 진화 계보 · 증강 뷰를 대조
+### Fréchet Inception Distance (FID) ↓
 
-###### 파생된 다음 개념
+<p>real image와 synthetic image의 feature분포가 얼마나 비슷한지</p>
 
-- [MoCo](#concept-moco) · 진화 계보 · 과거 key 재사용
-- [MoCo](#concept-moco) · 문제 → 해결 · 거대 배치 메모리 → 분리된 key 큐
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>FID</mtext><mo>&#x2248;</mo><mtext>distance</mtext><mrow intent=":fenced"><mo>(</mo><mi>&#x1D719;</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>x</mi></mrow><mrow><mtext>real</mtext></mrow></msub><mo>)</mo></mrow><mo>,</mo><mi>&#x1D719;</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>x</mi></mrow><mrow><mtext>gen</mtext></mrow></msub><mo>)</mo></mrow><mo>)</mo></mrow></math></div>
 
-###### 공유 기법
+### Precision &amp; Recall ↑
 
-- [CLIP](#concept-clip) · 공유 기법 · InfoNCE 대조 손실
+<p>Precision: 생성된 샘플이 실제 데이터처럼 보이는가? (Fidelity)</p>
 
-<a id="concept-moco"></a>
+<p>Recall: 생성된 샘플이 실제 데이터의 다양한 특성을 얼마나 잘 포함하는가? (Diversity)</p>
 
-### MoCo
+## Conditional VAE (CVAE)
 
-#### 메모리 큐와 모멘텀 인코더
+<p><strong>Motivation</strong> 생성 과정에 제어 가능한 조건 추가 (e.g. lable, attribute, text)</p>
 
-원문 [p. 17](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=17)
+<p><strong>Key Idea</strong> Encoder &amp; Decoder 모두 Condition <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi></math> input</p>
 
-현재 뷰를 query, 다른 증강 뷰를 positive key로 만든다. 과거의 key를 FIFO 큐에 보관해 배치 크기와 독립적으로 많은 negative를 확보한다. 새 key를 넣고 가장 오래된 key를 제거한다. key 인코더를 천천히 갱신해 서로 다른 시점의 표현이 비교 가능하도록 한다.
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-58.png" alt="28쪽 그림" loading="lazy" style="width:352px;max-width:100%;height:auto"></figure>
 
-##### 대조
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-59.png" alt="28쪽 그림" loading="lazy" style="width:329px;max-width:100%;height:auto"></figure>
 
-현재 뷰 → fθ → q  
-↓  
-다른 뷰 → fφ → k⁺  
-↓  
-k⁺와 큐의 k₁ … kK 비교  
-↓  
-InfoNCE  
-↓  
-새 key enqueue · 오래된 key dequeue
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mrow><mi>&#x1D53C;</mi></mrow><mrow><mi>&#x1D433;</mi><mo>&#x223C;</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D433;</mi><mo>&#x2223;</mo><mi>&#x1D431;</mi><mo>,</mo><mi>&#x1D432;</mi><mo>)</mo></mrow></mrow></msub><mrow intent=":fenced"><mo>[</mo><msub><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow><mi>p</mi></mrow></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>&#x2223;</mo><mi>&#x1D433;</mi><mo>,</mo><mi>&#x1D432;</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo>&#x2212;</mo><msub><mrow><mi>D</mi></mrow><mrow><mi>K</mi><mi>L</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D433;</mi><mo>&#x2223;</mo><mi>&#x1D431;</mi><mo>,</mo><mi>&#x1D432;</mi><mo>)</mo></mrow><mo>&#x2009;</mo><mo fence="false">&#x2016;</mo><mo>&#x2009;</mo><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D433;</mi><mo>)</mo></mrow><mo>)</mo></mrow></math></div>
 
-<a id="moco-3"></a>
+<p><strong>Sampling </strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>&#x1D433;</mi><mo>&#x223C;</mo><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D433;</mi><mo>)</mo></mrow><mo>=</mo><mi>&#x1D4A9;</mi><mrow intent=":fenced"><mo>(</mo><mn>0</mn><mo>,</mo><mi>&#x1D408;</mi><mo>)</mo></mrow></math>  <strong>Generate </strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>&#x1D431;</mi><mo>&#x223C;</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>&#x2223;</mo><mi>&#x1D433;</mi><mo>,</mo><mi>&#x1D432;</mi><mo>)</mo></mrow></math></p>
 
-##### Query · 역전파
+## PixelRNN &amp; PixelCNN
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>θ</mi><mo>←</mo><mi>θ</mi><mo>−</mo><mi>η</mi><msub><mi mathvariant="normal">∇</mi><mi>θ</mi></msub><mi mathvariant="script">L</mi></mrow><annotation encoding="application/x-tex">\theta\leftarrow\theta-\eta\nabla_\theta\mathcal L</annotation></semantics></math></span></div>
+<p><strong>Main Points</strong> pixel을 순차적으로 하나씩 autoregressive / condition = previous pixels</p>
 
-<a id="moco-4"></a>
-
-##### Key · 지수이동평균
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ϕ</mi><mo>←</mo><mi>m</mi><mi>ϕ</mi><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>m</mi><mo stretchy="false">)</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\phi\leftarrow m\phi+(1-m)\theta</annotation></semantics></math></span></div>
-
-<a id="moco-5"></a>
-
-| 비교 | Large Batch · SimCLR | Queue · MoCo |
-| --- | --- | --- |
-| Negative 출처 | 현재 미니배치 | 이전 배치의 key |
-| 연산 | 많은 뷰 순전파·역전파 | 저장한 key와 유사도 계산 |
-| 메모리 | 역전파용 활성값 유지 | 큐에 분리된 특징 벡터만 저장 |
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 17쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p17-82-778.png)
-
-[p. 17 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=17)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [SimCLR](#concept-simclr) · 진화 계보 · 과거 key 재사용
-- [SimCLR](#concept-simclr) · 문제 → 해결 · 거대 배치 메모리 → 분리된 key 큐
-
-###### 파생된 다음 개념
-
-- [BYOL](#concept-byol) · 진화 계보 · negative 없는 표현 예측
-- [BYOL](#concept-byol) · 문제 → 해결 · negative 저장 비용 → 비대칭 예측
-
-###### 공유 기법
-
-- [BYOL](#concept-byol) · 공유 기법 · EMA · 느리게 갱신하는 목표 인코더
-- [DINO](#concept-dino) · 공유 기법 · EMA · 느리게 갱신하는 목표 인코더
-- [I-JEPA](#concept-jepa) · 공유 기법 · EMA · 느리게 갱신하는 목표 인코더
-
-<a id="concept-byol"></a>
-
-### BYOL
-
-#### 음성 샘플 없는 표현 예측
-
-원문 [p. 18](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=18)
-
-하나의 뷰에서 다른 뷰의 표현을 예측한다. Online(Student)은 encoder·projector·predictor를 역전파로 갱신하고, Target(Teacher)은 encoder·projector를 online의 EMA로 갱신한다. Target에는 predictor가 없고 stop-gradient를 건다. 이 비대칭 구조가 모든 입력이 같은 벡터가 되는 representation collapse를 피하는 데 기여한다.
-
-##### 두 증강 뷰
-
-뷰 1 → ResNet → MLP projection → MLP predictor u  
-↓  
-뷰 2 → EMA ResNet → MLP projection v  
-↓  
-정규화 후 MSE · 목표 분기 역전파 차단
-
-<a id="byol-3"></a>
-
-##### 정규화 벡터의 거리
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><msubsup><mrow><mo fence="true">∥</mo><mfrac><mi>u</mi><mrow><mi mathvariant="normal">∥</mi><mi>u</mi><mi mathvariant="normal">∥</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mi mathvariant="normal">sg</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><mrow><mi mathvariant="normal">∥</mi><mi>v</mi><mi mathvariant="normal">∥</mi></mrow></mfrac><mo fence="true">∥</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><mn>2</mn><mo>−</mo><mn>2</mn><mfrac><mrow><mo stretchy="false">⟨</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">⟩</mo></mrow><mrow><mi mathvariant="normal">∥</mi><mi>u</mi><mi mathvariant="normal">∥</mi><mi mathvariant="normal">∥</mi><mi>v</mi><mi mathvariant="normal">∥</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathcal L=\left\|\frac{u}{\|u\|}-\frac{\operatorname{sg}(v)}{\|v\|}\right\|_2^2=2-2\frac{\langle u,v\rangle}{\|u\|\|v\|}</annotation></semantics></math></span></div>
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 18쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p18-82-378.png)
-
-[p. 18 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=18)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [MoCo](#concept-moco) · 진화 계보 · negative 없는 표현 예측
-- [MoCo](#concept-moco) · 문제 → 해결 · negative 저장 비용 → 비대칭 예측
-
-###### 파생된 다음 개념
-
-- [DINO](#concept-dino) · 진화 계보 · 벡터 대신 분포 증류
-
-###### 공유 기법
-
-- [MoCo](#concept-moco) · 공유 기법 · EMA · 느리게 갱신하는 목표 인코더
-- [DINO](#concept-dino) · 공유 기법 · EMA · 느리게 갱신하는 목표 인코더
-- [I-JEPA](#concept-jepa) · 공유 기법 · EMA · 느리게 갱신하는 목표 인코더
-
-<a id="concept-dino"></a>
-
-### DINO
-
-#### 전역 뷰의 분포를 부분 뷰로 예측
-
-원문 [p. 18](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=18) · [p. 19](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=19)
-
-Self-distillation에서 Teacher는 global crop을, Student는 global·local crop을 본다. 같은 이미지의 서로 다른 crop에서 학생이 교사의 의사 라벨 분포를 맞추면서 부분에서 객체 전체를 추론한다. 음성 샘플과 수동 라벨이 필요 없다. 여러 crop의 계산 비용과 풍부한 감독 신호가 맞바뀐다.
-
-##### 교사 목표
-
-Global crop  
-↓  
-EMA Teacher logits  
-↓  
-이동평균 중심 빼기  
-↓  
-낮은 온도로 sharpening  
-↓  
-stop-gradient 목표 분포
-
-##### 학생 경로
-
-Global / local crops  
-↓  
-Student logits  
-↓  
-softmax  
-↓  
-교사 목표와 교차 엔트로피  
-↓  
-학생 역전파 → 교사 EMA
-
-<a id="dino-4"></a>
-
-##### 분포 일치
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>k</mi></munder><mi mathvariant="normal">sg</mi><mo>⁡</mo><mo stretchy="false">(</mo><msubsup><mi>p</mi><mi>t</mi><mi>k</mi></msubsup><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><msubsup><mi>p</mi><mi>s</mi><mi>k</mi></msubsup></mrow><annotation encoding="application/x-tex">\mathcal L=-\sum_k\operatorname{sg}(p_t^k)\log p_s^k</annotation></semantics></math></span></div>
-
-<a id="dino-5"></a>
-
-##### 교사 분포
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mi>t</mi></msub><mo>=</mo><mi mathvariant="normal">softmax</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo stretchy="false">(</mo><msub><mi>u</mi><mi>t</mi></msub><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><msub><mi>τ</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p_t=\operatorname{softmax}((u_t-c)/\tau_t)</annotation></semantics></math></span></div>
-
-Centering은 특정 출력 차원이 지배하는 현상을 줄인다. Sharpening은 지나치게 평평한 분포를 피하고 교사가 확신 있는 표적을 주게 한다.
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 18쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p18-378-778.png)
-
-[p. 18 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=18)
-
-![원문 19쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p19-80-319.png)
-
-[p. 19 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=19)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [BYOL](#concept-byol) · 진화 계보 · 벡터 대신 분포 증류
-
-###### 공유 기법
-
-- [MoCo](#concept-moco) · 공유 기법 · EMA · 느리게 갱신하는 목표 인코더
-- [BYOL](#concept-byol) · 공유 기법 · EMA · 느리게 갱신하는 목표 인코더
-- [I-JEPA](#concept-jepa) · 공유 기법 · EMA · 느리게 갱신하는 목표 인코더
-
-<a id="concept-mae"></a>
-
-### MAE
-
-#### 가린 패치의 픽셀 복원
-
-원문 [p. 19](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=19)
-
-무작위로 패치를 가린 뒤 무거운 Encoder에는 보이는 패치만 보낸다. 가벼운 Decoder가 원래 위치에 mask token을 채우고 픽셀을 예측한다. 비대칭 구조가 인코더 계산량을 줄인다.
-
-##### 비대칭 인코더–디코더
-
-패치 분할  
-↓  
-무작위 마스킹  
-↓  
-Visible patch만 Encoder  
-↓  
-위치 복원 + mask token  
-↓  
-경량 Decoder  
-↓  
-가린 위치에서만 MSE
-
-<a id="mae-3"></a>
-
-##### 마스크 집합 M의 복원
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi mathvariant="normal">∣</mi><mi mathvariant="script">M</mi><mi mathvariant="normal">∣</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="script">M</mi></mrow></munder><mi mathvariant="normal">∥</mi><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>i</mi></msub><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathcal L=\frac1{|\mathcal M|}\sum_{i\in\mathcal M}\|x_i-\hat x_i\|_2^2</annotation></semantics></math></span></div>
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 19쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p19-319-778.png)
-
-[p. 19 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=19)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Vision Transformer](#concept-vit) · 진화 계보 · 패치를 가려 자기지도 학습
-
-###### 파생된 다음 개념
-
-- [I-JEPA](#concept-jepa) · 진화 계보 · 픽셀 복원에서 잠재 표적 예측
-- [I-JEPA](#concept-jepa) · 문제 → 해결 · 픽셀 세부 편향 → 잠재 표현 예측
-
-<a id="concept-jepa"></a>
-
-### I-JEPA
-
-#### 픽셀에서 잠재 표현 예측으로
-
-원문 [p. 20](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=20)
-
-Joint-Embedding Predictive Architecture는 가려진 영역의 색·질감 대신 의미적 표현을 표적으로 삼는다. Context Encoder는 보이는 패치만 처리한다. Target Encoder는 전체 이미지를 처리한 뒤 목표 위치의 표현만 꺼내며 EMA로 갱신한다.
-
-##### 문맥 분기
-
-Visible context → Context Encoder  
-↓  
-문맥 z + 공유 mask token 및 목표 위치 임베딩  
-↓  
-경량 ViT predictor  
-↓  
-목표별 예측 ẑ
-
-##### 목표 분기
-
-전체 이미지  
-↓  
-EMA Target Encoder  
-↓  
-목표 영역 벡터만 선택  
-↓  
-stop-gradient  
-↓  
-예측과 L₂ 거리
-
-<a id="jepa-4"></a>
-
-##### 표현 예측
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>z</mi><mo>^</mo></mover><mi>i</mi></msub><mo>=</mo><msub><mi>g</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><msub><mi>z</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">t</mi></mrow></msub><mo separator="true">,</mo><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi mathvariant="script">L</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi mathvariant="normal">∣</mi><mi mathvariant="script">M</mi><mi mathvariant="normal">∣</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="script">M</mi></mrow></munder><mi mathvariant="normal">∥</mi><msub><mover accent="true"><mi>z</mi><mo>^</mo></mover><mi>i</mi></msub><mo>−</mo><mi mathvariant="normal">sg</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\hat z_i=g_\phi(z_{\rm context},m_i),\qquad \mathcal L=\frac1{|\mathcal M|}\sum_{i\in\mathcal M}\|\hat z_i-\operatorname{sg}(z_i)\|_2^2</annotation></semantics></math></span></div>
-
-<a id="jepa-5"></a>
-
-| 방법 | 표적 | 예측 공간 | 강조하는 정보 |
-| --- | --- | --- | --- |
-| MAE | 가린 패치 | Pixel space | 시각적 세부 |
-| I-JEPA | 목표 영역 | Latent space | 의미 구조 |
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 20쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p20-82-778.png)
-
-[p. 20 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=20)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [MAE](#concept-mae) · 진화 계보 · 픽셀 복원에서 잠재 표적 예측
-- [MAE](#concept-mae) · 문제 → 해결 · 픽셀 세부 편향 → 잠재 표현 예측
-
-###### 공유 기법
-
-- [MoCo](#concept-moco) · 공유 기법 · EMA · 느리게 갱신하는 목표 인코더
-- [BYOL](#concept-byol) · 공유 기법 · EMA · 느리게 갱신하는 목표 인코더
-- [DINO](#concept-dino) · 공유 기법 · EMA · 느리게 갱신하는 목표 인코더
-
-<a id="chapter-5"></a>
-
-## 멀티모달 &amp; VLM
-
-VISION–LANGUAGE
-
-이미지–텍스트 정렬 · 생성
-
-원문 21–24쪽 · 5개 개념
-
-- [CLIP](#concept-clip) · 이미지와 문장을 같은 공간에 정렬 · p. 21–22
-- [Zero-shot &amp; Prompts](#concept-prompt) · 학습 없이 클래스 이름으로 분류 · p. 22
-- [SigLIP](#concept-siglip) · 각 이미지–문장 쌍을 독립 판별 · p. 23
-- [BLIP](#concept-blip) · 웹 캡션 정제와 이해·생성 공동 학습 · p. 23–24
-- [Florence-2](#concept-florence) · 여러 비전 과제를 하나의 생성 형식으로 · p. 24
-
-<a id="concept-clip"></a>
-
-### CLIP
-
-#### 이미지와 문장을 같은 공간에 정렬
-
-원문 [p. 21](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=21) · [p. 22](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=22)
-
-이미지·텍스트 쌍 N개를 각자 인코딩하고 정규화해 N×N 유사도 행렬을 만든다. 대각선은 실제 짝, 나머지는 배치 내 다른 조합이다. 캡션·alt text·메타데이터·주변 문맥이 웹 학습 쌍의 출처다. 학습에는 둘 다 쓰고, 검색할 때는 한쪽 표현을 미리 계산해 둘 수 있다.
-
-##### 이미지 인코더
-
-바나나 이미지  
-↓  
-ViT-L/14 예시 · 16×16 = 256개 패치  
-↓  
-\[CLS\] + 위치 0, 패치 + 위치 1…256  
-↓  
-Transformer  
-↓  
-\[CLS\]의 이미지 임베딩
-
-##### 텍스트 인코더
-
-yellow / bunch / of / bananas  
-↓  
-위치 임베딩 + 종료 토큰  
-↓  
-Transformer · 최대 77토큰  
-↓  
-\[EOS\] 위치의 텍스트 임베딩
-
-<a id="clip-4"></a>
-
-##### 이미지 → 텍스트
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi>I</mi><mo>→</mo><mi>T</mi></mrow></msub><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mi>log</mi><mo>⁡</mo><mfrac><mrow><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mi mathvariant="normal">/</mi><mi>τ</mi><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><mi>j</mi></munder><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi mathvariant="normal">/</mi><mi>τ</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathcal L_{I\to T}=-\frac1N\sum_i\log\frac{\exp(s_{ii}/\tau)}{\sum_j\exp(s_{ij}/\tau)}</annotation></semantics></math></span></div>
-
-<a id="clip-5"></a>
-
-##### 텍스트 → 이미지
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi>T</mi><mo>→</mo><mi>I</mi></mrow></msub><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mi>log</mi><mo>⁡</mo><mfrac><mrow><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mi mathvariant="normal">/</mi><mi>τ</mi><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><mi>j</mi></munder><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>s</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mi mathvariant="normal">/</mi><mi>τ</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathcal L_{T\to I}=-\frac1N\sum_i\log\frac{\exp(s_{ii}/\tau)}{\sum_j\exp(s_{ji}/\tau)}</annotation></semantics></math></span></div>
-
-<a id="clip-6"></a>
-
-##### 대칭 InfoNCE
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">P</mi></mrow></msub><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><msub><mi mathvariant="script">L</mi><mrow><mi>I</mi><mo>→</mo><mi>T</mi></mrow></msub><mo>+</mo><msub><mi mathvariant="script">L</mi><mrow><mi>T</mi><mo>→</mo><mi>I</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal L_{\rm CLIP}=\tfrac12(\mathcal L_{I\to T}+\mathcal L_{T\to I})</annotation></semantics></math></span></div>
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 21쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p21-82-778.png)
-
-[p. 21 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=21)
-
-![원문 22쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p22-80-421.png)
-
-[p. 22 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=22)
-
-##### 연결 탐색
-
-###### 파생된 다음 개념
-
-- [SigLIP](#concept-siglip) · 진화 계보 · 쌍별 이진 정렬
-- [BLIP](#concept-blip) · 진화 계보 · 정렬에 이해·생성 결합
-- [Florence-2](#concept-florence) · 진화 계보 · 정렬에서 통합 과제 생성으로
-- [Zero-shot &amp; Prompts](#concept-prompt) · 진화 계보 · 텍스트를 분류기처럼 사용
-- [SigLIP](#concept-siglip) · 문제 → 해결 · 배치 softmax 의존 → 독립 sigmoid
-- [BLIP](#concept-blip) · 문제 → 해결 · 웹 캡션 노이즈 → Captioner + Filter
-
-###### 공유 기법
-
-- [Vision Transformer](#concept-vit) · 공유 기법 · 패치와 \[CLS\]로 시각 표현 추출
-- [SimCLR](#concept-simclr) · 공유 기법 · InfoNCE 대조 손실
-
-<a id="concept-prompt"></a>
-
-### Zero-shot &amp; Prompts
-
-#### 학습 없이 클래스 이름으로 분류
-
-원문 [p. 22](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=22)
-
-후보 클래스 이름을 자연어 템플릿에 넣어 텍스트 임베딩을 만든다. 예시에서는 10개 레이블을 미리 인코딩한다. 새 이미지와 가장 비슷한 클래스 문장을 선택한다.
-
-##### 프롬프트 앙상블
-
-각 클래스의 여러 문장  
-↓  
-각 문장 임베딩 정규화  
-↓  
-클래스별 평균 후 정규화  
-↓  
-이미지와 코사인 유사도  
-↓  
-최댓값 클래스
-
-“A photo of a dog, a type of pet.”처럼 단어에 문맥을 더한다. 강의는 프롬프트 앙상블 예에서 ImageNet Top-1이 약 3.5% 개선됐다고 기록한다. 이 수치는 해당 예시의 결과다.
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 22쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p22-421-778.png)
-
-[p. 22 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=22)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [CLIP](#concept-clip) · 진화 계보 · 텍스트를 분류기처럼 사용
-
-<a id="concept-siglip"></a>
-
-### SigLIP
-
-#### 각 이미지–문장 쌍을 독립 판별
-
-원문 [p. 23](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=23)
-
-CLIP의 이중 인코더를 유지하고 전체 배치의 softmax 분모를 없앤다. 대각선 짝은 +1, 다른 짝은 −1로 두고 각 쌍을 이진 분류한다. 로짓의 학습 가능한 스케일과 편향은 매칭 확률을 조정한다.
-
-<a id="siglip-2"></a>
-
-##### 유사도와 라벨
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>α</mi><msubsup><mi>I</mi><mi>i</mi><mi mathvariant="normal">⊤</mi></msubsup><msub><mi>T</mi><mi>j</mi></msub><mo>+</mo><mi>b</mi><mo separator="true">,</mo><mspace width="2em"/><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>21</mn><mo stretchy="false">[</mo><mi>i</mi><mo>=</mo><mi>j</mi><mo stretchy="false">]</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s_{ij}=\alpha I_i^\top T_j+b,\qquad y_{ij}=2\mathbf1[i=j]-1</annotation></semantics></math></span></div>
-
-<a id="siglip-3"></a>
-
-##### 한 쌍과 전체 손실
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mo>−</mo><mi>log</mi><mo>⁡</mo><mi>σ</mi><mo stretchy="false">(</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi mathvariant="script">L</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi mathvariant="normal">ℓ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\ell_{ij}=-\log\sigma(y_{ij}s_{ij}),\qquad \mathcal L=\frac1N\sum_{i=1}^N\sum_{j=1}^N\ell_{ij}</annotation></semantics></math></span></div>
-
-쌍별 손실을 블록 단위 또는 여러 장치에서 계산할 수 있어 메모리 효율과 소배치 학습에 유리하다. 모든 쌍을 평가하면 쌍의 개수는 여전히 N²이다.
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 23쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p23-82-393.png)
-
-[p. 23 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=23)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [CLIP](#concept-clip) · 진화 계보 · 쌍별 이진 정렬
-- [CLIP](#concept-clip) · 문제 → 해결 · 배치 softmax 의존 → 독립 sigmoid
-
-<a id="concept-blip"></a>
-
-### BLIP
-
-#### 웹 캡션 정제와 이해·생성 공동 학습
-
-원문 [p. 23](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=23) · [p. 24](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=24)
-
-Captioner가 합성 캡션을 만들고 Filter가 이미지와 어울리지 않는 원문·합성 캡션을 제거한다. 더 깨끗한 쌍으로 이해와 생성 모델을 학습하는 bootstrapping이다.
-
-##### 데이터 정제
-
-노이즈가 있는 웹 이미지·문장  
-↓  
-Captioner가 후보 추가  
-↓  
-Filter가 불일치 제거  
-↓  
-정제된 감독 쌍
-
-<a id="blip-3"></a>
-
-| 학습 모드 | 텍스트 self-attention | 이미지 cross-attention | 과제 |
-| --- | --- | --- | --- |
-| Unimodal encoder | 양방향 | 없음 | ITC · 독립 인코딩 후 정렬 |
-| Image-grounded text encoder | 양방향 | 있음 | ITM · 일치 판별/필터 |
-| Image-grounded text decoder | Causal | 있음 | LM · 이미지 조건 캡션 생성 |
-
-<a id="blip-4"></a>
-
-##### ITC · 대조 정렬
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">C</mi></mrow></msub><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><msub><mi mathvariant="script">L</mi><mrow><mi>I</mi><mo>→</mo><mi>T</mi></mrow></msub><mo>+</mo><msub><mi mathvariant="script">L</mi><mrow><mi>T</mi><mo>→</mo><mi>I</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal L_{\rm ITC}=\tfrac12(\mathcal L_{I\to T}+\mathcal L_{T\to I})</annotation></semantics></math></span></div>
-
-<a id="blip-5"></a>
-
-##### ITM · 이진 교차 엔트로피
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">M</mi></mrow></msub><mo>=</mo><mo>−</mo><mo stretchy="false">[</mo><mi>y</mi><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi></mrow></msub><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\mathcal L_{\rm ITM}=-[y\log p_{\rm match}+(1-y)\log(1-p_{\rm match})]</annotation></semantics></math></span></div>
-
-<a id="blip-6"></a>
-
-##### 캡션 확률
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>T</mi><mo>∣</mo><mi>I</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>L</mi></munderover><mi>p</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>w</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo separator="true">,</mo><mi>I</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p(T\mid I)=\prod_{t=1}^L p(w_t\mid w_{&lt;t},I)</annotation></semantics></math></span></div>
-
-<a id="blip-7"></a>
-
-##### LM · 토큰 NLL
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">M</mi></mrow></msub><mo>=</mo><mo>−</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>L</mi></munderover><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>w</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo separator="true">,</mo><mi>I</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal L_{\rm LM}=-\sum_{t=1}^L\log p(w_t\mid w_{&lt;t},I)</annotation></semantics></math></span></div>
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 23쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p23-393-778.png)
-
-[p. 23 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=23)
-
-![원문 24쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p24-80-264.png)
-
-[p. 24 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=24)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [CLIP](#concept-clip) · 진화 계보 · 정렬에 이해·생성 결합
-- [CLIP](#concept-clip) · 문제 → 해결 · 웹 캡션 노이즈 → Captioner + Filter
-
-###### 파생된 다음 개념
-
-- [Florence-2](#concept-florence) · 진화 계보 · 여러 과제를 생성 형식으로
-
-<a id="concept-florence"></a>
-
-### Florence-2
-
-#### 여러 비전 과제를 하나의 생성 형식으로
-
-원문 [p. 24](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=24)
-
-그림과 task prompt를 함께 주고 답을 시퀀스로 생성한다. 같은 두 남자 사진에도 요청에 따라 문장, 객체 이름과 좌표, 지정한 물체의 상자 또는 경계 다각형을 출력한다.
-
-<a id="florence-2"></a>
-
-##### 통합 모델
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>f</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><mi>p</mi><mo stretchy="false">(</mo><msub><mi>y</mi><mi>k</mi></msub><mo>∣</mo><msub><mi>y</mi><mrow><mo>&lt;</mo><mi>k</mi></mrow></msub><mo separator="true">,</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y=f_\theta(x,t),\qquad p(y\mid x,t)=\prod_{k=1}^K p(y_k\mid y_{&lt;k},x,t)</annotation></semantics></math></span></div>
-
-<a id="florence-3"></a>
-
-##### 토큰 수준 NLL
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mo>−</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy="false">(</mo><msub><mi>y</mi><mi>k</mi></msub><mo>∣</mo><msub><mi>y</mi><mrow><mo>&lt;</mo><mi>k</mi></mrow></msub><mo separator="true">,</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal L=-\sum_{k=1}^K\log p(y_k\mid y_{&lt;k},x,t)</annotation></semantics></math></span></div>
-
-<a id="florence-4"></a>
-
-| 프롬프트 | 그림의 출력 예시 |
-| --- | --- |
-| Captioning | 명찰을 단 남자 두 명이 행사장에 앉아 있다는 문장 |
-| Object detection | 사람 \[35,80,225,455\], \[230,80,410,455\], 가방 \[160,310,345,455\], 의자 \[40,160,440,455\] |
-| Grounding · the white bag | \[160,310,345,455\] |
-| Segmentation · the white bag | \[(x₀,y₀), (x₁,y₁), …, (xₙ,yₙ)\] 경계 좌표열 |
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 24쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p24-264-778.png)
-
-[p. 24 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=24)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [BLIP](#concept-blip) · 진화 계보 · 여러 과제를 생성 형식으로
-- [CLIP](#concept-clip) · 진화 계보 · 정렬에서 통합 과제 생성으로
-
-<a id="chapter-6"></a>
-
-## 생성 모델
-
-GENERATIVE MODELS
-
-VAE · GAN · 이산 토큰 생성
-
-원문 25–39쪽 · 21개 개념
-
-- [Generative Modeling](#concept-generative) · 분포를 학습하고 새 표본 만들기 · p. 25
-- [Autoencoder](#concept-ae) · 압축과 복원의 공동 학습 · p. 25
-- [Denoising Autoencoder](#concept-dae) · 손상된 입력에서 깨끗한 목표로 · p. 26
-- [VAE](#concept-vae) · 연속 잠재 분포와 변분 하한 · p. 26–27
-- [Posterior Collapse](#concept-collapse) · 입력 정보가 잠재 변수에서 사라질 때 · p. 27
-- [KL Annealing &amp; β-VAE](#concept-kl) · 잠재 정보와 정규화의 균형 · p. 27
-- [생성 모델 평가](#concept-metrics) · 충실도와 다양성을 구분하기 · p. 27–28
-- [Conditional VAE](#concept-cvae) · 인코더와 디코더에 조건 주입 · p. 28
-- [PixelRNN](#concept-pixelrnn) · 픽셀과 RGB의 조건부 분해 · p. 28–29
-- [PixelCNN](#concept-pixelcnn) · 미래를 가리는 합성곱 · p. 30, 34–35
-- [GAN](#concept-gan) · 생성자와 판별자의 교대 학습 · p. 30–31
-- [Non-saturating Loss](#concept-nonsat) · 약한 생성자에 강한 학습 신호 · p. 31
-- [DCGAN](#concept-dcgan) · 잠재 벡터를 합성곱으로 업샘플링 · p. 31–32
-- [ProGAN](#concept-progan) · 저해상도부터 점진적으로 성장 · p. 32
-- [StyleGAN](#concept-stylegan) · 스타일과 확률적 디테일 분리 · p. 33
-- [VQ-VAE](#concept-vqvae) · 연속 특징을 이산 코드로 양자화 · p. 33–35
-- [이산 잠재 Prior](#concept-vqprior) · 코드 격자의 공간 구조 학습 · p. 34–35
-- [VQGAN](#concept-vqgan) · 지각 손실과 패치 판별을 더한 토크나이저 · p. 35–36
-- [Transformer Prior](#concept-vqstage) · 이미지 또는 텍스트를 조건으로 코드 생성 · p. 36–37
-- [DALL-E](#concept-dalle) · 텍스트와 이미지 ID를 한 시퀀스로 · p. 37–38
-- [Craiyon](#concept-craiyon) · 생성 중 전체 텍스트 표현에 접근 · p. 39
-
-<a id="concept-generative"></a>
-
-### Generative Modeling
-
-#### 분포를 학습하고 새 표본 만들기
-
-원문 [p. 25](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=25)
-
-실제 분포 p(x)는 알 수 없지만 관측 표본으로 경험분포를 만든다. 모델 분포가 이를 잘 근사하면 학습에 쓰지 않은 새 데이터를 샘플링할 수 있다.
-
-<a id="generative-2"></a>
-
-##### 분포와 표본
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">{</mo><msup><mi>x</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msup><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msup><mi>x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">}</mo><mo>∼</mo><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≈</mo><msub><mi>p</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi>x</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>∼</mo><msub><mi>p</mi><mi>θ</mi></msub></mrow><annotation encoding="application/x-tex">\{x^{(1)},\ldots,x^{(n)}\}\sim p(x),\qquad p_\theta(x)\approx p_{\rm data}(x),\qquad x_{\rm new}\sim p_\theta</annotation></semantics></math></span></div>
-
-<a id="generative-3"></a>
-
-| 접근 | 학습하는 표현 | 예 |
-| --- | --- | --- |
-| Explicit | 우도 또는 그 하한 등 분포를 명시적으로 다룸 | PixelCNN, VAE |
-| Implicit | 밀도값 없이도 생성기로 샘플을 얻음 | GAN |
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 25쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p25-82-340.png)
-
-[p. 25 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=25)
-
-##### 연결 탐색
-
-###### 파생된 다음 개념
-
-- [Autoencoder](#concept-ae) · 진화 계보 · 압축과 복원
-- [PixelRNN](#concept-pixelrnn) · 진화 계보 · 픽셀 확률 직접 모델링
-- [GAN](#concept-gan) · 진화 계보 · 암묵적 생성분포 학습
-
-<a id="concept-ae"></a>
-
-### Autoencoder
-
-#### 압축과 복원의 공동 학습
-
-원문 [p. 25](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=25)
-
-인코더 h가 고차원 입력을 잠재 벡터 z로 압축하고 디코더 g가 이를 원래 입력으로 복원한다. 이미지·오디오·텍스트 등에서 특징을 학습한다. 표현 추출 목적이라면 훈련 뒤 디코더를 떼고 인코더만 사용할 수 있다.
-
-##### 복원
-
-원본 x · a×b×3  
-↓  
-Encoder h(x)  
-↓  
-잠재 z  
-↓  
-Decoder g(z)  
-↓  
-복원 x̂
-
-<a id="ae-3"></a>
-
-##### MSE · 샘플 평균
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>n</mi></munder><mi mathvariant="normal">∥</mi><msup><mi>x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo>−</mo><msup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mrow><mi>n</mi><mo separator="true">,</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo separator="true">,</mo><mi>k</mi></mrow></munder><mo stretchy="false">(</mo><msubsup><mi>x</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>−</mo><msubsup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mrow><mi>i</mi><mi>j</mi><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msubsup><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathcal L=\frac1N\sum_n\|x^{(n)}-\hat x^{(n)}\|_2^2=\frac1N\sum_{n,i,j,k}(x_{ijk}^{(n)}-\hat x_{ijk}^{(n)})^2</annotation></semantics></math></span></div>
-
-<a id="ae-4"></a>
-
-##### 일반 교차 엔트로피
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><munderover><mo>∑</mo><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><mi>C</mi></munderover><msubsup><mi>x</mi><mi>c</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msubsup><mi>log</mi><mo>⁡</mo><msubsup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>c</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">\mathcal L=-\frac1N\sum_{n=1}^N\sum_{c=1}^C x_c^{(n)}\log\hat x_c^{(n)}</annotation></semantics></math></span></div>
-
-<a id="ae-5"></a>
-
-##### 픽셀 채널별 256단계 분류
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>a</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>b</mi></munderover><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><munderover><mo>∑</mo><mrow><mi>l</mi><mo>=</mo><mn>1</mn></mrow><mn>256</mn></munderover><msubsup><mi>x</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi><mi>l</mi></mrow><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msubsup><mi>log</mi><mo>⁡</mo><msubsup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mrow><mi>i</mi><mi>j</mi><mi>k</mi><mi>l</mi></mrow><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">\mathcal L=-\frac1N\sum_{n=1}^N\sum_{i=1}^a\sum_{j=1}^b\sum_{k=1}^3\sum_{l=1}^{256}x_{ijkl}^{(n)}\log\hat x_{ijkl}^{(n)}</annotation></semantics></math></span></div>
-
-회귀형 MSE는 강도를 실수로 비교한다. 분류형 복원은 각 RGB 채널에서 정답 강도의 원-핫 벡터와 예측 확률을 비교한다.
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 25쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p25-340-778.png)
-
-[p. 25 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=25)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Generative Modeling](#concept-generative) · 진화 계보 · 압축과 복원
-
-###### 파생된 다음 개념
-
-- [VAE](#concept-vae) · 진화 계보 · 잠재 분포에서 샘플링
-- [Denoising Autoencoder](#concept-dae) · 진화 계보 · 손상된 관측에서 복원
-
-<a id="concept-dae"></a>
-
-### Denoising Autoencoder
-
-#### 손상된 입력에서 깨끗한 목표로
-
-원문 [p. 26](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=26)
-
-노이즈를 더한 입력을 인코딩하지만 복원 정답은 원래 데이터다. 단순 복사에 의존하기 어려워 노이즈에 견디는 특징을 학습한다.
-
-##### 학습 쌍
-
-깨끗한 x  
-↓  
-noise → 손상된 x̃  
-↓  
-h → z → g  
-↓  
-깨끗한 x와 비교
-
-<a id="dae-3"></a>
-
-##### 복원 손실
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>n</mi></munder><mi mathvariant="normal">∥</mi><msup><mi>x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo>−</mo><mi>g</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">(</mo><msup><mover accent="true"><mi>x</mi><mo>~</mo></mover><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo><mo stretchy="false">)</mo><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathcal L=\frac1N\sum_n\|x^{(n)}-g(h(\tilde x^{(n)}))\|_2^2</annotation></semantics></math></span></div>
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 26쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p26-82-185.png)
-
-[p. 26 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=26)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Autoencoder](#concept-ae) · 진화 계보 · 손상된 관측에서 복원
-
-<a id="concept-vae"></a>
-
-### VAE
-
-#### 연속 잠재 분포와 변분 하한
-
-원문 [p. 26](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=26) · [p. 27](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=27)
-
-인코더는 입력마다 다른 평균과 표준편차를 출력해 실제 사후분포를 근사한다. 입력에 무관한 표준정규 prior에서 뽑은 표본도 해석되도록 복원과 KL 정규화를 함께 학습한다. 픽셀 단위 평균을 예측하는 복원 항은 모호한 디테일을 흐리게 만들 수 있다.
-
-<a id="vae-2"></a>
-
-##### 근사 사후와 prior
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>q</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mi>μ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi mathvariant="normal">diag</mi><mo>⁡</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>≈</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><mi>p</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>I</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q_\phi(z\mid x)=\mathcal N(\mu(x),\operatorname{diag}\sigma^2(x))\approx p_\theta(z\mid x),\quad p(z)=\mathcal N(0,I)</annotation></semantics></math></span></div>
-
-<a id="vae-3"></a>
-
-##### 재매개변수화
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><mi>μ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>σ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>⊙</mo><mi>ϵ</mi><mo separator="true">,</mo><mspace width="2em"/><mi>ϵ</mi><mo>∼</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>I</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">z=\mu(x)+\sigma(x)\odot\epsilon,\qquad\epsilon\sim\mathcal N(0,I)</annotation></semantics></math></span></div>
-
-<a id="vae-4"></a>
-
-##### 최대화하는 ELBO
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≥</mo><msub><mi mathvariant="double-struck">E</mi><msub><mi>q</mi><mi>ϕ</mi></msub></msub><mo stretchy="false">[</mo><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo>∣</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>−</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>q</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mi>p</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\log p_\theta(x)\ge \mathbb E_{q_\phi}[\log p_\theta(x\mid z)]-D_{\rm KL}(q_\phi(z\mid x)\|p(z))</annotation></semantics></math></span></div>
-
-<a id="vae-5"></a>
-
-##### 최소화하는 손실
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>n</mi></munder><mo stretchy="false">[</mo><mo>−</mo><msub><mi mathvariant="double-struck">E</mi><mrow><msub><mi>q</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo>∣</mo><msup><mi>x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo></mrow></msub><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msup><mi>x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo>∣</mo><mi>z</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>q</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo>∣</mo><msup><mi>x</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mi>p</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\mathcal L=\frac1N\sum_n[-\mathbb E_{q_\phi(z\mid x^{(n)})}\log p_\theta(x^{(n)}\mid z)+D_{\rm KL}(q_\phi(z\mid x^{(n)})\|p(z))]</annotation></semantics></math></span></div>
-
-<a id="vae-6"></a>
-
-##### 대각 가우시안 KL
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi mathvariant="normal">∣</mi><mi>z</mi><mi mathvariant="normal">∣</mi></mrow></munderover><mo stretchy="false">(</mo><msubsup><mi>μ</mi><mi>r</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>r</mi><mn>2</mn></msubsup><mo>−</mo><mi>log</mi><mo>⁡</mo><msubsup><mi>σ</mi><mi>r</mi><mn>2</mn></msubsup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D_{\rm KL}=\tfrac12\sum_{r=1}^{|z|}(\mu_r^2+\sigma_r^2-\log\sigma_r^2-1)</annotation></semantics></math></span></div>
-
-##### 학습
-
-x → Encoder  
-↓  
-μ, σ와 ε → z  
-↓  
-Decoder pθ(x│z)  
-↓  
-복원 오차 + KL
-
-##### 생성
-
-z \~ N(0,I)  
-↓  
-학습된 Decoder  
-↓  
-x \~ pθ(x│z)
-
-재매개변수화는 무작위성을 ε로 분리해 μ, σ까지 미분이 전달되도록 한다. 복원 분포를 256개 강도의 범주분포로 택하면 각 위치·채널에 교차 엔트로피를 쓴다.
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 26쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p26-185-778.png)
-
-[p. 26 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=26)
-
-![원문 27쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p27-80-358.png)
-
-[p. 27 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=27)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Autoencoder](#concept-ae) · 진화 계보 · 잠재 분포에서 샘플링
-
-###### 파생된 다음 개념
-
-- [Conditional VAE](#concept-cvae) · 진화 계보 · 조건으로 생성 제어
-- [Posterior Collapse](#concept-collapse) · 진화 계보 · 잠재 변수가 무시되는 경우
-- [생성 모델 평가](#concept-metrics) · 진화 계보 · 생성 품질·다양성 평가
-- [VQ-VAE](#concept-vqvae) · 진화 계보 · 연속 잠재에서 이산 코드로
-- [VQ-VAE](#concept-vqvae) · 문제 → 해결 · 흐릿한 복원 문제에 접근 → 이산 표현
-
-<a id="concept-collapse"></a>
-
-### Posterior Collapse
-
-#### 입력 정보가 잠재 변수에서 사라질 때
-
-원문 [p. 27](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=27)
-
-q(z│x)가 모든 x에서 prior와 거의 같아지면 z로 입력을 구별하기 어렵다. 강력한 디코더가 z를 무시하고도 복원하면 잠재 표현을 사용하는 이점이 사라진다.
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 27쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p27-358-415.png)
-
-[p. 27 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=27)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [VAE](#concept-vae) · 진화 계보 · 잠재 변수가 무시되는 경우
-
-###### 파생된 다음 개념
-
-- [KL Annealing &amp; β-VAE](#concept-kl) · 진화 계보 · KL 가중치 조절
-- [KL Annealing &amp; β-VAE](#concept-kl) · 문제 → 해결 · 무정보 잠재 변수 → KL annealing / β 조정
-
-<a id="concept-kl"></a>
-
-### KL Annealing &amp; β-VAE
-
-#### 잠재 정보와 정규화의 균형
-
-원문 [p. 27](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=27)
-
-KL Annealing은 학습 초기에 작은 KL 가중치로 복원 정보를 먼저 학습하고 이후 가중치를 높인다. β-VAE는 KL 항에 조절 계수를 둔다. 강의에서처럼 β를 낮추면 z의 정보 보존을 장려한다. β&gt;1을 쓰는 설정은 정규화를 강화하므로 collapse 완화를 자동으로 보장하지 않는다.
-
-<a id="kl-2"></a>
-
-##### 가중 목적함수
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mi>β</mi></msub><mo>=</mo><mo>−</mo><msub><mi mathvariant="double-struck">E</mi><mi>q</mi></msub><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo>∣</mo><mi>z</mi><mo stretchy="false">)</mo><mo>+</mo><mi>β</mi><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>q</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mi>p</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal L_\beta=-\mathbb E_q\log p_\theta(x\mid z)+\beta D_{\rm KL}(q_\phi(z\mid x)\|p(z))</annotation></semantics></math></span></div>
-
-##### 잠재 공간 조작
-
-z₁과 z₂ 사이 선형 보간  
-↓  
-중간 코드를 Decoder에 입력  
-↓  
-출력 변화 관찰
-
-가까운 벡터는 유사한 출력을 낼 수 있다. 웃음에 대응하는 방향을 찾아 잠재 벡터를 이동시키면 얼굴의 웃는 정도를 조절할 수 있다.
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 27쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p27-415-558.png)
-
-[p. 27 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=27)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Posterior Collapse](#concept-collapse) · 진화 계보 · KL 가중치 조절
-- [Posterior Collapse](#concept-collapse) · 문제 → 해결 · 무정보 잠재 변수 → KL annealing / β 조정
-
-<a id="concept-metrics"></a>
-
-### 생성 모델 평가
-
-#### 충실도와 다양성을 구분하기
-
-원문 [p. 27](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=27) · [p. 28](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=28)
-
-Inception Score는 개별 이미지가 한 클래스에 뚜렷하고 전체 샘플의 예측 클래스는 다양할수록 커진다. FID는 실제·생성 이미지의 특징 분포를 가우시안으로 근사해 평균과 공분산의 거리를 측정한다. Precision과 Recall을 나누면 일부 모드만 잘 생성하는 경우를 구별할 수 있다.
-
-<a id="metrics-2"></a>
-
-##### Inception Score
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">S</mi></mrow><mo>=</mo><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi mathvariant="double-struck">E</mi><mi>x</mi></msub><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{IS}=\exp(\mathbb E_x D_{\rm KL}(p(y\mid x)\|p(y)))</annotation></semantics></math></span></div>
-
-<a id="metrics-3"></a>
-
-##### Fréchet Inception Distance
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">D</mi></mrow><mo>=</mo><mi mathvariant="normal">∥</mi><msub><mi>μ</mi><mi>r</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>g</mi></msub><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">(</mo><msub><mi mathvariant="normal">Σ</mi><mi>r</mi></msub><mo>+</mo><msub><mi mathvariant="normal">Σ</mi><mi>g</mi></msub><mo>−</mo><mn>2</mn><mo stretchy="false">(</mo><msubsup><mi mathvariant="normal">Σ</mi><mi>r</mi><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msubsup><msub><mi mathvariant="normal">Σ</mi><mi>g</mi></msub><msubsup><mi mathvariant="normal">Σ</mi><mi>r</mi><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msubsup><msup><mo stretchy="false">)</mo><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{FID}=\|\mu_r-\mu_g\|_2^2+\mathrm{Tr}(\Sigma_r+\Sigma_g-2(\Sigma_r^{1/2}\Sigma_g\Sigma_r^{1/2})^{1/2})</annotation></semantics></math></span></div>
-
-<a id="metrics-4"></a>
-
-| 지표 | 좋은 방향 | 무엇을 보는가 |
-| --- | --- | --- |
-| IS | ↑ | 개별 분류 확신 + 전체 클래스 다양성 |
-| FID | ↓ | 실제·생성 특징 분포의 근접성 |
-| Precision | ↑ | 생성 샘플 중 실제 데이터 영역에 속하는 비율 · Fidelity |
-| Recall | ↑ | 실제 데이터 영역을 생성 분포가 덮는 정도 · Diversity |
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 27쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p27-558-778.png)
-
-[p. 27 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=27)
-
-![원문 28쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p28-80-170.png)
-
-[p. 28 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=28)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [VAE](#concept-vae) · 진화 계보 · 생성 품질·다양성 평가
-
-<a id="concept-cvae"></a>
-
-### Conditional VAE
-
-#### 인코더와 디코더에 조건 주입
-
-원문 [p. 28](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=28)
-
-라벨·속성·텍스트 등 조건 y를 양쪽에 제공하면 원하는 조건을 지정해 생성할 수 있다. 강의 그림에서는 y=3과 잠재 표본 z₁로 숫자 3 이미지를 만든다.
-
-<a id="cvae-2"></a>
-
-##### 조건부 하한
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="double-struck">E</mi><mrow><mi>z</mi><mo>∼</mo><msub><mi>q</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo>∣</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">[</mo><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo>∣</mo><mi>z</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>−</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>q</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo>∣</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mi>p</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb E_{z\sim q_\phi(z\mid x,y)}[\log p_\theta(x\mid z,y)]-D_{\rm KL}(q_\phi(z\mid x,y)\|p(z))</annotation></semantics></math></span></div>
-
-##### 학습
-
-(x,y) → qφ  
-↓  
-z 샘플  
-↓  
-(z,y) → pθ  
-↓  
-조건부 복원
-
-##### 추론
-
-조건 y 선택  
-↓  
-z \~ N(0,I)  
-↓  
-x \~ pθ(x│z,y)
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 28쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p28-170-428.png)
-
-[p. 28 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=28)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [VAE](#concept-vae) · 진화 계보 · 조건으로 생성 제어
-
-<a id="concept-pixelrnn"></a>
+<p>pixel intensity 256 classes -&gt; classification</p>
 
 ### PixelRNN
 
-#### 픽셀과 RGB의 조건부 분해
+<p><strong>Sequential Image Modeling</strong> LSTM-based, previous pixel과의 의존성 학습</p>
 
-원문 [p. 28](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=28) · [p. 29](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=29)
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>=</mo><mrow intent=":nary"><munderover><mo stretchy="false">&#x220F;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><msup><mrow><mi>n</mi></mrow><mn>2</mn></msup></munderover><mrow><mi>p</mi></mrow></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>&#x2223;</mo><msub><mrow><mi>x</mi></mrow><mn>1</mn></msub><mo>,</mo><mo>&#x2026;</mo><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow><mo>=</mo><mrow intent=":nary"><munderover><mo stretchy="false">&#x220F;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><msup><mrow><mi>n</mi></mrow><mn>2</mn></msup></munderover><mrow><mi>p</mi></mrow></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>&#x2223;</mo><msub><mrow><mi>x</mi></mrow><mrow><mo>&#x3C;</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow></math></div>
 
-래스터 순서에서 이전 픽셀만으로 현재 픽셀을 예측한다. n×n 영상은 n²개 픽셀, 각 채널의 강도는 256개 클래스다. 훈련에서는 위치별 예측을 정답과 비교해 역전파한다. 생성은 이전 표본이 필요해 느리다.
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>p</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>&#x2223;</mo><msub><mrow><mi>x</mi></mrow><mrow><mo>&#x3C;</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow><mo>=</mo><mi>p</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>R</mi></mrow></msub><mo>&#x2223;</mo><msub><mrow><mi>x</mi></mrow><mrow><mo>&#x3C;</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow><mi>p</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>G</mi></mrow></msub><mo>&#x2223;</mo><msub><mrow><mi>x</mi></mrow><mrow><mo>&#x3C;</mo><mi>i</mi></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>R</mi></mrow></msub><mo>)</mo></mrow><mi>p</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>B</mi></mrow></msub><mo>&#x2223;</mo><msub><mrow><mi>x</mi></mrow><mrow><mo>&#x3C;</mo><mi>i</mi></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>R</mi></mrow></msub><mo>,</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>G</mi></mrow></msub><mo>)</mo></mrow></math></div>
 
-<a id="pixelrnn-2"></a>
+<p><strong>Limit</strong> previous pixel이 계산되어야 다음 픽셀 계산 가능 -&gt; Sampling 느림</p>
 
-##### 픽셀 결합확률
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-60.png" alt="29쪽 그림" loading="lazy" style="width:621px;max-width:100%;height:auto"></figure>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><msup><mi>n</mi><mn>2</mn></msup></munderover><mi>p</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>x</mi><mrow><mo>&lt;</mo><mi>i</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p(x)=\prod_{i=1}^{n^2}p(x_i\mid x_{&lt;i})</annotation></semantics></math></span></div>
+### Row LSTM
 
-<a id="pixelrnn-3"></a>
+<p><strong>Key Features</strong> ConvLSTM-based: * denotes convolution</p>
 
-##### 한 픽셀의 색 채널
+<p>같은 행에 있는 pixel들에 대해서 Conv -&gt; 병렬 연산 가능</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>x</mi><mrow><mo>&lt;</mo><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><msub><mi>R</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>x</mi><mrow><mo>&lt;</mo><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mi>p</mi><mo stretchy="false">(</mo><msub><mi>G</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>x</mi><mrow><mo>&lt;</mo><mi>i</mi></mrow></msub><mo separator="true">,</mo><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mi>p</mi><mo stretchy="false">(</mo><msub><mi>B</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>x</mi><mrow><mo>&lt;</mo><mi>i</mi></mrow></msub><mo separator="true">,</mo><msub><mi>R</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>G</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p(x_i\mid x_{&lt;i})=p(R_i\mid x_{&lt;i})p(G_i\mid x_{&lt;i},R_i)p(B_i\mid x_{&lt;i},R_i,G_i)</annotation></semantics></math></span></div>
+<p>Previous Rows + Left Pixels(Current Row) -&gt; Current Pixel</p>
 
-<a id="pixelrnn-4"></a>
+<p><strong>Limit </strong>Triangular receptive field: cannot access all past pixels</p>
 
-##### 합성곱 순환 상태
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-61.png" alt="29쪽 그림" loading="lazy" style="width:505px;max-width:100%;height:auto"></figure>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>W</mi><mo>∗</mo><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><mi>U</mi><mo>∗</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_t=f(W*x_t+U*h_{t-1})</annotation></semantics></math></span></div>
+### Diagonal BiLSTM
 
-<a id="pixelrnn-5"></a>
+<p><strong>Key Features</strong> Computed in 2 diagonal directions -&gt; 병렬 연산 가능</p>
 
-| 모델 | 병렬 처리 단위 | 볼 수 있는 과거 |
-| --- | --- | --- |
-| Row LSTM | 같은 행에서 합성곱 | 이전 행 + 현재 행 왼쪽, 삼각형 수용 영역의 사각지대 |
-| Diagonal BiLSTM | 두 대각선 방향 | 허용된 과거 전체로 수용 영역 확장 |
+<p>Global receptive field</p>
 
-##### 강의 원문 대조 · 2개 구간
-
-![원문 28쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p28-428-778.png)
-
-[p. 28 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=28)
-
-![원문 29쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p29-80-778.png)
-
-[p. 29 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=29)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [Generative Modeling](#concept-generative) · 진화 계보 · 픽셀 확률 직접 모델링
-
-###### 파생된 다음 개념
-
-- [PixelCNN](#concept-pixelcnn) · 진화 계보 · 순환을 마스크 합성곱으로
-
-<a id="concept-pixelcnn"></a>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-62.png" alt="29쪽 그림" loading="lazy" style="width:564px;max-width:100%;height:auto"></figure>
 
 ### PixelCNN
 
-#### 미래를 가리는 합성곱
+<p><strong>Key features </strong>Autoregressive But Masked Conv -&gt; 미래 정보 숨김</p>
 
-원문 [p. 30](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=30)
+<p>모든 pixel의 조건부 확률을 한 번에 계산 가능</p>
 
-Masked convolution은 현재 예측에 쓸 수 없는 입력을 필터에서 차단한다. 정답 이미지가 주어지는 학습 때는 모든 위치의 조건부 분포를 병렬 계산한다. 생성 시에는 이미 뽑힌 픽셀로 다음 위치를 예측한다. VQ-VAE에서는 같은 원리를 픽셀 대신 코드북 ID에 쓴다.
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-63.png" alt="30쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
-##### 훈련
+## Generative Adversarial Networks (GANs)
 
-정답 이미지  
-↓  
-Masked filter  
-↓  
-Hidden feature maps  
-↓  
-위치별 256개 로짓  
-↓  
-교차 엔트로피
+<p><strong>Generator </strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>G</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub></math> generates samples from latent vector <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>z</mi></math></p>
 
-##### 강의 원문 대조 · 1개 구간
+<p><strong>Discriminator </strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>D</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub></math> 생성된 sample과 real image와 구별</p>
 
-![원문 30쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p30-82-295.png)
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow intent=":function"><munder><mi>min</mi><mrow><mi>&#x1D719;</mi></mrow></munder><mo>&#x2061;</mo><mrow intent=":function"><munder><mi>max</mi><mrow><mi>&#x1D703;</mi></mrow></munder><mo>&#x2061;</mo><mrow intent=":fenced"><mo>[</mo><msub><mrow><mi>&#x1D53C;</mi></mrow><mrow><mi>&#x1D431;</mi><mo>&#x223C;</mo><msub><mrow><mi>p</mi></mrow><mrow><mtext>data</mtext></mrow></msub></mrow></msub><mrow intent=":fenced"><mo>[</mo><msub><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow><mi>D</mi></mrow></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo>+</mo><msub><mrow><mi>&#x1D53C;</mi></mrow><mrow><mi>&#x1D433;</mi><mo>&#x223C;</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>z</mi></mrow></msub></mrow></msub><mrow intent=":fenced"><mo>[</mo><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><mn>1</mn><mo>&#x2212;</mo><msub><mrow><mi>D</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>G</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D433;</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>)</mo></mrow></mrow><mo>]</mo></mrow><mo>]</mo></mrow></mrow></mrow></math></div>
 
-[p. 30 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=30)
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>D</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub></math> real = 1 / fake = 0으로 맞춰 수식을 크게 만들고</p>
 
-##### 연결 탐색
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>G</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub></math> 가짜를 1로 착각하게 만들어 수식을 작게 만들어버려</p>
 
-###### 연결된 이전 개념
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-64.png" alt="30쪽 그림" loading="lazy" style="width:461px;max-width:100%;height:auto"></figure>
 
-- [PixelRNN](#concept-pixelrnn) · 진화 계보 · 순환을 마스크 합성곱으로
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-65.png" alt="30쪽 그림" loading="lazy" style="width:657px;max-width:100%;height:auto"></figure>
 
-###### 공유 기법
+### Practical Generator Loss
 
-- [Decoder-only &amp; KV cache](#concept-decoder) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [GPT](#concept-gpt) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [Transformer Prior](#concept-vqstage) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [DALL-E](#concept-dalle) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [Craiyon](#concept-craiyon) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [이산 잠재 Prior](#concept-vqprior) · 공유 기법 · 마스킹된 코드 prior
+<p><strong>Original</strong> 학습 초반에는 생성자가 초보라서 가짜 이미지 구분하기 쉬움</p>
 
-<a id="concept-gan"></a>
+<p>-&gt; 판별자가 쉽게 눈치 챔 -&gt; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>D</mi><mrow intent=":fenced"><mo>(</mo><mi>G</mi><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>&#x2248;</mo><mn>0</mn></math> -&gt; Gradient Saturation</p>
 
-### GAN
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow intent=":function"><munder><mi>min</mi><mrow><mi>&#x1D719;</mi></mrow></munder><mo>&#x2061;</mo><msub><mrow><mi>&#x1D53C;</mi></mrow><mrow><mi>&#x1D433;</mi><mo>&#x223C;</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>z</mi></mrow></msub></mrow></msub></mrow><mrow intent=":fenced"><mo>[</mo><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><mn>1</mn><mo>&#x2212;</mo><msub><mrow><mi>D</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>G</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D433;</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>)</mo></mrow></mrow><mo>]</mo></mrow></math></div>
 
-#### 생성자와 판별자의 교대 학습
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-67.png" alt="31쪽 그림" loading="lazy" style="width:355px;max-width:100%;height:auto"></figure>
 
-원문 [p. 30](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=30) · [p. 31](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=31)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-66.png" alt="31쪽 그림" loading="lazy" style="width:337px;max-width:100%;height:auto"></figure>
 
-Generator Gφ가 잠재 벡터 z에서 샘플을 만들고 Discriminator Dθ가 실제일 확률을 낸다. 판별자는 진짜=1, 가짜=0을 잘 맞히도록 하고 생성자는 가짜가 실제로 판정되도록 한다.
+<p><strong>Non-Saturating</strong> Negative-log &amp; min -&gt; max -&gt; Fast Gradient Update</p>
 
-<a id="gan-2"></a>
+### GAN – Training Challenges
 
-##### Minimax
+<p><strong>Mode Collapse</strong> 한 종류의 sample만 생성 -&gt; High Fidelity But Low Diversity</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>ϕ</mi></munder><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>θ</mi></munder><mrow><mo fence="true">[</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>x</mi><mo>∼</mo><msub><mi>p</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow></msub></mrow></msub><mi>log</mi><mo>⁡</mo><msub><mi>D</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>z</mi><mo>∼</mo><msub><mi>p</mi><mi>z</mi></msub></mrow></msub><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>D</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>G</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\min_\phi\max_\theta\left[\mathbb E_{x\sim p_{\rm data}}\log D_\theta(x)+\mathbb E_{z\sim p_z}\log(1-D_\theta(G_\phi(z)))\right]</annotation></semantics></math></span></div>
+<p><strong>Instability</strong> Discriminator &amp; Generator가 비슷한 속도로 성장해야함</p>
 
-##### ① 판별자 단계
+<p><strong>Hyperparameter Sensitivity</strong> learning rate, architecture, optimization etc.</p>
 
-G 동결 · 가짜 분리  
-↓  
-실제 x → 1 ∥ G(z) → 0  
-↓  
-판별 손실  
-↓  
-D만 갱신
+## Deeper Convolution GAN (DCGAN)
 
-##### ② 생성자 단계
+<p><strong>Key Idea</strong> Strided Conv-based / Transposed Conv for upsampling latent representation</p>
 
-D 파라미터 동결  
-↓  
-새 z → G → D  
-↓  
-가짜가 진짜로 판정되도록  
-↓  
-D의 입력 미분을 통해 G만 갱신
+<p><strong>Generator</strong> Upsample 100-dimensional vector to 64x64x3 image</p>
 
-<a id="gan-5"></a>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-68.png" alt="31쪽 그림" loading="lazy" style="width:694px;max-width:100%;height:auto"></figure>
 
-| 학습 난제 | 관찰되는 현상 |
-| --- | --- |
-| Mode collapse | 특정 모드만 반복 · Fidelity는 높아도 Diversity 낮음 |
-| Instability | 두 모델의 학습 속도가 맞지 않아 진동·불안정 |
-| Hyperparameter sensitivity | 학습률, 구조, 최적화 방식에 민감 |
+<p><strong>Discriminator</strong> Classify 64x64x3 images as real or fake using CNN</p>
 
-##### 강의 원문 대조 · 2개 구간
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-69.png" alt="32쪽 그림" loading="lazy" style="width:639px;max-width:100%;height:auto"></figure>
 
-![원문 30쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p30-295-778.png)
+## ProGAN – High Resolution Image Generation
 
-[p. 30 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=30)
+<p><strong>Progressive Growing</strong> Start low-resolution -&gt; Gradullay add layers for high resolution</p>
 
-![원문 31쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p31-400-514.png)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-70.png" alt="32쪽 그림" loading="lazy" style="width:327px;max-width:100%;height:auto"></figure>
 
-[p. 31 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=31)
+<p><strong>Fade-In</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" mathcolor="#000000"><mtext>Output</mtext><mo>=</mo><mrow intent=":fenced"><mo>(</mo><mn>1</mn><mo>&#x2212;</mo><mi>&#x1D6FC;</mi><mo>)</mo></mrow><mtext>old&#xA0;path</mtext><mo>+</mo><mi>&#x1D6FC;</mi><mo>&#x2009;</mo><mtext>new&#xA0;path</mtext><mo>&#x2003;</mo><mrow intent=":fenced"><mo>(</mo><mi>&#x1D6FC;</mi><mo>:</mo><mn>0</mn><mo>&#x2192;</mo><mn>1</mn><mo>)</mo></mrow></math></p>
 
-##### 연결 탐색
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-71.png" alt="32쪽 그림" loading="lazy" style="width:522px;max-width:100%;height:auto"></figure>
 
-###### 연결된 이전 개념
+<p><strong>Encouraging Diversity</strong> mini-batch내 sample사이의 feature 변화량 측정</p>
 
-- [Generative Modeling](#concept-generative) · 진화 계보 · 암묵적 생성분포 학습
+<p>-&gt; 변화량이 작으면 유사한 sample임 -&gt; Discriminator에 추가적인 feature map 입력</p>
 
-###### 파생된 다음 개념
+<p>-&gt; Generator가 더 다양한 샘플을 생성하도록 유도 / Mode collapse 완화</p>
 
-- [DCGAN](#concept-dcgan) · 진화 계보 · 합성곱 기반 생성자
-- [Non-saturating Loss](#concept-nonsat) · 진화 계보 · 생성자 손실 재설계
-- [Non-saturating Loss](#concept-nonsat) · 문제 → 해결 · 초기 기울기 포화 → −log D
-- [ProGAN](#concept-progan) · 문제 → 해결 · 고해상도 학습 불안정 → 점진 성장
-- [StyleGAN](#concept-stylegan) · 문제 → 해결 · 속성 제어의 어려움 → 층별 스타일
+## StyleGAN
 
-<a id="concept-nonsat"></a>
+<p><strong>Motivation</strong> 여러 속성이 하나의 축에 얽혀있다면 원하는대로 변형이 어려움</p>
 
-### Non-saturating Loss
+<p><strong>Key Idea</strong> 중간 latent space로 Mapping</p>
 
-#### 약한 생성자에 강한 학습 신호
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-72.png" alt="33쪽 그림" loading="lazy" style="width:410px;max-width:100%;height:auto"></figure>
 
-원문 [p. 31](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=31)
+<p><strong>Mapping Network</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" mathcolor="#000000"><mi>z</mi><mo>&#xA0;</mo></math>~<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" mathcolor="#000000"><mi>w</mi></math>, Each layer Affine transform <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" mathcolor="#000000"><mi>A</mi></math> : w -&gt; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" mathcolor="#000000"><mi>y</mi><mo>=</mo><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>,</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>b</mi></mrow></msub><mo>)</mo></mrow></math> (scale, bias)</p>
 
-##### 판별 확률에 따른 생성자 손실
+<p><strong>Synthetic Network</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" mathcolor="#000000"><mtext>AdaIN</mtext><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><mi>&#x1D432;</mi><mo>)</mo></mrow><mo>=</mo><msub><mrow><mi>&#x1D432;</mi></mrow><mrow><mi>s</mi></mrow></msub><mfrac><mrow><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>&#x2212;</mo><mi>&#x1D707;</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></mrow><mrow><mi>&#x1D70E;</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></mrow></mfrac><mo>+</mo><msub><mrow><mi>&#x1D432;</mi></mrow><mrow><mi>b</mi></mrow></msub></math></p>
 
-![D가 0에 가까울수록 비포화 손실이 가파르게 증가한다](/assets/2026-fall-ai-programming-final-exam/nonsat.svg)
+<p><strong>Noise Injection</strong> B는 각 채널별로 noise scaling / stochastic details</p>
 
-초기에 판별자가 가짜를 쉽게 구분하면 D(G(z))≈0이다. 원래 minimax 목적은 sigmoid 로짓을 통해 전파되는 기울기가 작아진다. 실제 라벨을 목표로 −log D를 최소화하면 이 구간에서도 생성자가 강한 신호를 받는다.
+## Vector Quantized VAE(VQ-VAE)
 
-<a id="nonsat-2"></a>
+<p><strong>Main Points</strong> learnable codebook -&gt; discrete latent variable 표현</p>
 
-##### 원래 생성자 목적
+<p>learned autogressive prior instead of a Gaussian Prior</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>ϕ</mi></munder><msub><mi mathvariant="double-struck">E</mi><mi>z</mi></msub><mo stretchy="false">[</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>D</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>G</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\min_\phi\mathbb E_z[\log(1-D_\theta(G_\phi(z)))]</annotation></semantics></math></span></div>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-73.png" alt="33쪽 그림" loading="lazy" style="width:617px;max-width:100%;height:auto"></figure>
 
-<a id="nonsat-3"></a>
+<p><strong>Forward Pass</strong> Encoder output = 64D latent vector each location</p>
 
-##### 비포화 생성자 목적
+<p>vector -&gt; 512 code vector 중 가장 가까운 vector로 mapping(quantization)</p>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>ϕ</mi></munder><mo>−</mo><msub><mi mathvariant="double-struck">E</mi><mi>z</mi></msub><mo stretchy="false">[</mo><mi>log</mi><mo>⁡</mo><msub><mi>D</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>G</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\min_\phi-\mathbb E_z[\log D_\theta(G_\phi(z))]</annotation></semantics></math></span></div>
+<p>-&gt; codebook index map each location</p>
 
-<a id="nonsat-4"></a>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-74.png" alt="34쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
-##### 판별 로짓 a에 대한 기울기
+### Backward Pass
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><msub><mi mathvariant="normal">∂</mi><mi>a</mi></msub><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>D</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>D</mi><mo separator="true">,</mo><mspace width="1em"/><msub><mi mathvariant="normal">∂</mi><mi>a</mi></msub><mo stretchy="false">[</mo><mo>−</mo><mi>log</mi><mo>⁡</mo><mi>D</mi><mo stretchy="false">]</mo><mo>=</mo><mi>D</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D=\sigma(a),\quad \partial_a\log(1-D)=-D,\quad \partial_a[-\log D]=D-1</annotation></semantics></math></span></div>
+<p>Decoder : Reconsturction Loss / Encoder : Reconstruction gradients + Commitment Loss</p>
 
-<a id="nonsat-5"></a>
+<p>Codebook : Codebook Loss</p>
 
-| D(G(z)) | 원래 목적의 로짓 미분 | 비포화 목적의 로짓 미분 |
-| --- | --- | --- |
-| 0.01 | −0.01 | −0.99 |
-| 0.50 | −0.50 | −0.50 |
-| 0.99 | −0.99 | −0.01 |
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x2112;</mi><mo>=</mo><munder><munder accentunder="false"><mrow><mo>&#x2212;</mo><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow><mi>p</mi></mrow></mrow><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>&#x2223;</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>q</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>)</mo></mrow></mrow><mo stretchy="true">&#x23DF;</mo></munder><mrow><mtext>Reconstruction&#xA0;Loss</mtext></mrow></munder><mo>+</mo><munder><munder accentunder="false"><msubsup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><mtext>sg</mtext><mrow intent=":fenced"><mo>[</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>e</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo>&#x2212;</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>q</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mo stretchy="true">&#x23DF;</mo></munder><mrow><mtext>Codebook&#xA0;Loss</mtext></mrow></munder><mo>+</mo><munder><munder accentunder="false"><mrow><mi>&#x1D6FD;</mi><msubsup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>e</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>&#x2212;</mo><mtext>sg</mtext><mrow intent=":fenced"><mo>[</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>q</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mn>2</mn><mn>2</mn></msubsup></mrow><mo stretchy="true">&#x23DF;</mo></munder><mrow><mtext>Commitment&#xA0;Loss</mtext></mrow></munder><mo fence="false">}</mo></math></div>
 
-##### 강의 원문 대조 · 1개 구간
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-75.png" alt="34쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
-![원문 31쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p31-82-400.png)
+### Two-Stage Training
 
-[p. 31 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=31)
+<p><strong>Stage 1: Train VQ-VAE</strong> image -&gt; codebook index map</p>
 
-##### 연결 탐색
+<p><strong>Stage 2: Train PixelCNN Prior</strong> Encoder, Decoder, Codebook params are frozen</p>
 
-###### 연결된 이전 개념
+<p>Stage1의 codebook index map을 이용해 학습(원본 필요없음)</p>
 
-- [GAN](#concept-gan) · 진화 계보 · 생성자 손실 재설계
-- [GAN](#concept-gan) · 문제 → 해결 · 초기 기울기 포화 → −log D
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D433;</mi><mo>)</mo></mrow><mo>=</mo><mrow intent=":nary"><munder><mo stretchy="false">&#x220F;</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><mrow><mi>p</mi></mrow></mrow><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>z</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>&#x2223;</mo><msub><mrow><mi>z</mi></mrow><mrow><mo>&#x3C;</mo><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>)</mo></mrow></math></div>
 
-<a id="concept-dcgan"></a>
+### Generation
 
-### DCGAN
+<p><strong>Step 1: Sample a Codebook Index Map</strong> autoregressive (previous-conditioned)</p>
 
-#### 잠재 벡터를 합성곱으로 업샘플링
+<p><strong>Step 2:</strong> <strong>Convert Codes to Embeddings</strong> index <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>z</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub></math> to codebook vector <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>&#x1D41E;</mi></mrow><msub><mrow><mi>z</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub></msub></math></p>
 
-원문 [p. 31](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=31) · [p. 32](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=32)
+<p><strong>Step 3: Decode to Generate Image</strong> codebook map <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>q</mi></mrow></msub></math> to decoder for image</p>
 
-Generator는 투영과 reshape 뒤 stride 2 전치 합성곱으로 크기를 두 배씩 키운다. 판별자는 strided CNN으로 64×64×3 이미지가 실제인지 가짜인지 분류한다. 그림에는 5×5 커널이 표시된다.
+### Sampling Strategies
 
-##### 생성자 텐서
+<p><strong>Uniform Prior</strong> codebook index를 독립적으로 sampling</p>
 
-100차원 z  
-↓  
-4×4×1024  
-↓  
-8×8×512  
-↓  
-16×16×256  
-↓  
-32×32×128  
-↓  
-64×64×3
+<p>spatial한 구조를 고려하지 않으므로 비현실적인 이미지 생성</p>
 
-##### 잠재 산술
+<p><strong>PixelCNN Prior</strong> codebook index를 previous index-conditioned로 sampling</p>
 
-안경 쓴 남성 − 안경 없는 남성  
-↓  
-안경 없는 여성 코드에 더하기  
-↓  
-Decoder  
-↓  
-안경 쓴 여성 이미지
+<p>이 놈은 공간적 구조 학습한다네요</p>
 
-픽셀에 직접 같은 덧셈을 하면 외형이 겹친다. 학습된 잠재 공간에서 속성 방향을 이동시키는 예와 구별한다.
+<p><strong>Code Space &amp; Sampling Complexity</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>512</mn><mrow intent=":fenced"><mo>(</mo><mn>32</mn><mi>x</mi><mn>32</mn><mo>)</mo></mrow></msup></math> = 존나 많음 걱정 ㄴㄴ</p>
 
-##### 강의 원문 대조 · 2개 구간
+## Vector Quantized GAN (VQGAN)
 
-![원문 31쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p31-514-778.png)
+<p><strong>Key Concept</strong> VQ-VQE + adversarial training -&gt; high-quality image</p>
 
-[p. 31 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=31)
+<p>Encoding Image into 2D codebook index map</p>
 
-![원문 32쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p32-80-310.png)
+<p><strong>Transformer Prior</strong> 2D image token map -&gt; (flatten) -&gt; 1D image token sequence</p>
 
-[p. 32 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=32)
+### Two-Stage Training
 
-##### 연결 탐색
+<p><strong>Stage 1: VQGAN</strong> Encoder, Decoder, Codebook, Discriminator 다 학습</p>
 
-###### 연결된 이전 개념
+<p>Encoding all training images into Codebook index map Using final weights</p>
 
-- [GAN](#concept-gan) · 진화 계보 · 합성곱 기반 생성자
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>&#x2112;</mi><mrow><mi>V</mi><mi>Q</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>E</mi><mo>,</mo><mi>G</mi><mo>,</mo><mi>&#x1D4B5;</mi><mo>)</mo></mrow><mo>=</mo><mrow intent=":nary"><munder><mo stretchy="false">&#x2211;</mo><mi>&#x2113;</mi></munder><msubsup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><msup><mrow><mi>&#x1D719;</mi></mrow><mrow intent=":fenced"><mo>(</mo><mi>&#x2113;</mi><mo>)</mo></mrow></msup><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>&#x2212;</mo><msup><mrow><mi>&#x1D719;</mi></mrow><mrow intent=":fenced"><mo>(</mo><mi>&#x2113;</mi><mo>)</mo></mrow></msup><mrow intent=":fenced"><mo>(</mo><mover accent="true"><mrow><mi>&#x1D431;</mi></mrow><mo>^</mo></mover><mo>)</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mn>2</mn><mn>2</mn></msubsup></mrow><mo>+</mo><msubsup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><mtext>sg</mtext><mrow intent=":fenced"><mo>[</mo><mi>E</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo>&#x2212;</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>q</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mi>&#x1D6FD;</mi><msubsup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><mi>E</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>&#x2212;</mo><mtext>sg</mtext><mrow intent=":fenced"><mo>[</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>q</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mn>2</mn><mn>2</mn></msubsup></math></div>
 
-###### 파생된 다음 개념
+<p>Perceptual Loss(첫 항) = middle layer feature Loss / Codebook Loss / Commitment Loss</p>
 
-- [ProGAN](#concept-progan) · 진화 계보 · 해상도 점진 확장
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>&#x2112;</mi><mrow><mi>G</mi><mi>A</mi><mi>N</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mrow intent=":fenced"><mo>{</mo><mi>E</mi><mo>,</mo><mi>G</mi><mo>,</mo><mi>&#x1D4B5;</mi><mo>}</mo></mrow><mo>,</mo><mi>D</mi><mo>)</mo></mrow><mo>=</mo><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow><mi>D</mi></mrow></mrow><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>+</mo><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><mn>1</mn><mo>&#x2212;</mo><mi>D</mi><mrow intent=":fenced"><mo>(</mo><mover accent="true"><mrow><mi>&#x1D431;</mi></mrow><mo>^</mo></mover><mo>)</mo></mrow><mo fence="false">)</mo><mo>)</mo></mrow></mrow></math></div>
 
-<a id="concept-progan"></a>
+<p>Discriminator <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>D</mi></math> 가 Generator가 얼마나 잘 만드는지</p>
 
-### ProGAN
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow intent=":function"><munder><mi>min</mi><mrow><mi>E</mi><mo>,</mo><mi>G</mi><mo>,</mo><mi>&#x1D4B5;</mi></mrow></munder><mo>&#x2061;</mo><mrow intent=":function"><munder><mi>max</mi><mrow><mi>D</mi></mrow></munder><mo>&#x2061;</mo><msub><mrow><mi>&#x1D53C;</mi></mrow><mrow><mi>&#x1D431;</mi><mo>&#x223C;</mo><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow></mrow></msub></mrow></mrow><mrow intent=":fenced"><mo>[</mo><msub><mi>&#x2112;</mi><mrow><mi>V</mi><mi>Q</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>E</mi><mo>,</mo><mi>G</mi><mo>,</mo><mi>&#x1D4B5;</mi><mo>)</mo></mrow><mo>+</mo><mi>&#x1D706;</mi><msub><mi>&#x2112;</mi><mrow><mi>G</mi><mi>A</mi><mi>N</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mrow intent=":fenced"><mo>{</mo><mi>E</mi><mo>,</mo><mi>G</mi><mo>,</mo><mi>&#x1D4B5;</mi><mo>}</mo></mrow><mo>,</mo><mi>D</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo>,</mo><mo>&#x2003;</mo><mi>&#x1D706;</mi><mo>=</mo><mfrac><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><msub><mrow><mi>&#x1D6FB;</mi></mrow><msub><mrow><mi>G</mi></mrow><mrow><mi>L</mi></mrow></msub></msub><mrow intent=":fenced"><mo>[</mo><msub><mi>&#x2112;</mi><mrow><mi>p</mi><mi>e</mi><mi>r</mi><mi>c</mi></mrow></msub><mo>]</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mrow><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><msub><mrow><mi>&#x1D6FB;</mi></mrow><msub><mrow><mi>G</mi></mrow><mrow><mi>L</mi></mrow></msub></msub><mrow intent=":fenced"><mo>[</mo><msub><mi>&#x2112;</mi><mrow><mi>G</mi><mi>A</mi><mi>N</mi></mrow></msub><mo>]</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mo>+</mo><mi>&#x1D6FF;</mi></mrow></mfrac></math></div>
 
-#### 저해상도부터 점진적으로 성장
+<p>Generator는 Loss 줄이려고, Discriminator는 늘리려고 적대적 학습(람다는 대충 그냥)</p>
 
-원문 [p. 32](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=32)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-76.png" alt="35쪽 그림" loading="lazy" style="width:570px;max-width:100%;height:auto"></figure>
 
-4×4부터 Generator와 Discriminator에 층을 추가해 8×8, 16×16 등을 거쳐 1024×1024에 도달한다. 기존 경로를 업샘플링하고 새 경로의 결과와 섞어 갑작스러운 구조 변화를 완화한다.
+<p><strong>Stage 2: Transformer Prior</strong> Image token sequence로 학습 (원본 필요없음)</p>
 
-<a id="progan-2"></a>
+<p>autoregressive / Teacher Forcing / Cross-Entropy Loss</p>
 
-##### Fade-in
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-77.png" alt="36쪽 그림" loading="lazy" style="width:467px;max-width:100%;height:auto"></figure>
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><msub><mi>x</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>+</mo><mi>α</mi><msub><mi>x</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo separator="true">,</mo><mspace width="2em"/><mi>α</mi><mo>:</mo><mn>0</mn><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_{\rm out}=(1-\alpha)x_{\rm old}+\alpha x_{\rm new},\qquad \alpha:0\to1</annotation></semantics></math></span></div>
+### Image-Conditioned Autogressive Prior
 
-##### 16 → 32 예시
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-78.png" alt="36쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
-기존 16×16 경로 2배 확대  
-↓  
-새 32×32 경로의 toRGB  
-↓  
-가중합 · α를 0→1  
-↓  
-새 경로만 유지
+<p><strong>Pre-encode</strong> Image1(Condition), Image2(GT) -&gt; Encoding -&gt; Concated-Token Sequence</p>
 
-배치 내 특징의 표준편차를 집계해 판별자의 추가 특징 맵으로 제공한다. 비슷한 샘플만 만드는 경우 작은 변동이 단서가 되어 다양성을 장려한다.
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi mathvariant="normal">s</mi><mo>)</mo></mrow><mo>=</mo><mrow intent=":nary"><munder><mo stretchy="false">&#x220F;</mo><mrow><mi>i</mi></mrow></munder><mrow><mi>p</mi></mrow></mrow><mrow intent=":fenced"><mo>(</mo><msub><mi mathvariant="normal">s</mi><mrow><mi>i</mi></mrow></msub><mo>&#x2223;</mo><msub><mi mathvariant="normal">s</mi><mrow><mo>&#x3C;</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow></math></div>
 
-##### 강의 원문 대조 · 1개 구간
+<p><strong>Inference</strong> image1 token은 고정input (prefix), 이를 조건으로 image2 token 생성</p>
 
-![원문 32쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p32-310-778.png)
+<p>image2의 첫번째 token은 image1 token을 보고 예측</p>
 
-[p. 32 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=32)
+### Text-Conditioned Autogressive Prior
 
-##### 연결 탐색
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-79.png" alt="36쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
-###### 연결된 이전 개념
+<p><strong>Pre-encode</strong> Text(Condition), Image(GT) -&gt; Encoding -&gt; Concated-Token Sequence</p>
 
-- [DCGAN](#concept-dcgan) · 진화 계보 · 해상도 점진 확장
-- [GAN](#concept-gan) · 문제 → 해결 · 고해상도 학습 불안정 → 점진 성장
+<div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi mathvariant="normal">s</mi><mo>)</mo></mrow><mo>=</mo><mrow intent=":nary"><munder><mo stretchy="false">&#x220F;</mo><mrow><mi>i</mi></mrow></munder><mrow><mi>p</mi></mrow></mrow><mrow intent=":fenced"><mo>(</mo><msub><mi mathvariant="normal">s</mi><mrow><mi>i</mi></mrow></msub><mo>&#x2223;</mo><msub><mi mathvariant="normal">s</mi><mrow><mo>&#x3C;</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow></math></div>
 
-###### 파생된 다음 개념
+<p><strong>Inference</strong> Text token은 고정 input(prefix), 이를 조건으로 image token 생성</p>
 
-- [StyleGAN](#concept-stylegan) · 진화 계보 · 층별 스타일 제어
-- [StyleGAN](#concept-stylegan) · 문제 → 해결 · 잠재 속성의 얽힘 → w 공간·AdaIN
+<p>image의 첫번째 token은 text token을 보고 예측</p>
 
-<a id="concept-stylegan"></a>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-80.png" alt="37쪽 그림" loading="lazy" style="width:667px;max-width:100%;height:auto"></figure>
 
-### StyleGAN
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-81.png" alt="37쪽 그림" loading="lazy" style="width:573px;max-width:100%;height:auto"></figure>
 
-#### 스타일과 확률적 디테일 분리
+## DALL-E
 
-원문 [p. 33](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=33)
+<p><strong>Main Points</strong> Generate images directly from natural language / image-text pair dataset</p>
 
-잠재 축에 여러 속성이 얽히면 하나만 바꾸기 어렵다. z를 정규화해 8개 FC의 mapping network로 중간 공간 w에 보낸다. 각 합성 층의 affine transform A가 w를 채널별 scale과 bias로 바꾼다. 학습된 상수에서 시작해 해상도를 올린다.
+<p>tokenize Images into Discrete image token Using dVAE</p>
 
-<a id="stylegan-2"></a>
+<p>Transfomer-based Autoregressive model</p>
 
-##### 스타일과 AdaIN
+### Two-Stage Training
 
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>y</mi><mi>s</mi></msub><mo separator="true">,</mo><msub><mi>y</mi><mi>b</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><mi mathvariant="normal">AdaIN</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>y</mi><mrow><mi>s</mi><mo separator="true">,</mo><mi>i</mi></mrow></msub><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>μ</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mi>σ</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mfrac><mo>+</mo><msub><mi>y</mi><mrow><mi>b</mi><mo separator="true">,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">(y_s,y_b)=A(w),\quad\operatorname{AdaIN}(x_i,y)=y_{s,i}\frac{x_i-\mu(x_i)}{\sigma(x_i)}+y_{b,i}</annotation></semantics></math></span></div>
+<p><strong>Stage 1: dVAE</strong> image -&gt; Sequence of Codebook indices</p>
 
-##### 스타일 경로
+<p>Encoder, Decoder, Codebook 다 같이 학습</p>
 
-z₁, z₂ \~ N(0,I)  
-↓  
-정규화 → FC × 8  
-↓  
-w₁, w₂  
-↓  
-층별 A  
-↓  
-AdaIN scale · bias
+<p>256x256 image -&gt; 32x32 grid (8192 codebooks) -&gt; codebook vecotr 32x32 latent map</p>
 
-##### 합성 경로
+<p>Decoder가 latent map으로 복원</p>
 
-4×4×512 상수  
-↓  
-Noise × 채널별 B → 더하기  
-↓  
-AdaIN → 3×3 Conv  
-↓  
-Noise + AdaIN  
-↓  
-업샘플 → 8×8 블록 → 반복
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-82.png" alt="38쪽 그림" loading="lazy" style="width:719px;max-width:100%;height:auto"></figure>
 
-B가 독립 잡음을 채널별로 조절해 모발·주근깨 같은 확률적 디테일을 만든다.
+<p><strong>Stage 2: Transformer Prior</strong> Using text-token &amp; image-token</p>
 
-##### 강의 원문 대조 · 1개 구간
+<p>Text-condtioned Generating image tokens / Teacher Forcing -&gt; autoregressive predict</p>
 
-![원문 33쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p33-82-478.png)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-83.png" alt="38쪽 그림" loading="lazy" style="width:561px;max-width:100%;height:auto"></figure>
 
-[p. 33 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=33)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-84.png" alt="38쪽 그림" loading="lazy" style="width:600px;max-width:100%;height:auto"></figure>
 
-##### 연결 탐색
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-85.png" alt="38쪽 그림" loading="lazy" style="width:540px;max-width:100%;height:auto"></figure>
 
-###### 연결된 이전 개념
+## Craiyon
 
-- [ProGAN](#concept-progan) · 진화 계보 · 층별 스타일 제어
-- [ProGAN](#concept-progan) · 문제 → 해결 · 잠재 속성의 얽힘 → w 공간·AdaIN
-- [GAN](#concept-gan) · 문제 → 해결 · 속성 제어의 어려움 → 층별 스타일
+<p><strong>Architecture</strong> Image Tokenizer = VQGAN / Output = Text -&gt; Image (256x256)</p>
 
-<a id="concept-vqvae"></a>
+<p>Text-to-Image Generator = Text Encoder &amp; Image-Token Decoder</p>
 
-### VQ-VAE
+<p><strong>Key Diff</strong> 각 Decoding 단계에서 전체 text 표현을 보기 위해서 Cross-Attention</p>
 
-#### 연속 특징을 이산 코드로 양자화
+<p>DALL-E는 그냥 text token을 concat해서 쓰지만 Craiyon은 Text Encoder로 인코딩하여 Context 표현을 생성하여 사용한다</p>
 
-원문 [p. 33](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=33) · [p. 34](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=34)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-86.png" alt="39쪽 그림" loading="lazy" style="width:702px;max-width:100%;height:auto"></figure>
 
-##### 픽셀 위치에서 코드북 인덱스로
-
-![픽셀 위치에서 코드북 인덱스로](/assets/2026-fall-ai-programming-final-exam/vqvae.svg)
-
-Encoder가 각 공간 위치에 64차원 벡터를 내고 학습 가능한 512개 코드 중 L₂ 거리가 가장 가까운 항목을 고른다. 이산 ID는 어휘 토큰처럼 쓸 수 있다. argmin은 미분이 끊기므로 순전파에는 선택한 벡터를, 역전파에는 복사한 기울기를 사용한다.
-
-##### 순전파
-
-m×m×3 이미지  
-↓  
-32×32×64 Encoder 특징  
-↓  
-512×64 코드북에서 최근접 탐색  
-↓  
-32×32 ID 맵  
-↓  
-32×32×64 양자화 특징  
-↓  
-Decoder → m×m×3
-
-<a id="vqvae-3"></a>
-
-##### 최근접 양자화
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>k</mi><mo>=</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>j</mi></munder><mi mathvariant="normal">∥</mi><msub><mi>z</mi><mi>e</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>e</mi><mi>j</mi></msub><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup><mo separator="true">,</mo><mspace width="2em"/><msub><mi>z</mi><mi>q</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>e</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">k=\arg\min_j\|z_e(x)-e_j\|_2^2,\qquad z_q(x)=e_k</annotation></semantics></math></span></div>
-
-<a id="vqvae-4"></a>
-
-##### Straight-through estimator
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>z</mi><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi></mrow></msub><mo>=</mo><msub><mi>z</mi><mi>e</mi></msub><mo>+</mo><mi mathvariant="normal">sg</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mi>q</mi></msub><mo>−</mo><msub><mi>z</mi><mi>e</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi>z</mi><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi></mrow></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi>z</mi><mi>e</mi></msub></mrow></mfrac><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">z_{\rm ST}=z_e+\operatorname{sg}(z_q-z_e),\qquad \frac{\partial z_{\rm ST}}{\partial z_e}=I</annotation></semantics></math></span></div>
-
-<a id="vqvae-5"></a>
-
-##### 세 항의 목적
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mo>−</mo><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo>∣</mo><msub><mi>z</mi><mi>q</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="normal">∥</mi><mi mathvariant="normal">sg</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mi>e</mi></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>z</mi><mi>q</mi></msub><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mi>β</mi><mi mathvariant="normal">∥</mi><msub><mi>z</mi><mi>e</mi></msub><mo>−</mo><mi mathvariant="normal">sg</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mi>q</mi></msub><mo stretchy="false">)</mo><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathcal L=-\log p(x\mid z_q)+\|\operatorname{sg}(z_e)-z_q\|_2^2+\beta\|z_e-\operatorname{sg}(z_q)\|_2^2</annotation></semantics></math></span></div>
-
-<a id="vqvae-6"></a>
-
-| 손실 항 | 갱신 대상 | 의미 |
-| --- | --- | --- |
-| Reconstruction | Decoder, STE를 거친 Encoder | 이미지 복원 |
-| Codebook | 선택된 코드 벡터 | Encoder 출력 쪽으로 이동 |
-| Commitment | Encoder | 선택한 코드 가까이에 머물기 |
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 33쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p33-478-778.png)
-
-[p. 33 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=33)
-
-![원문 34쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p34-80-492.png)
-
-[p. 34 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=34)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [VAE](#concept-vae) · 진화 계보 · 연속 잠재에서 이산 코드로
-- [VAE](#concept-vae) · 문제 → 해결 · 흐릿한 복원 문제에 접근 → 이산 표현
-
-###### 파생된 다음 개념
-
-- [VQGAN](#concept-vqgan) · 진화 계보 · 지각 손실·패치 판별 추가
-- [이산 잠재 Prior](#concept-vqprior) · 진화 계보 · 이산 코드의 공간 prior 학습
-- [VQGAN](#concept-vqgan) · 문제 → 해결 · 세부 질감 손실 → 지각 손실과 PatchGAN
-
-###### 공유 기법
-
-- [VQGAN](#concept-vqgan) · 공유 기법 · 이산 코드북 · 이미지 토큰화
-- [DALL-E](#concept-dalle) · 공유 기법 · 이산 코드북 · 이미지 토큰화
-- [Craiyon](#concept-craiyon) · 공유 기법 · 이산 코드북 · 이미지 토큰화
-
-<a id="concept-vqprior"></a>
-
-### 이산 잠재 Prior
-
-#### 코드 격자의 공간 구조 학습
-
-원문 [p. 34](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=34) · [p. 35](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=35)
-
-1단계에서 Encoder·Decoder·코드북을 학습한 뒤 고정한다. 2단계에는 원본 이미지를 코드 인덱스 맵으로 바꾸어 PixelCNN prior를 학습한다. 이 단계에서는 인덱스 맵만 있으면 된다.
-
-<a id="vqprior-2"></a>
-
-##### 이산 사전분포
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∏</mo><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></munder><mi>p</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>∣</mo><msub><mi>z</mi><mrow><mo>&lt;</mo><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi mathvariant="normal">∣</mi><mi mathvariant="script">Z</mi><mi mathvariant="normal">∣</mi><mo>=</mo><msup><mn>512</mn><mrow><mn>32</mn><mo>×</mo><mn>32</mn></mrow></msup></mrow><annotation encoding="application/x-tex">p(z)=\prod_{i,j}p(z_{ij}\mid z_{&lt;ij}),\qquad |\mathcal Z|=512^{32\times32}</annotation></semantics></math></span></div>
-
-##### 생성 3단계
-
-이전 ID 조건으로 코드 맵 샘플링  
-↓  
-각 zᵢⱼ를 코드북 벡터로 조회  
-↓  
-양자화 특징 맵을 Decoder로
-
-<a id="vqprior-4"></a>
-
-| Prior | 샘플링 방식 | 결과 |
-| --- | --- | --- |
-| Uniform | 각 ID를 독립·균등 추출 | 이웃 구조가 맞지 않아 비현실적 |
-| PixelCNN | 이전 ID 조건으로 순차 추출 | 공간적 의존성을 학습 |
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 34쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p34-492-778.png)
-
-[p. 34 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=34)
-
-![원문 35쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p35-80-255.png)
-
-[p. 35 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=35)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [VQ-VAE](#concept-vqvae) · 진화 계보 · 이산 코드의 공간 prior 학습
-
-###### 공유 기법
-
-- [PixelCNN](#concept-pixelcnn) · 공유 기법 · 마스킹된 코드 prior
-
-<a id="concept-vqgan"></a>
-
-### VQGAN
-
-#### 지각 손실과 패치 판별을 더한 토크나이저
-
-원문 [p. 35](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=35)
-
-1단계는 Encoder E, Decoder G, 코드북 Z, PatchGAN 판별자 D를 함께 학습한다. 특징 추출기의 중간층 차이를 줄여 지각적 복원 품질을 높이고 패치별 판별로 국소 디테일을 학습한다.
-
-##### 1단계
-
-원본 → CNN Encoder  
-↓  
-최근접 양자화 → 2D 코드 맵  
-↓  
-CNN Decoder → 복원  
-↓  
-패치별 real/fake ∥ 다층 특징 비교
-
-<a id="vqgan-3"></a>
-
-##### 지각·코드북·커미트 손실
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">Q</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mi mathvariant="normal">ℓ</mi></munder><mi mathvariant="normal">∥</mi><msup><mi>ϕ</mi><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">ℓ</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><msup><mi>ϕ</mi><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">ℓ</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo stretchy="false">)</mo><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mi mathvariant="normal">∥</mi><mi mathvariant="normal">sg</mi><mo>⁡</mo><mo stretchy="false">[</mo><mi>E</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>−</mo><msub><mi>z</mi><mi>q</mi></msub><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mi>β</mi><mi mathvariant="normal">∥</mi><mi>E</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi mathvariant="normal">sg</mi><mo>⁡</mo><mo stretchy="false">[</mo><msub><mi>z</mi><mi>q</mi></msub><mo stretchy="false">]</mo><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathcal L_{\rm VQ}=\sum_\ell\|\phi^{(\ell)}(x)-\phi^{(\ell)}(\hat x)\|_2^2+\|\operatorname{sg}[E(x)]-z_q\|_2^2+\beta\|E(x)-\operatorname{sg}[z_q]\|_2^2</annotation></semantics></math></span></div>
-
-<a id="vqgan-4"></a>
-
-##### 패치별 적대적 항
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">N</mi></mrow></msub><mo>=</mo><mi>log</mi><mo>⁡</mo><mi>D</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>D</mi><mo stretchy="false">(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal L_{\rm GAN}=\log D(x)+\log(1-D(\hat x))</annotation></semantics></math></span></div>
-
-<a id="vqgan-5"></a>
-
-##### 전체 목적
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>E</mi><mo separator="true">,</mo><mi>G</mi><mo separator="true">,</mo><mi mathvariant="script">Z</mi></mrow></munder><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>D</mi></munder><mtext> </mtext><msub><mi mathvariant="double-struck">E</mi><mi>x</mi></msub><mo stretchy="false">[</mo><msub><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">Q</mi></mrow></msub><mo>+</mo><mi>λ</mi><msub><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">N</mi></mrow></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\min_{E,G,\mathcal Z}\max_D\,\mathbb E_x[\mathcal L_{\rm VQ}+\lambda\mathcal L_{\rm GAN}]</annotation></semantics></math></span></div>
-
-<a id="vqgan-6"></a>
-
-##### 마지막 생성층 기울기로 가중 조정
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∥</mi><msub><mi mathvariant="normal">∇</mi><msub><mi>G</mi><mi>L</mi></msub></msub><msub><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi></mrow></msub><mi mathvariant="normal">∥</mi></mrow><mrow><mi mathvariant="normal">∥</mi><msub><mi mathvariant="normal">∇</mi><msub><mi>G</mi><mi>L</mi></msub></msub><msub><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">N</mi></mrow></msub><mi mathvariant="normal">∥</mi><mo>+</mo><mi>δ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lambda=\frac{\|\nabla_{G_L}\mathcal L_{\rm perc}\|}{\|\nabla_{G_L}\mathcal L_{\rm GAN}\|+\delta}</annotation></semantics></math></span></div>
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 35쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p35-255-778.png)
-
-[p. 35 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=35)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [VQ-VAE](#concept-vqvae) · 진화 계보 · 지각 손실·패치 판별 추가
-- [VQ-VAE](#concept-vqvae) · 문제 → 해결 · 세부 질감 손실 → 지각 손실과 PatchGAN
-
-###### 파생된 다음 개념
-
-- [DALL-E](#concept-dalle) · 진화 계보 · 이산 토큰으로 텍스트 조건 생성
-- [Transformer Prior](#concept-vqstage) · 진화 계보 · 2차원 코드를 시퀀스로 학습
-
-###### 공유 기법
-
-- [VQ-VAE](#concept-vqvae) · 공유 기법 · 이산 코드북 · 이미지 토큰화
-- [DALL-E](#concept-dalle) · 공유 기법 · 이산 코드북 · 이미지 토큰화
-- [Craiyon](#concept-craiyon) · 공유 기법 · 이산 코드북 · 이미지 토큰화
-
-<a id="concept-vqstage"></a>
-
-### Transformer Prior
-
-#### 이미지 또는 텍스트를 조건으로 코드 생성
-
-원문 [p. 36](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=36) · [p. 37](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=37)
-
-학습된 토크나이저로 모든 이미지를 ID 격자로 바꾼 뒤 평탄화한다. 2단계 Transformer는 정답 접두사를 사용하는 teacher forcing과 causal mask, 교차 엔트로피로 다음 ID를 학습한다. 이 단계에 원본 픽셀은 필요 없다.
-
-<a id="vqstage-2"></a>
-
-##### 토큰 prior
-
-<div class="exam-equation" style="overflow-x:auto;padding:.8em 0;"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∏</mo><mi>i</mi></munder><mi>p</mi><mo stretchy="false">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>s</mi><mrow><mo>&lt;</mo><mi>i</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p(s)=\prod_i p(s_i\mid s_{&lt;i})</annotation></semantics></math></span></div>
-
-##### Image-conditioned
-
-조건 이미지 1 → ID  
-↓  
-목표 이미지 2 → ID  
-↓  
-조건 ID + 정답 목표 ID  
-↓  
-Decoder-only Transformer  
-↓  
-목표 ID 예측 → Decoder 복원
-
-##### Text-conditioned
-
-yellow bunch of bananas → \[56,1042,77,396\]  
-↓  
-이미지 ID로 뒤를 이음  
-↓  
-첫 이미지 ID는 텍스트 조건  
-↓  
-이전 이미지 ID도 참조해 생성
-
-그림의 훈련 예시는 조건 \[27,37,91,50\]과 목표 \[755,307,611,378\]이다. 첫 예측은 y₁\~y₄를 가리고 다음 예측에서 한 개씩 공개한다. 추론은 조건 접두사를 고정하고 생성 ID를 재입력해 \[eoi\] 또는 지정된 격자 길이까지 진행한다. 그림의 2×2 격자는 순서를 설명하기 위한 축소 예시다.
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 36쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p36-82-778.png)
-
-[p. 36 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=36)
-
-![원문 37쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p37-80-504.png)
-
-[p. 37 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=37)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [VQGAN](#concept-vqgan) · 진화 계보 · 2차원 코드를 시퀀스로 학습
-
-###### 공유 기법
-
-- [Decoder-only &amp; KV cache](#concept-decoder) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [GPT](#concept-gpt) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [PixelCNN](#concept-pixelcnn) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [DALL-E](#concept-dalle) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [Craiyon](#concept-craiyon) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [Teacher Forcing](#concept-teacher) · 공유 기법 · 정답 접두사로 다음 토큰 학습
-
-<a id="concept-dalle"></a>
-
-### DALL-E
-
-#### 텍스트와 이미지 ID를 한 시퀀스로
-
-원문 [p. 37](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=37) · [p. 38](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=38)
-
-##### 하나의 결합 토큰열
-
-![하나의 결합 토큰열](/assets/2026-fall-ai-programming-final-exam/dalle.svg)
-
-원본 DALL-E의 1단계는 이미지–텍스트 데이터 중 이미지로 discrete VAE를 학습한다. 256×256 이미지를 32×32 잠재 격자로 줄이고 각 위치에서 8192개 코드의 범주분포를 만든다. 코드 벡터로 격자를 채워 복원하며 Encoder·Decoder·코드북이 함께 학습된다.
-
-##### 1단계 · dVAE
-
-256×256 이미지  
-↓  
-32×32 위치별 8192개 로짓  
-↓  
-softmax 기반 코드 선택  
-↓  
-32×32 벡터 맵  
-↓  
-CNN Decoder
-
-##### 2단계 · Teacher forcing
-
-텍스트 토큰 + 1024개 정답 이미지 ID  
-↓  
-Causal Decoder-only Transformer  
-↓  
-다음 토큰 확률  
-↓  
-정답과 CE → Transformer 역전파
-
-##### 추론
-
-a fresh red apple  
-↓  
-고정된 텍스트 prefix  
-↓  
-이전 이미지 ID에 조건부 샘플링  
-↓  
-격자 재배열  
-↓  
-dVAE Decoder → 사과
-
-강의 그림의 학습 예시는 “yellow bunch of bananas”, 다른 예시는 “Armchair in the shape of an avocado”이다. 그림은 이미지 예측을 강조하며 실제 결합 시퀀스 학습에서는 텍스트와 이미지 양쪽 토큰에 마스크와 손실을 적용한다.
-
-<a id="dalle-6"></a>
-
-| 토크나이저 | 코드 수 · 강의 예 | 선택 방식 |
-| --- | --- | --- |
-| VQ-VAE | 512 | Encoder 벡터에 L₂ 거리가 가장 가까운 코드 |
-| DALL-E dVAE | 8192 | 로짓의 softmax 범주분포에서 확률적 선택 |
-
-##### 강의 원문 대조 · 2개 구간
-
-![원문 37쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p37-504-778.png)
-
-[p. 37 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=37)
-
-![원문 38쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p38-80-778.png)
-
-[p. 38 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=38)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [VQGAN](#concept-vqgan) · 진화 계보 · 이산 토큰으로 텍스트 조건 생성
-
-###### 파생된 다음 개념
-
-- [Craiyon](#concept-craiyon) · 진화 계보 · 별도 텍스트 인코더
-- [Craiyon](#concept-craiyon) · 문제 → 해결 · 결합된 접두사 조건 → 별도 텍스트 메모리
-
-###### 공유 기법
-
-- [Decoder-only &amp; KV cache](#concept-decoder) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [GPT](#concept-gpt) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [PixelCNN](#concept-pixelcnn) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [Transformer Prior](#concept-vqstage) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [Craiyon](#concept-craiyon) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [VQ-VAE](#concept-vqvae) · 공유 기법 · 이산 코드북 · 이미지 토큰화
-- [VQGAN](#concept-vqgan) · 공유 기법 · 이산 코드북 · 이미지 토큰화
-
-<a id="concept-craiyon"></a>
-
-### Craiyon
-
-#### 생성 중 전체 텍스트 표현에 접근
-
-원문 [p. 39](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=39)
-
-##### 텍스트 메모리를 읽는 두 경로
-
-![텍스트 메모리를 읽는 두 경로](/assets/2026-fall-ai-programming-final-exam/craiyon.svg)
-
-이미지 토크나이저는 VQGAN이고 텍스트 인코더와 이미지 토큰 디코더를 분리한다. 디코더의 매 단계가 cross-attention으로 전체 텍스트의 문맥 표현 h₁…hₙ에 접근한다. h는 단일 고정 벡터로 압축한 값이 아니라 위치별 표현의 집합이다. 256×256 이미지를 출력한다.
-
-##### 학습
-
-yellow / bunch / of / bananas → Text Encoder → h₁…h₄  
-↓  
-정답 이미지 → VQGAN ID  
-↓  
-인과적 Image-token Decoder + 텍스트 cross-attention  
-↓  
-위치별 CE
-
-##### 추론
-
-a fresh red apple → 텍스트 표현  
-↓  
-이전 생성 ID로 다음 ID 분포  
-↓  
-샘플링 → 재입력  
-↓  
-\[eoi\] 또는 격자 완성  
-↓  
-VQGAN Decoder → 256×256
-
-<a id="craiyon-4"></a>
-
-| 모델 | 텍스트 조건을 읽는 방법 | 이미지 토크나이저 |
-| --- | --- | --- |
-| DALL-E | 같은 시퀀스 앞의 텍스트를 causal self-attention으로 참조 | dVAE |
-| Craiyon | 별도 Encoder의 전체 문맥 표현에 매 단계 cross-attention | VQGAN |
-
-두 모델 모두 텍스트 전체를 이용할 수 있다. 차이는 조건이 한 토큰열 안에서 누적되는지, 별도로 인코딩한 메모리를 반복해서 참조하는지에 있다.
-
-##### 강의 원문 대조 · 1개 구간
-
-![원문 39쪽 발췌](/assets/2026-fall-ai-programming-final-exam/p39-82-780.png)
-
-[p. 39 · 원문 확대 ↗](/assets/2026-fall-ai-programming-final-exam/lecture.pdf#page=39)
-
-##### 연결 탐색
-
-###### 연결된 이전 개념
-
-- [DALL-E](#concept-dalle) · 진화 계보 · 별도 텍스트 인코더
-- [DALL-E](#concept-dalle) · 문제 → 해결 · 결합된 접두사 조건 → 별도 텍스트 메모리
-
-###### 공유 기법
-
-- [Decoder-only &amp; KV cache](#concept-decoder) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [GPT](#concept-gpt) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [PixelCNN](#concept-pixelcnn) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [Transformer Prior](#concept-vqstage) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [DALL-E](#concept-dalle) · 공유 기법 · 자기회귀 · 학습 시 정답 접두사, 추론 시 이전 표본
-- [VQ-VAE](#concept-vqvae) · 공유 기법 · 이산 코드북 · 이미지 토큰화
-- [VQGAN](#concept-vqgan) · 공유 기법 · 이산 코드북 · 이미지 토큰화
-- [Attention](#concept-attention) · 공유 기법 · Encoder–Decoder cross-attention
-
-<a id="formula-index"></a>
-
-## 수식 모아보기
-
-94개
-
-### CNN &amp; 비디오
-
-- [VGGNet](#concept-vgg) · [필터 가중치 수](#vgg-2)
-- [ResNet](#concept-resnet) · [잔차 학습](#resnet-2)
-- [ResNet](#concept-resnet) · [항등 경로의 미분](#resnet-3)
-- [ResNet](#concept-resnet) · [Projection shortcut](#resnet-6)
-- [EfficientNet](#concept-efficient) · [복합 스케일링](#efficient-2)
-
-### NLP &amp; 시퀀스
-
-- [RNN](#concept-rnn) · [Feedforward와 recurrent](#rnn-2)
-- [RNN](#concept-rnn) · [출력 헤드](#rnn-3)
-- [RNN Gradient Flow](#concept-gradient) · [상태 갱신](#gradient-2)
-- [RNN Gradient Flow](#concept-gradient) · [국소 야코비안](#gradient-3)
-- [RNN Gradient Flow](#concept-gradient) · [전치와 역전파](#gradient-4)
-- [RNN Gradient Flow](#concept-gradient) · [초기 시점의 기여](#gradient-5)
-- [RNN Gradient Flow](#concept-gradient) · [누적 크기의 상계](#gradient-6)
-- [LSTM](#concept-lstm) · [① Forget · 1에 가까우면 보존](#lstm-2)
-- [LSTM](#concept-lstm) · [② Input · 1에 가까우면 기록](#lstm-3)
-- [LSTM](#concept-lstm) · [③ Output · 1에 가까우면 노출](#lstm-4)
-- [LSTM](#concept-lstm) · [④ 셀 상태 갱신](#lstm-5)
-- [LSTM](#concept-lstm) · [⑤ 은닉 상태 읽기](#lstm-6)
-
-### Transformer &amp; LLM
-
-- [Attention](#concept-attention) · [정합 점수](#attention-2)
-- [Attention](#concept-attention) · [가중치와 문맥](#attention-3)
-- [Scaled Dot-Product](#concept-qkv) · [선형 투영](#qkv-2)
-- [Scaled Dot-Product](#concept-qkv) · [차원 예시](#qkv-3)
-- [Scaled Dot-Product](#concept-qkv) · [Scaled dot-product attention](#qkv-4)
-- [Scaled Dot-Product](#concept-qkv) · [3개 입력의 첫 출력](#qkv-6)
-- [Multi-Head Attention](#concept-multi) · [각 head](#multi-2)
-- [Multi-Head Attention](#concept-multi) · [출력 결합](#multi-3)
-- [FFN &amp; LayerNorm](#concept-ffn) · [위치별 MLP](#ffn-2)
-- [FFN &amp; LayerNorm](#concept-ffn) · [강의의 post-norm 표기](#ffn-3)
-- [Positional Encoding](#concept-pos) · [짝수 차원](#pos-2)
-- [Positional Encoding](#concept-pos) · [홀수 차원](#pos-3)
-- [Encoder 응용](#concept-encuse) · [마스크 평균](#encuse-2)
-- [Autoregressive Decoding](#concept-decoding) · [조건부 우도](#decoding-2)
-- [Autoregressive Decoding](#concept-decoding) · [교차 엔트로피 · NLL](#decoding-3)
-- [Autoregressive Decoding](#concept-decoding) · [Weight tying](#decoding-4)
-- [Autoregressive Decoding](#concept-decoding) · [Temperature scaling](#decoding-5)
-- [Decoder-only &amp; KV cache](#concept-decoder) · [미래 위치 차단](#decoder-2)
-- [GPT](#concept-gpt) · [다음 토큰 학습](#gpt-2)
-- [LoRA](#concept-lora) · [저랭크 갱신](#lora-2)
-
-### ViT &amp; 자기지도학습
-
-- [Metric Learning](#concept-metric) · [유클리드 거리](#metric-2)
-- [Metric Learning](#concept-metric) · [코사인 거리](#metric-3)
-- [Contrastive Loss](#concept-contrast) · [쌍별 목적함수](#contrast-2)
-- [Triplet Loss](#concept-triplet) · [세 샘플의 마진](#triplet-2)
-- [Triplet Loss](#concept-triplet) · [목표 관계](#triplet-3)
-- [SimCLR](#concept-simclr) · [InfoNCE · 한 방향](#simclr-3)
-- [SimCLR](#concept-simclr) · [모든 뷰의 대칭 평균](#simclr-4)
-- [MoCo](#concept-moco) · [Query · 역전파](#moco-3)
-- [MoCo](#concept-moco) · [Key · 지수이동평균](#moco-4)
-- [BYOL](#concept-byol) · [정규화 벡터의 거리](#byol-3)
-- [DINO](#concept-dino) · [분포 일치](#dino-4)
-- [DINO](#concept-dino) · [교사 분포](#dino-5)
-- [MAE](#concept-mae) · [마스크 집합 M의 복원](#mae-3)
-- [I-JEPA](#concept-jepa) · [표현 예측](#jepa-4)
-
-### 멀티모달 &amp; VLM
-
-- [CLIP](#concept-clip) · [이미지 → 텍스트](#clip-4)
-- [CLIP](#concept-clip) · [텍스트 → 이미지](#clip-5)
-- [CLIP](#concept-clip) · [대칭 InfoNCE](#clip-6)
-- [SigLIP](#concept-siglip) · [유사도와 라벨](#siglip-2)
-- [SigLIP](#concept-siglip) · [한 쌍과 전체 손실](#siglip-3)
-- [BLIP](#concept-blip) · [ITC · 대조 정렬](#blip-4)
-- [BLIP](#concept-blip) · [ITM · 이진 교차 엔트로피](#blip-5)
-- [BLIP](#concept-blip) · [캡션 확률](#blip-6)
-- [BLIP](#concept-blip) · [LM · 토큰 NLL](#blip-7)
-- [Florence-2](#concept-florence) · [통합 모델](#florence-2)
-- [Florence-2](#concept-florence) · [토큰 수준 NLL](#florence-3)
-
-### 생성 모델
-
-- [Generative Modeling](#concept-generative) · [분포와 표본](#generative-2)
-- [Autoencoder](#concept-ae) · [MSE · 샘플 평균](#ae-3)
-- [Autoencoder](#concept-ae) · [일반 교차 엔트로피](#ae-4)
-- [Autoencoder](#concept-ae) · [픽셀 채널별 256단계 분류](#ae-5)
-- [Denoising Autoencoder](#concept-dae) · [복원 손실](#dae-3)
-- [VAE](#concept-vae) · [근사 사후와 prior](#vae-2)
-- [VAE](#concept-vae) · [재매개변수화](#vae-3)
-- [VAE](#concept-vae) · [최대화하는 ELBO](#vae-4)
-- [VAE](#concept-vae) · [최소화하는 손실](#vae-5)
-- [VAE](#concept-vae) · [대각 가우시안 KL](#vae-6)
-- [KL Annealing &amp; β-VAE](#concept-kl) · [가중 목적함수](#kl-2)
-- [생성 모델 평가](#concept-metrics) · [Inception Score](#metrics-2)
-- [생성 모델 평가](#concept-metrics) · [Fréchet Inception Distance](#metrics-3)
-- [Conditional VAE](#concept-cvae) · [조건부 하한](#cvae-2)
-- [PixelRNN](#concept-pixelrnn) · [픽셀 결합확률](#pixelrnn-2)
-- [PixelRNN](#concept-pixelrnn) · [한 픽셀의 색 채널](#pixelrnn-3)
-- [PixelRNN](#concept-pixelrnn) · [합성곱 순환 상태](#pixelrnn-4)
-- [GAN](#concept-gan) · [Minimax](#gan-2)
-- [Non-saturating Loss](#concept-nonsat) · [원래 생성자 목적](#nonsat-2)
-- [Non-saturating Loss](#concept-nonsat) · [비포화 생성자 목적](#nonsat-3)
-- [Non-saturating Loss](#concept-nonsat) · [판별 로짓 a에 대한 기울기](#nonsat-4)
-- [ProGAN](#concept-progan) · [Fade-in](#progan-2)
-- [StyleGAN](#concept-stylegan) · [스타일과 AdaIN](#stylegan-2)
-- [VQ-VAE](#concept-vqvae) · [최근접 양자화](#vqvae-3)
-- [VQ-VAE](#concept-vqvae) · [Straight-through estimator](#vqvae-4)
-- [VQ-VAE](#concept-vqvae) · [세 항의 목적](#vqvae-5)
-- [이산 잠재 Prior](#concept-vqprior) · [이산 사전분포](#vqprior-2)
-- [VQGAN](#concept-vqgan) · [지각·코드북·커미트 손실](#vqgan-3)
-- [VQGAN](#concept-vqgan) · [패치별 적대적 항](#vqgan-4)
-- [VQGAN](#concept-vqgan) · [전체 목적](#vqgan-5)
-- [VQGAN](#concept-vqgan) · [마지막 생성층 기울기로 가중 조정](#vqgan-6)
-- [Transformer Prior](#concept-vqstage) · [토큰 prior](#vqstage-2)
-
-<a id="table-index"></a>
-
-## 비교표 모아보기
-
-25개
-
-### CNN &amp; 비디오
-
-- [VGGNet](#concept-vgg) · [구조 · 수용 영역 · 채널 쌍당 가중치 · ReLU](#vgg-3)
-
-### NLP &amp; 시퀀스
-
-- [Text Vectorization](#concept-vector) · [특수 토큰 · 쓰임](#vector-4)
-- [Sequence Model](#concept-seq) · [대응 · 입력 → 출력 · 강의 예시](#seq-2)
-- [RNN](#concept-rnn) · [출력 함수 g · 용도](#rnn-4)
-
-### Transformer &amp; LLM
-
-- [Transformer](#concept-transformer) · [연산 · Query · Key / Value · 참조 가능 위치](#transformer-2)
-- [Multi-Head Attention](#concept-multi) · [방식 · 계산량 · 시퀀스 길이 n 기준 · 방식의 차이](#multi-4)
-- [Positional Encoding](#concept-pos) · [표현 · 장점 · 제약·기제](#pos-4)
-- [Autoregressive Decoding](#concept-decoding) · [전략 · 선택 규칙 · 결과](#decoding-6)
-- [Decoder-only &amp; KV cache](#concept-decoder) · [예측 대상 · 볼 수 있는 목표측 입력 · 가리는 정답 입력](#decoder-4)
-- [BERT](#concept-bert) · [모델 · 가시 문맥 · 사전학습 목표](#bert-2)
-- [Adapter Tuning](#concept-adapter) · [기법 · 학습 대상 · 추론 시](#adapter-3)
-
-### ViT &amp; 자기지도학습
-
-- [SimCLR](#concept-simclr) · [평가 · 인코더 f · 분류 헤드 · 입력](#simclr-5)
-- [MoCo](#concept-moco) · [비교 · Large Batch · SimCLR · Queue · MoCo](#moco-5)
-- [I-JEPA](#concept-jepa) · [방법 · 표적 · 예측 공간 · 강조하는 정보](#jepa-5)
-
-### 멀티모달 &amp; VLM
-
-- [BLIP](#concept-blip) · [학습 모드 · 텍스트 self-attention · 이미지 cross-attention · 과제](#blip-3)
-- [Florence-2](#concept-florence) · [프롬프트 · 그림의 출력 예시](#florence-4)
-
-### 생성 모델
-
-- [Generative Modeling](#concept-generative) · [접근 · 학습하는 표현 · 예](#generative-3)
-- [생성 모델 평가](#concept-metrics) · [지표 · 좋은 방향 · 무엇을 보는가](#metrics-4)
-- [PixelRNN](#concept-pixelrnn) · [모델 · 병렬 처리 단위 · 볼 수 있는 과거](#pixelrnn-5)
-- [GAN](#concept-gan) · [학습 난제 · 관찰되는 현상](#gan-5)
-- [Non-saturating Loss](#concept-nonsat) · [D(G(z)) · 원래 목적의 로짓 미분 · 비포화 목적의 로짓 미분](#nonsat-5)
-- [VQ-VAE](#concept-vqvae) · [손실 항 · 갱신 대상 · 의미](#vqvae-6)
-- [이산 잠재 Prior](#concept-vqprior) · [Prior · 샘플링 방식 · 결과](#vqprior-4)
-- [DALL-E](#concept-dalle) · [토크나이저 · 코드 수 · 강의 예 · 선택 방식](#dalle-6)
-- [Craiyon](#concept-craiyon) · [모델 · 텍스트 조건을 읽는 방법 · 이미지 토크나이저](#craiyon-4)
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-87.png" alt="39쪽 그림" loading="lazy" style="width:611px;max-width:100%;height:auto"></figure>
 {% endraw %}
