@@ -71,7 +71,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 ## 3D Convolution
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-02.png" alt="2쪽 그림" loading="lazy" style="width:506px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-02.png?v=23a98152f2b6" alt="2쪽 그림" loading="lazy" style="width:506px;max-width:100%;height:auto"></figure>
 
 <p>무슨 행동인지 예측하는 task -&gt; 왜 일어나는지, 다음에는 뭐가 일어날지 이해하는 task</p>
 
@@ -85,7 +85,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 ## Text Vectorization
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-03.png" alt="2쪽 그림" loading="lazy" style="width:276px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-03.png?v=c1fd24903c72" alt="2쪽 그림" loading="lazy" style="width:276px;max-width:100%;height:auto"></figure>
 
 <p>소문자 변환, 특수문자 제거, 공백 정리</p>
 
@@ -101,13 +101,13 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>Text외에도 Audio, Video, TimeSeries, Action</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-04.png" alt="3쪽 그림" loading="lazy" style="width:572px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-04.png?v=12d381e1aede" alt="3쪽 그림" loading="lazy" style="width:572px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-05.png" alt="3쪽 그림" loading="lazy" style="width:563px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-05.png?v=e834752b1171" alt="3쪽 그림" loading="lazy" style="width:563px;max-width:100%;height:auto"></figure>
 
 <p><strong class="exam-inline-heading">Many-to-One</strong> f() = tanh</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-06.png" alt="3쪽 그림" loading="lazy" style="width:572px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-06.png?v=a14a733a4c15" alt="3쪽 그림" loading="lazy" style="width:572px;max-width:100%;height:auto"></figure>
 
 <p><strong>Long-Term Dependency Problem</strong> h3 에서는 h0에 weight가 계속 곱해져 적은 영향</p>
 
@@ -115,11 +115,11 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong class="exam-inline-heading">Many-to-Many</strong> One-hot label과 Cross-Entropy Loss</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-07.png" alt="3쪽 그림" loading="lazy" style="width:589px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-07.png?v=fd16dc5b2dd6" alt="3쪽 그림" loading="lazy" style="width:589px;max-width:100%;height:auto"></figure>
 
 <p><strong class="exam-inline-heading">One-to-Many</strong> Generation Model/Encoder-Decoder</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-08.png" alt="4쪽 그림" loading="lazy" style="width:486px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-08.png?v=10d7ce89bc3b" alt="4쪽 그림" loading="lazy" style="width:486px;max-width:100%;height:auto"></figure>
 
 <p>Outputs are generated autoregressively</p>
 
@@ -171,19 +171,19 @@ description: "2026 Fall AI-Programming Final Exam"
 
 ## LSTM (Long Short-Term Memory)
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-12.png" alt="5쪽 그림" loading="lazy" style="width:522px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-12.png?v=b1d20d62b45a" alt="5쪽 그림" loading="lazy" style="width:522px;max-width:100%;height:auto"></figure>
 
 ### Forget Gate
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-13.png" alt="5쪽 그림" loading="lazy" style="width:647px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-13.png?v=f75fc626e163" alt="5쪽 그림" loading="lazy" style="width:647px;max-width:100%;height:auto"></figure>
 
 ### Input Gate
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-14.png" alt="5쪽 그림" loading="lazy" style="width:657px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-14.png?v=a56c80f49e1a" alt="5쪽 그림" loading="lazy" style="width:657px;max-width:100%;height:auto"></figure>
 
 ### Output Gate
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-15.png" alt="5쪽 그림" loading="lazy" style="width:633px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-15.png?v=7d6c4c71a0ec" alt="5쪽 그림" loading="lazy" style="width:633px;max-width:100%;height:auto"></figure>
 
 <div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtable columnspacing="0em"><mtr><mtd columnalign="right"><msub><mrow><mi>&#x1D41F;</mi></mrow><mrow><mi>t</mi></mrow></msub></mtd><mtd columnalign="left"><mo>=</mo><mi>&#x1D70E;</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D414;</mi></mrow><mrow><mi>f</mi></mrow></msub><msub><mrow><mi>&#x1D421;</mi></mrow><mrow><mi>t</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D416;</mi></mrow><mrow><mi>f</mi></mrow></msub><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D41B;</mi></mrow><mrow><mi>f</mi></mrow></msub><mo>)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><msub><mrow><mi>&#x1D422;</mi></mrow><mrow><mi>t</mi></mrow></msub></mtd><mtd columnalign="left"><mo>=</mo><mi>&#x1D70E;</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D414;</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>&#x1D421;</mi></mrow><mrow><mi>t</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D416;</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D41B;</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><msub><mrow><mi>&#x1D428;</mi></mrow><mrow><mi>t</mi></mrow></msub></mtd><mtd columnalign="left"><mo>=</mo><mi>&#x1D70E;</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D414;</mi></mrow><mrow><mi>o</mi></mrow></msub><msub><mrow><mi>&#x1D421;</mi></mrow><mrow><mi>t</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D416;</mi></mrow><mrow><mi>o</mi></mrow></msub><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D41B;</mi></mrow><mrow><mi>o</mi></mrow></msub><mo>)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><msub><mrow><mi>&#x1D41C;</mi></mrow><mrow><mi>t</mi></mrow></msub></mtd><mtd columnalign="left"><mo>=</mo><msub><mrow><mi>&#x1D41F;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo largeop="false">&#x2299;</mo><msub><mrow><mi>&#x1D41C;</mi></mrow><mrow><mi>t</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D422;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo largeop="false">&#x2299;</mo><mrow intent=":function"><mi>tanh</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D414;</mi></mrow><mrow><mi>c</mi></mrow></msub><msub><mrow><mi>&#x1D421;</mi></mrow><mrow><mi>t</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D416;</mi></mrow><mrow><mi>c</mi></mrow></msub><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>+</mo><msub><mrow><mi>&#x1D41B;</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>)</mo></mrow></mrow></mtd></mtr><mtr><mtd columnalign="right"><msub><mrow><mi>&#x1D421;</mi></mrow><mrow><mi>t</mi></mrow></msub></mtd><mtd columnalign="left"><mo>=</mo><msub><mrow><mi>&#x1D428;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo largeop="false">&#x2299;</mo><mrow intent=":function"><mi>tanh</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D41C;</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>)</mo></mrow></mrow></mtd></mtr></mtable></math></div>
 
@@ -191,11 +191,11 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Role1(Encoding) </strong>입력 문장 읽고 이해<strong> / Role2(Decoding) </strong>출력 문장 생성</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-16.png" alt="6쪽 그림" loading="lazy" style="width:719px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-16.png?v=4603811f293e" alt="6쪽 그림" loading="lazy" style="width:719px;max-width:100%;height:auto"></figure>
 
 <p><strong>Encoder</strong> 각 hidden state는 현재까지 읽은 입력 요약(마지막은 문장 전체 요약)</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-17.png" alt="6쪽 그림" loading="lazy" style="width:764px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-17.png?v=e4f9a38b815b" alt="6쪽 그림" loading="lazy" style="width:764px;max-width:100%;height:auto"></figure>
 
 <p><strong>Decoder</strong> Encoder의 최종 output을 input으로 / 시작 [BOS] token / autoregressive 생성</p>
 
@@ -215,9 +215,9 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Value</strong> key와 대응되는 정보</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-18.png" alt="7쪽 그림" loading="lazy" style="width:677px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-18.png?v=97fb8b9f2fd2" alt="7쪽 그림" loading="lazy" style="width:677px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-19.png" alt="7쪽 그림" loading="lazy" style="width:689px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-19.png?v=7cdb66a45cc7" alt="7쪽 그림" loading="lazy" style="width:689px;max-width:100%;height:auto"></figure>
 
 ## Transformers
 
@@ -233,13 +233,13 @@ description: "2026 Fall AI-Programming Final Exam"
 
 ### How Queries, Keys, and Values Are Computed
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-20.png" alt="8쪽 그림" loading="lazy" style="width:281px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-20.png?v=c8ac75785e00" alt="8쪽 그림" loading="lazy" style="width:281px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-21.png" alt="8쪽 그림" loading="lazy" style="width:328px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-21.png?v=b98940200dfc" alt="8쪽 그림" loading="lazy" style="width:328px;max-width:100%;height:auto"></figure>
 
 <div class="exam-formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="bold">a</mi><mn>1</mn></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><mi mathvariant="normal">Softmax</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mfrac><mrow><msub><mi mathvariant="bold">q</mi><mn>1</mn></msub><msubsup><mi mathvariant="bold">k</mi><mi>i</mi><mi mathvariant="normal">⊤</mi></msubsup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac><mo fence="true">)</mo></mrow><msub><mi mathvariant="bold">v</mi><mi>i</mi></msub><mo>=</mo><mn>0.95</mn><msub><mi mathvariant="bold">v</mi><mn>1</mn></msub><mo>+</mo><mn>0.02</mn><msub><mi mathvariant="bold">v</mi><mn>2</mn></msub><mo>+</mo><mn>0.03</mn><msub><mi mathvariant="bold">v</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\mathbf{a}_1=\sum_{i=1}^{3}\operatorname{Softmax}\!\left(\frac{\mathbf{q}_1\mathbf{k}_i^\top}{\sqrt{d_k}}\right)\mathbf{v}_i=0.95\mathbf{v}_1+0.02\mathbf{v}_2+0.03\mathbf{v}_3</annotation></semantics></math></span></div>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-23.png" alt="8쪽 그림" loading="lazy" style="width:474px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-23.png?v=b95933afcd49" alt="8쪽 그림" loading="lazy" style="width:474px;max-width:100%;height:auto"></figure>
 
 <p>Block이 쌓일수록 Global한 의미</p>
 
@@ -257,9 +257,9 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Combine Multi-Head</strong> 그냥 Concat함</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-24.png" alt="9쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-24.png?v=906349fa08c0" alt="9쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-25.png" alt="9쪽 그림" loading="lazy" style="width:653px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-25.png?v=c802d59bd083" alt="9쪽 그림" loading="lazy" style="width:653px;max-width:100%;height:auto"></figure>
 
 ### Attention Variations
 
@@ -273,7 +273,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>FFN</mtext><mrow intent=":fenced"><mo>(</mo><msub><mover accent="true"><mrow><mi>&#x1D421;</mi></mrow><mo>~</mo></mover><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow><mo>=</mo><mtext>ReLU</mtext><mrow intent=":fenced"><mo>(</mo><msub><mover accent="true"><mrow><mi>&#x1D421;</mi></mrow><mo>~</mo></mover><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>&#x1D416;</mi></mrow><mn>1</mn></msub><mo>+</mo><msub><mrow><mi>&#x1D41B;</mi></mrow><mn>1</mn></msub><mo>)</mo></mrow><msub><mrow><mi>&#x1D416;</mi></mrow><mn>2</mn></msub><mo>+</mo><msub><mrow><mi>&#x1D41B;</mi></mrow><mn>2</mn></msub></math></div>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-26.png" alt="9쪽 그림" loading="lazy" style="width:347px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-26.png?v=7a17dcb1f711" alt="9쪽 그림" loading="lazy" style="width:347px;max-width:100%;height:auto"></figure>
 
 <p><strong>No Cross-token Mixing(Position-wise)</strong> 각 token은 독립적으로(동일한 Weight)</p>
 
@@ -289,7 +289,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>Same Sequence Length</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-27.png" alt="10쪽 그림" loading="lazy" style="width:611px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-27.png?v=603e160c18b2" alt="10쪽 그림" loading="lazy" style="width:611px;max-width:100%;height:auto"></figure>
 
 ### Positional Encoding
 
@@ -353,23 +353,23 @@ description: "2026 Fall AI-Programming Final Exam"
 
 ### Training(Encoder-Decoder)
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-28.png" alt="12쪽 그림" loading="lazy" style="width:763px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-28.png?v=637237f751fb" alt="12쪽 그림" loading="lazy" style="width:763px;max-width:100%;height:auto"></figure>
 
 ### Inference(Encoder-Decoder)
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-29.png" alt="12쪽 그림" loading="lazy" style="width:742px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-29.png?v=1fa444109ca3" alt="12쪽 그림" loading="lazy" style="width:742px;max-width:100%;height:auto"></figure>
 
 <p><strong class="exam-inline-heading">Decoder-only Transformers</strong> no cross-attention</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-30.png" alt="12쪽 그림" loading="lazy" style="width:739px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-30.png?v=fea88b5c8d72" alt="12쪽 그림" loading="lazy" style="width:739px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-31.png" alt="13쪽 그림" loading="lazy" style="width:729px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-31.png?v=541fdba88cbb" alt="13쪽 그림" loading="lazy" style="width:729px;max-width:100%;height:auto"></figure>
 
 ### Next-Token Prediction  Masked Language Modeling(주변 문맥-&gt;빈칸 채우기)
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-32.png" alt="13쪽 그림" loading="lazy" style="width:265px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-32.png?v=4e2305236fc3" alt="13쪽 그림" loading="lazy" style="width:265px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-33.png" alt="13쪽 그림" loading="lazy" style="width:250px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-33.png?v=02d8a0643303" alt="13쪽 그림" loading="lazy" style="width:250px;max-width:100%;height:auto"></figure>
 
 <div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mover accent="true"><mrow><mi>&#x1D432;</mi></mrow><mo>^</mo></mover><mo>=</mo><mrow intent=":fenced"><mo>[</mo><mtable><mtr><mtd><msub><mrow><mi>y</mi></mrow><mn>1</mn></msub></mtd></mtr><mtr><mtd><mo>&#x22EE;</mo></mtd></mtr><mtr><mtd><msub><mrow><mi>y</mi></mrow><mrow><mi>n</mi></mrow></msub></mtd></mtr></mtable><mo>]</mo></mrow><mo>,</mo><mo>&#x2003;</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><mfrac><msup><mrow><mi>e</mi></mrow><mrow><msub><mrow><mi>z</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>/</mo><mi>&#x1D70F;</mi></mrow></msup><mrow intent=":nary"><munderover><mo stretchy="false">&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msup><mrow><mi>e</mi></mrow><mrow><msub><mrow><mi>z</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>/</mo><mi>&#x1D70F;</mi></mrow></msup></mrow></mfrac></math></div>
 
@@ -401,7 +401,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>기존 가중치 W + low-rank Adapter</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-34.png" alt="14쪽 그림" loading="lazy" style="width:276px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-34.png?v=8cbccd03b746" alt="14쪽 그림" loading="lazy" style="width:276px;max-width:100%;height:auto"></figure>
 
 ## Adapter tuning
 
@@ -413,11 +413,11 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>추론 시에도 Adapter 계속 사용, LoRA와 달리 합치지 않음</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-35.png" alt="14쪽 그림" loading="lazy" style="width:350px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-35.png?v=47a9bb0b26b1" alt="14쪽 그림" loading="lazy" style="width:350px;max-width:100%;height:auto"></figure>
 
 ## Vision Transformer
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-36.png" alt="14쪽 그림" loading="lazy" style="width:726px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-36.png?v=6682b4dc0e6f" alt="14쪽 그림" loading="lazy" style="width:726px;max-width:100%;height:auto"></figure>
 
 <p><strong>Lower Inductive Bias</strong> CNN은 Locality, Translation Equivariance 가정</p>
 
@@ -443,7 +443,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>Cosine&#xA0;distance:&#xA0;</mtext><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow><mo>&#x22C5;</mo><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow></mrow><mrow><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><mi>f</mi><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow><mo fence="true">&#x2016;</mo></mrow></mrow></mfrac></math></div>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-37.png" alt="15쪽 그림" loading="lazy" style="width:536px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-37.png?v=d9af6df0e364" alt="15쪽 그림" loading="lazy" style="width:536px;max-width:100%;height:auto"></figure>
 
 ## Contrastive Loss: Pairwise Distance
 
@@ -477,7 +477,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>(원본 이미지를 사용하면 low-level feature만 이용하는 shorcut 학습할 수도..)</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-38.png" alt="16쪽 그림" loading="lazy" style="width:507px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-38.png?v=8632a5c0d0fd" alt="16쪽 그림" loading="lazy" style="width:507px;max-width:100%;height:auto"></figure>
 
 <p>Shared Encoder <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi></math> / Projection Head <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>g</mi></math></p>
 
@@ -515,7 +515,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <table><thead><tr><th><strong>비교 항목</strong></th><th><strong>Large Batch(SimCLR)</strong></th><th><strong>Queue(MoCo)</strong></th></tr></thead><tbody><tr><td><strong>Negative 샘플 출처</strong></td><td>현재 미니배치 내 데이터</td><td>큐(Queue)에 저장된 키 표현(Key representations)</td></tr><tr><td><strong>연산 방식</strong></td><td>수많은 샘플에 대한 순전파 및 역전파 수행</td><td>저장된 키들과의 유사도만 계산</td></tr><tr><td><strong>메모리 비용</strong></td><td><strong>높음</strong>: 역전파를 위해 모든 활성화 값(activations)을 저장해야 함</td><td><strong>낮음</strong>: 그래디언트 계산에서 분리된(detached) 특징 벡터만 저장함</td></tr></tbody></table>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-39.png" alt="17쪽 그림" loading="lazy" style="width:440px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-39.png?v=8ecc86b6cac4" alt="17쪽 그림" loading="lazy" style="width:440px;max-width:100%;height:auto"></figure>
 
 <p><strong>Why Momentum Encoder?</strong> Key Encoder가 너무 빠르게 변하면 Queue에 저장된 오래된 Key들과 현재 Key들 사이의 일관성이 없어짐 -&gt; 관성을 줘서 천천히 업데이트</p>
 
@@ -529,7 +529,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Main Idea</strong> 하나의 증강된 뷰에서 얻은 표현을 이용해, 다른 증강된 뷰의 표현을 예측하도록 학습</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-40.png" alt="18쪽 그림" loading="lazy" style="width:641px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-40.png?v=3984f9278ed3" alt="18쪽 그림" loading="lazy" style="width:641px;max-width:100%;height:auto"></figure>
 
 <p><strong>Online Network(Student)</strong> Updated by backpropagation</p>
 
@@ -555,9 +555,9 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Sharpening</strong> Teacher가 더욱 확신을 가진 목표 분포를 생성하도록 유도</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-42.png" alt="19쪽 그림" loading="lazy" style="width:503px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-42.png?v=99c9ed5bb8fb" alt="19쪽 그림" loading="lazy" style="width:503px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-41.png" alt="19쪽 그림" loading="lazy" style="width:269px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-41.png?v=4acee0b5a7ee" alt="19쪽 그림" loading="lazy" style="width:269px;max-width:100%;height:auto"></figure>
 
 <p>Pseudo-Label Distribution 사용</p>
 
@@ -577,7 +577,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Asymmetric Encoder-Decoder</strong> Encoder는 보이는것만, Decoder는 Mask Token 추가</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-43.png" alt="19쪽 그림" loading="lazy" style="width:477px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-43.png?v=8021f3610353" alt="19쪽 그림" loading="lazy" style="width:477px;max-width:100%;height:auto"></figure>
 
 <div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x2112;</mi><mo>=</mo><mfrac><mn>1</mn><mrow intent=":fenced"><mo fence="true">|</mo><mi>&#x2133;</mi><mo fence="true">|</mo></mrow></mfrac><mrow intent=":nary"><munder><mo stretchy="false">&#x2211;</mo><mrow><mi>i</mi><mo>&#x2208;</mo><mi>&#x2133;</mi></mrow></munder><msup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><msub><mrow><mi>&#x1D431;</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>&#x2212;</mo><msub><mover accent="true"><mrow><mi>&#x1D431;</mi></mrow><mo>^</mo></mover><mrow><mi>i</mi></mrow></msub><mo fence="true">&#x2016;</mo></mrow><mn>2</mn></msup></mrow></math></div>
 
@@ -601,7 +601,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>target에 해당하는 표현들만 선택 / Updated by momentum(EMA)</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-44.png" alt="20쪽 그림" loading="lazy" style="width:374px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-44.png?v=31f7b99b4dd8" alt="20쪽 그림" loading="lazy" style="width:374px;max-width:100%;height:auto"></figure>
 
 <p><strong>Predictor</strong> target representation 예측(가벼운 ViT)</p>
 
@@ -619,13 +619,13 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Output</strong> Image&amp;text embedding in shared space</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-46.png" alt="21쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-46.png?v=a2420af4c0b1" alt="21쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
 <p><strong>Web-based Image-Text Pairs</strong> Caption, Alt text, Metadata, Surrounding Context</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-47.png" alt="21쪽 그림" loading="lazy" style="width:667px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-47.png?v=e168c322defd" alt="21쪽 그림" loading="lazy" style="width:667px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-48.png" alt="21쪽 그림" loading="lazy" style="width:647px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-48.png?v=59b8936a2bf2" alt="21쪽 그림" loading="lazy" style="width:647px;max-width:100%;height:auto"></figure>
 
 ### Objective
 
@@ -633,7 +633,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 ### Shared Embedding Learning
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-49.png" alt="22쪽 그림" loading="lazy" style="width:595px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-49.png?v=c87fd8ab9c29" alt="22쪽 그림" loading="lazy" style="width:595px;max-width:100%;height:auto"></figure>
 
 ### Contrastive InfoNCE Loss
 
@@ -647,7 +647,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Zero-Shot Prediction</strong> 분류하고 싶은 text label 쭉 넣어서 유사도 가장 높은거 선택</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-50.png" alt="22쪽 그림" loading="lazy" style="width:635px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-50.png?v=c4f34101f72d" alt="22쪽 그림" loading="lazy" style="width:635px;max-width:100%;height:auto"></figure>
 
 <p><strong>Prompt Templates </strong>Example for “dog”: “A photo of a _____, a type of pet.”</p>
 
@@ -713,7 +713,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 ## Florence-2
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-51.png" alt="24쪽 그림" loading="lazy" style="width:739px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-51.png?v=0637c6ba9681" alt="24쪽 그림" loading="lazy" style="width:739px;max-width:100%;height:auto"></figure>
 
 ### One Inference for Many Vision Tasks
 
@@ -741,11 +741,11 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Implicit Learning</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow></math>를 계산하지 않고도 샘플 생성 가능</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-52.png" alt="25쪽 그림" loading="lazy" style="width:603px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-52.png?v=a37ee9eb3cab" alt="25쪽 그림" loading="lazy" style="width:603px;max-width:100%;height:auto"></figure>
 
 ## Autoencoders
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-53.png" alt="25쪽 그림" loading="lazy" style="width:603px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-53.png?v=704566b98fba" alt="25쪽 그림" loading="lazy" style="width:603px;max-width:100%;height:auto"></figure>
 
 ### Reconsturction Loss - MSE
 
@@ -775,7 +775,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>실제 분포 계산 어려워서 근사해서 씀 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>q</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo fence="false">|</mo><mi>x</mi><mo>)</mo></mrow><mo>&#x2248;</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo fence="false">|</mo><mi>x</mi><mo>)</mo></mrow></math></p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-54.png" alt="26쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-54.png?v=7f7a0e370daa" alt="26쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
 <p><strong>Encoder</strong> input x의 평균과 표준편차 출력 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>q</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo>&#x2223;</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>&#x1D4A9;</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D707;</mi><mrow intent=":fenced"><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>,</mo><msup><mrow><mi>&#x1D70E;</mi></mrow><mn>2</mn></msup><mrow intent=":fenced"><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>)</mo></mrow></math></p>
 
@@ -783,7 +783,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Prior</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mi>&#x1D4A9;</mi><mrow intent=":fenced"><mo>(</mo><mn>0</mn><mo>,</mo><mi>I</mi><mo>)</mo></mrow></math> 데이터와 무관한 표준정규분포</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-55.png" alt="26쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-55.png?v=11d5dc590051" alt="26쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
 <p><strong>Objective</strong> 직접 계산할 수 없으므로 하한선을 만들어 그 값을 키우는 형식</p>
 
@@ -853,9 +853,9 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Key Idea</strong> Encoder &amp; Decoder 모두 Condition <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi></math> input</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-58.png" alt="28쪽 그림" loading="lazy" style="width:352px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-58.png?v=132e4a1f9641" alt="28쪽 그림" loading="lazy" style="width:352px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-59.png" alt="28쪽 그림" loading="lazy" style="width:329px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-59.png?v=5b64d2e0bf0e" alt="28쪽 그림" loading="lazy" style="width:329px;max-width:100%;height:auto"></figure>
 
 <div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mrow><mi>&#x1D53C;</mi></mrow><mrow><mi>&#x1D433;</mi><mo>&#x223C;</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D433;</mi><mo>&#x2223;</mo><mi>&#x1D431;</mi><mo>,</mo><mi>&#x1D432;</mi><mo>)</mo></mrow></mrow></msub><mrow intent=":fenced"><mo>[</mo><msub><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow><mi>p</mi></mrow></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>&#x2223;</mo><mi>&#x1D433;</mi><mo>,</mo><mi>&#x1D432;</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo>&#x2212;</mo><msub><mrow><mi>D</mi></mrow><mrow><mi>K</mi><mi>L</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D433;</mi><mo>&#x2223;</mo><mi>&#x1D431;</mi><mo>,</mo><mi>&#x1D432;</mi><mo>)</mo></mrow><mo>&#x2009;</mo><mo fence="false">&#x2016;</mo><mo>&#x2009;</mo><mi>p</mi><mrow intent=":fenced"><mo>(</mo><mi>&#x1D433;</mi><mo>)</mo></mrow><mo>)</mo></mrow></math></div>
 
@@ -877,7 +877,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Limit</strong> previous pixel이 계산되어야 다음 픽셀 계산 가능 -&gt; Sampling 느림</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-60.png" alt="29쪽 그림" loading="lazy" style="width:621px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-60.png?v=a4d2d706f623" alt="29쪽 그림" loading="lazy" style="width:621px;max-width:100%;height:auto"></figure>
 
 ### Row LSTM
 
@@ -889,7 +889,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Limit </strong>Triangular receptive field: cannot access all past pixels</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-61.png" alt="29쪽 그림" loading="lazy" style="width:505px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-61.png?v=83062ed47ec1" alt="29쪽 그림" loading="lazy" style="width:505px;max-width:100%;height:auto"></figure>
 
 ### Diagonal BiLSTM
 
@@ -897,7 +897,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>Global receptive field</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-62.png" alt="29쪽 그림" loading="lazy" style="width:564px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-62.png?v=685cf45ecb1c" alt="29쪽 그림" loading="lazy" style="width:564px;max-width:100%;height:auto"></figure>
 
 ### PixelCNN
 
@@ -905,7 +905,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>모든 pixel의 조건부 확률을 한 번에 계산 가능</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-63.png" alt="30쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-63.png?v=ac231ed3afe4" alt="30쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
 ## Generative Adversarial Networks (GANs)
 
@@ -919,9 +919,9 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mrow><mi>G</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub></math> 가짜를 1로 착각하게 만들어 수식을 작게 만들어버려</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-64.png" alt="30쪽 그림" loading="lazy" style="width:461px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-64.png?v=75b333b8b439" alt="30쪽 그림" loading="lazy" style="width:461px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-65.png" alt="30쪽 그림" loading="lazy" style="width:657px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-65.png?v=dd5699e7c1f9" alt="30쪽 그림" loading="lazy" style="width:657px;max-width:100%;height:auto"></figure>
 
 ### Practical Generator Loss
 
@@ -931,9 +931,9 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow intent=":function"><munder><mi>min</mi><mrow><mi>&#x1D719;</mi></mrow></munder><mo>&#x2061;</mo><msub><mrow><mi>&#x1D53C;</mi></mrow><mrow><mi>&#x1D433;</mi><mo>&#x223C;</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>z</mi></mrow></msub></mrow></msub></mrow><mrow intent=":fenced"><mo>[</mo><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow intent=":fenced"><mo>(</mo><mn>1</mn><mo>&#x2212;</mo><msub><mrow><mi>D</mi></mrow><mrow><mi>&#x1D703;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>G</mi></mrow><mrow><mi>&#x1D719;</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D433;</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>)</mo></mrow></mrow><mo>]</mo></mrow></math></div>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-67.png" alt="31쪽 그림" loading="lazy" style="width:355px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-67.png?v=f6040324d487" alt="31쪽 그림" loading="lazy" style="width:355px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-66.png" alt="31쪽 그림" loading="lazy" style="width:337px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-66.png?v=0124c526ffa4" alt="31쪽 그림" loading="lazy" style="width:337px;max-width:100%;height:auto"></figure>
 
 <p><strong>Non-Saturating</strong> Negative-log &amp; min -&gt; max -&gt; Fast Gradient Update</p>
 
@@ -951,21 +951,21 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Generator</strong> Upsample 100-dimensional vector to 64x64x3 image</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-68.png" alt="31쪽 그림" loading="lazy" style="width:694px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-68.png?v=39f6e21a3168" alt="31쪽 그림" loading="lazy" style="width:694px;max-width:100%;height:auto"></figure>
 
 <p><strong>Discriminator</strong> Classify 64x64x3 images as real or fake using CNN</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-69.png" alt="32쪽 그림" loading="lazy" style="width:639px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-69.png?v=653f47d484da" alt="32쪽 그림" loading="lazy" style="width:639px;max-width:100%;height:auto"></figure>
 
 ## ProGAN – High Resolution Image Generation
 
 <p><strong>Progressive Growing</strong> Start low-resolution -&gt; Gradullay add layers for high resolution</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-70.png" alt="32쪽 그림" loading="lazy" style="width:327px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-70.png?v=597f7d891d73" alt="32쪽 그림" loading="lazy" style="width:327px;max-width:100%;height:auto"></figure>
 
 <p><strong>Fade-In</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" mathcolor="#000000"><mtext>Output</mtext><mo>=</mo><mrow intent=":fenced"><mo>(</mo><mn>1</mn><mo>&#x2212;</mo><mi>&#x1D6FC;</mi><mo>)</mo></mrow><mtext>old&#xA0;path</mtext><mo>+</mo><mi>&#x1D6FC;</mi><mo>&#x2009;</mo><mtext>new&#xA0;path</mtext><mo>&#x2003;</mo><mrow intent=":fenced"><mo>(</mo><mi>&#x1D6FC;</mi><mo>:</mo><mn>0</mn><mo>&#x2192;</mo><mn>1</mn><mo>)</mo></mrow></math></p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-71.png" alt="32쪽 그림" loading="lazy" style="width:522px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-71.png?v=e8ef390cfc83" alt="32쪽 그림" loading="lazy" style="width:522px;max-width:100%;height:auto"></figure>
 
 <p><strong>Encouraging Diversity</strong> mini-batch내 sample사이의 feature 변화량 측정</p>
 
@@ -979,7 +979,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p><strong>Key Idea</strong> 중간 latent space로 Mapping</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-72.png" alt="33쪽 그림" loading="lazy" style="width:410px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-72.png?v=5af8d108a6bd" alt="33쪽 그림" loading="lazy" style="width:410px;max-width:100%;height:auto"></figure>
 
 <p><strong>Mapping Network</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" mathcolor="#000000"><mi>z</mi><mo>&#xA0;</mo></math>~<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" mathcolor="#000000"><mi>w</mi></math>, Each layer Affine transform <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" mathcolor="#000000"><mi>A</mi></math> : w -&gt; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" mathcolor="#000000"><mi>y</mi><mo>=</mo><mrow intent=":fenced"><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>,</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>b</mi></mrow></msub><mo>)</mo></mrow></math> (scale, bias)</p>
 
@@ -993,7 +993,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>learned autogressive prior instead of a Gaussian Prior</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-73.png" alt="33쪽 그림" loading="lazy" style="width:617px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-73.png?v=1724085c97ac" alt="33쪽 그림" loading="lazy" style="width:617px;max-width:100%;height:auto"></figure>
 
 <p><strong>Forward Pass</strong> Encoder output = 64D latent vector each location</p>
 
@@ -1001,7 +1001,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>-&gt; codebook index map each location</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-74.png" alt="34쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-74.png?v=5b9263edc894" alt="34쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
 ### Backward Pass
 
@@ -1011,7 +1011,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <div class="exam-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>&#x2112;</mi><mo>=</mo><munder><munder accentunder="false"><mrow><mo>&#x2212;</mo><mrow intent=":function"><mi>log</mi><mo>&#x2061;</mo><mrow><mi>p</mi></mrow></mrow><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>&#x2223;</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>q</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>)</mo></mrow></mrow><mo stretchy="true">&#x23DF;</mo></munder><mrow><mtext>Reconstruction&#xA0;Loss</mtext></mrow></munder><mo>+</mo><munder><munder accentunder="false"><msubsup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><mtext>sg</mtext><mrow intent=":fenced"><mo>[</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>e</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo>&#x2212;</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>q</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mo stretchy="true">&#x23DF;</mo></munder><mrow><mtext>Codebook&#xA0;Loss</mtext></mrow></munder><mo>+</mo><munder><munder accentunder="false"><mrow><mi>&#x1D6FD;</mi><msubsup><mrow intent=":fenced"><mo fence="true">&#x2016;</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>e</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>&#x2212;</mo><mtext>sg</mtext><mrow intent=":fenced"><mo>[</mo><msub><mrow><mi>&#x1D433;</mi></mrow><mrow><mi>q</mi></mrow></msub><mrow intent=":fenced"><mo>(</mo><mi>&#x1D431;</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo fence="true">&#x2016;</mo></mrow><mn>2</mn><mn>2</mn></msubsup></mrow><mo stretchy="true">&#x23DF;</mo></munder><mrow><mtext>Commitment&#xA0;Loss</mtext></mrow></munder><mo fence="false">}</mo></math></div>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-75.png" alt="34쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-75.png?v=56041aff1c94" alt="34쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
 ### Two-Stage Training
 
@@ -1069,17 +1069,17 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>Generator는 Loss 줄이려고, Discriminator는 늘리려고 적대적 학습(람다는 대충 그냥)</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-76.png" alt="35쪽 그림" loading="lazy" style="width:570px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-76.png?v=d6d30a30e34a" alt="35쪽 그림" loading="lazy" style="width:570px;max-width:100%;height:auto"></figure>
 
 <p><strong>Stage 2: Transformer Prior</strong> Image token sequence로 학습 (원본 필요없음)</p>
 
 <p>autoregressive / Teacher Forcing / Cross-Entropy Loss</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-77.png" alt="36쪽 그림" loading="lazy" style="width:467px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-77.png?v=042d010abfeb" alt="36쪽 그림" loading="lazy" style="width:467px;max-width:100%;height:auto"></figure>
 
 ### Image-Conditioned Autogressive Prior
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-78.png" alt="36쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-78.png?v=4dbef51f01e4" alt="36쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
 <p><strong>Pre-encode</strong> Image1(Condition), Image2(GT) -&gt; Encoding -&gt; Concated-Token Sequence</p>
 
@@ -1091,7 +1091,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 ### Text-Conditioned Autogressive Prior
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-79.png" alt="36쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-79.png?v=dfbb3ce1ee53" alt="36쪽 그림" loading="lazy" style="width:790px;max-width:100%;height:auto"></figure>
 
 <p><strong>Pre-encode</strong> Text(Condition), Image(GT) -&gt; Encoding -&gt; Concated-Token Sequence</p>
 
@@ -1101,9 +1101,9 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>image의 첫번째 token은 text token을 보고 예측</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-80.png" alt="37쪽 그림" loading="lazy" style="width:667px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-80.png?v=b790a0746666" alt="37쪽 그림" loading="lazy" style="width:667px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-81.png" alt="37쪽 그림" loading="lazy" style="width:573px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-81.png?v=4dbb9f94a3ac" alt="37쪽 그림" loading="lazy" style="width:573px;max-width:100%;height:auto"></figure>
 
 ## DALL-E
 
@@ -1123,17 +1123,17 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>Decoder가 latent map으로 복원</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-82.png" alt="38쪽 그림" loading="lazy" style="width:719px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-82.png?v=092adab0a6f1" alt="38쪽 그림" loading="lazy" style="width:719px;max-width:100%;height:auto"></figure>
 
 <p><strong>Stage 2: Transformer Prior</strong> Using text-token &amp; image-token</p>
 
 <p>Text-condtioned Generating image tokens / Teacher Forcing -&gt; autoregressive predict</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-83.png" alt="38쪽 그림" loading="lazy" style="width:561px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-83.png?v=6741cbf065fd" alt="38쪽 그림" loading="lazy" style="width:561px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-84.png" alt="38쪽 그림" loading="lazy" style="width:600px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-84.png?v=4a7ae2b6c77b" alt="38쪽 그림" loading="lazy" style="width:600px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-85.png" alt="38쪽 그림" loading="lazy" style="width:540px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-85.png?v=80a0a6208c67" alt="38쪽 그림" loading="lazy" style="width:540px;max-width:100%;height:auto"></figure>
 
 ## Craiyon
 
@@ -1145,7 +1145,7 @@ description: "2026 Fall AI-Programming Final Exam"
 
 <p>DALL-E는 그냥 text token을 concat해서 쓰지만 Craiyon은 Text Encoder로 인코딩하여 Context 표현을 생성하여 사용한다</p>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-86.png" alt="39쪽 그림" loading="lazy" style="width:702px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-86.png?v=d88b0fac1b34" alt="39쪽 그림" loading="lazy" style="width:702px;max-width:100%;height:auto"></figure>
 
-<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-87.png" alt="39쪽 그림" loading="lazy" style="width:611px;max-width:100%;height:auto"></figure>
+<figure><img src="/assets/2026-fall-ai-programming-final-exam/figures/figure-87.png?v=6eea0daa8e0d" alt="39쪽 그림" loading="lazy" style="width:611px;max-width:100%;height:auto"></figure>
 {% endraw %}
