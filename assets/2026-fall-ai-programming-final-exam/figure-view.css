@@ -1,0 +1,63 @@
+.post-content .exam-figure {
+    margin: 1em 0;
+}
+.exam-figure button {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+.post-content .exam-figure img,
+.exam-figure-preview img {
+    display: block;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    background: #fff;
+}
+.exam-figure button:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+.exam-figure-preview {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    max-height: calc(100% - 2rem);
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-primary);
+}
+.exam-figure-preview::backdrop {
+    background: rgb(0 0 0 / 75%);
+}
+.exam-figure-preview form {
+    position: sticky;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: .75rem 1rem;
+    background: var(--card-bg);
+}
+.exam-figure-preview button {
+    padding: .3em .6em;
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    color: inherit;
+    background: var(--tag-bg);
+    cursor: pointer;
+}
+.exam-figure-preview img {
+    max-width: none;
+    height: auto;
+}
