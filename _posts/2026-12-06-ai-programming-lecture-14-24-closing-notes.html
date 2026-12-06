@@ -1,0 +1,388 @@
+---
+layout: post
+title: "AI Programming · Lecture 14–24 실습 마무리"
+date: 2026-12-06 19:29:00 +0900
+categories: [AI Programming]
+permalink: /ai-programming-lecture-14-24-closing-notes/
+description: "Lecture 14–24 실습 마지막에 나온 핵심 정리와 직접 해보기, 생각해 볼 질문을 강의별로 모았습니다."
+---
+
+{% raw %}
+<style>
+.closing-notes {
+    --notes-accent: #1d4ed8;
+    max-width: 62rem;
+    margin-inline: auto;
+    font-size: 1rem;
+}
+html[data-theme="dark"] .closing-notes { --notes-accent: #93c5fd; }
+.closing-notes .closing-intro { margin-bottom: 1.25rem; }
+.closing-notes .closing-toc {
+    padding: 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--card-bg);
+}
+.closing-notes .closing-toc h2 {
+    margin: 0 0 .65rem;
+    font-size: 1rem;
+}
+.closing-toc ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: .35rem;
+}
+.closing-toc a {
+    display: block;
+    padding: .32rem .5rem;
+    border-radius: 5px;
+    font-size: .94rem;
+}
+.post-content .closing-toc a { color: var(--notes-accent); }
+.post-content .closing-toc a:hover { background: var(--code-bg); }
+.post-content .closing-toc a::before,
+.post-content .closing-toc a::after { content: none; }
+.closing-notes section {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    scroll-margin-top: 6rem;
+    border-top: 1px solid var(--card-border);
+}
+.closing-notes section > h2 {
+    margin: 0 0 1rem;
+    color: var(--notes-accent);
+    font-size: clamp(1.8rem, 4vw, 2.35rem);
+}
+.closing-notes section h3 {
+    margin: 1.55rem 0 .55rem;
+    font-size: 1.18rem;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+.closing-notes section p { margin: .75rem 0; }
+.closing-notes section ul { padding-inline-start: 1.35rem; }
+.closing-notes section li + li { margin-top: .32rem; }
+.closing-notes .closing-table {
+    overflow-x: auto;
+    margin: .8rem 0;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+}
+.closing-notes .closing-table table {
+    min-width: 22rem;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+.closing-notes :is(td,th) { padding: .55rem .72rem; }
+</style>
+<div class="closing-notes">
+<p class="closing-intro">실습 마지막에 나온 핵심 정리, 직접 해보기, 생각해 보기 항목을 강의별로 모았다.</p>
+<nav class="closing-toc" aria-labelledby="closing-toc-heading">
+<h2 id="closing-toc-heading">목차</h2><ul>
+<li><a href="#lecture-14">Lecture 14</a></li>
+<li><a href="#lecture-16">Lecture 16</a></li>
+<li><a href="#lecture-19">Lecture 19</a></li>
+<li><a href="#lecture-20">Lecture 20</a></li>
+<li><a href="#lecture-21">Lecture 21</a></li>
+<li><a href="#lecture-22">Lecture 22</a></li>
+<li><a href="#lecture-23">Lecture 23</a></li>
+<li><a href="#lecture-24">Lecture 24</a></li>
+</ul></nav>
+<section id="lecture-14" aria-labelledby="lecture-14-title">
+<h2 id="lecture-14-title">Lecture 14</h2>
+<h3>CNN 이미지 분류</h3>
+<p><strong>정리</strong></p>
+<ul>
+<li>완전연결망은 이미지를 1차원 벡터로 펼친다. CNN은 행과 열의 위치 관계를 유지하면서 공간 특징을 학습한다.</li>
+<li>합성곱 층을 여러 단계로 쌓으면 단순한 패턴을 조합해 더 복잡한 특징을 표현할 수 있다. 학습 곡선과 오분류 샘플을 함께 보면 모델이 어디에서 어려움을 겪는지 확인할 수 있다.</li>
+<li>MNIST용 전처리와 학습 절차는 Fashion-MNIST에도 적용할 수 있다.</li>
+</ul>
+<p><strong>직접 해보기</strong></p>
+<ul>
+<li>Fashion-MNIST로 바꾸고 MNIST와 같은 전처리와 깊은 CNN 구조를 사용한다.</li>
+<li>두 데이터셋의 테스트 정확도를 비교한다. 셔츠, 티셔츠, 코트, 풀오버처럼 비슷하게 생긴 의류가 어떤 조합으로 자주 혼동되는지 살펴본다.</li>
+</ul>
+<h3>TensorBoard</h3>
+<p><strong>확인할 내용</strong></p>
+<div class="closing-table" tabindex="0" role="region" aria-label="정리 표"><table>
+<thead>
+<tr>
+<th>화면</th>
+<th>확인할 항목</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scalars</td>
+<td>학습·검증 손실과 정확도</td>
+</tr>
+<tr>
+<td>Graphs</td>
+<td>모델의 연산 그래프</td>
+</tr>
+<tr>
+<td>Histograms</td>
+<td>에포크가 지날 때 가중치 분포가 변하는 모습</td>
+</tr>
+<tr>
+<td>Time Series</td>
+<td>여러 실행의 학습 곡선 비교</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>학습·검증 손실이 함께 줄어드는지, 검증 손실이 다시 늘며 과적합이 시작되는 구간이 있는지 찾는다.</li>
+<li>한 번 더 학습해 새 실행 기록을 만든 뒤 두 실행의 곡선과 가중치 분포를 비교한다.</li>
+</ul>
+
+</section>
+<section id="lecture-16" aria-labelledby="lecture-16-title">
+<h2 id="lecture-16-title">Lecture 16</h2>
+<h3>IMDb 감성 분류와 LSTM</h3>
+<p><strong>꼭 알아야 할 것</strong></p>
+<ul>
+<li>토큰 번호는 어휘집의 위치를 가리킨다. 임베딩은 이 번호를 학습 가능한 벡터로 변환한다.</li>
+<li>LSTM은 토큰을 순서대로 읽으면서 은닉 상태를 갱신한다. 이 실습은 마지막 은닉 상태를 꺼내 sigmoid 출력 하나로 긍정 확률을 계산한다.</li>
+</ul>
+<p><strong>직접 해보기</strong></p>
+<ul>
+<li>한두 가지 설정만 바꿔 비교한다. 최대 길이는 100과 200, 임베딩 차원과 LSTM 유닛 수는 각각 16·32·64로 바꿔 본다.</li>
+<li>테스트 리뷰를 바꿔 모델의 예측이 어떻게 달라지는지 확인한다.</li>
+</ul>
+<p><strong>생각해 보기</strong></p>
+<ul>
+<li>리뷰를 너무 짧게 자르면 어떤 단서가 사라지는가?</li>
+<li>LSTM 유닛 수를 늘리면 파라미터 수는 어떻게 달라지는가?</li>
+<li>마지막 은닉 상태 하나로 긴 리뷰를 표현할 때 어떤 한계가 있는가?</li>
+</ul>
+
+</section>
+<section id="lecture-19" aria-labelledby="lecture-19-title">
+<h2 id="lecture-19-title">Lecture 19</h2>
+<h3>텍스트 분류 Transformer</h3>
+<p><strong>정리</strong> · 하나의 인코더 구조에 다른 분류 헤드를 붙일 수 있다. IMDb는 sigmoid 출력 1개, Reuters는 softmax 출력 46개를 쓴다.</p>
+<p><strong>생각해 보기</strong></p>
+<ul>
+<li>위치 임베딩을 빼면 모델에 토큰의 순서가 어떻게 전달되는가?</li>
+<li>패딩 마스크는 왜 필요한가? 풀링은 여러 토큰의 출력을 문장 벡터 하나로 어떻게 모으는가?</li>
+<li>이진 분류와 다중 분류는 마지막 층에서 어떻게 달라지는가?</li>
+</ul>
+<h3>ViT 전이학습</h3>
+<p><strong>확인할 내용</strong></p>
+<ul>
+<li>CIFAR-10의 32×32 이미지는 ViT 입력에 맞게 224×224로 변환한다. ImageNet-21K에서 학습한 특징 추출부를 가져오고, CIFAR-10용 클래스 10개를 출력하는 헤드를 붙인다.</li>
+<li>크기가 다른 출력 헤드는 새로 초기화하고, TensorFlow 체크포인트의 가중치를 직접 읽는다. 실습에서 사용한 작은 데이터 일부의 정확도는 전체 CIFAR-10 성능과 구분해 해석한다.</li>
+</ul>
+<p><strong>생각해 보기</strong></p>
+<ul>
+<li>처음부터 ViT를 학습하는 경우와 사전학습 모델을 미세조정하는 경우는 어떻게 다른가?</li>
+<li>데이터가 적을 때 전이학습이 유리한 이유는 무엇인가?</li>
+</ul>
+<h3>로봇 역기구학 Transformer</h3>
+<p><strong>정리</strong> · 6개 성분의 자세를 30시점 입력한다. Dense 투영과 위치 인코딩을 거쳐 인코더 두 층에 넣고, 마지막 시점의 표현에서 관절각 6개를 예측한다.</p>
+<p><strong>생각해 보기</strong></p>
+<ul>
+<li>연속형 자세에는 왜 단어 임베딩 대신 Dense 투영을 쓰는가?</li>
+<li>마지막 시점의 인코더 출력만 사용하는 이유는 무엇인가?</li>
+<li>학습 손실이 줄고 검증 손실이 늘면 어떤 현상을 의심할 수 있는가? 어느 관절의 MAE가 가장 큰가?</li>
+</ul>
+<h3>ETTh1 · 디코더와 인코더–디코더</h3>
+<p><strong>핵심 정리</strong></p>
+<div class="closing-table" tabindex="0" role="region" aria-label="정리 표"><table>
+<thead>
+<tr>
+<th>방식</th>
+<th>예측할 값과 참조 정보</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct</td>
+<td>미래값 자체를 예측한다.</td>
+</tr>
+<tr>
+<td>Residual</td>
+<td>마지막 관측값으로부터의 변화량을 예측한다.</td>
+</tr>
+<tr>
+<td>Encoder–Decoder</td>
+<td>디코더는 OT의 과거를 인과 어텐션으로 읽고, 인코더가 만든 보조 변수 표현을 교차 어텐션으로 참조한다.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>디코더는 인과 마스크로 미래 참조를 막는다. 학습 때는 teacher forcing을 쓸 수 있고, 추론 때는 이전 예측을 다시 입력하므로 오차가 쌓일 수 있다.</li>
+<li>잔차를 예측하면 자기회귀 예측이 기준값에서 크게 벗어나는 현상을 줄이는 데 도움이 될 수 있다. 마지막 관측값을 그대로 미래값으로 쓰는 기준선과 함께 비교한다.</li>
+</ul>
+<h3>ETTh1 · 패치, 채널 독립, RevIN</h3>
+<p><strong>핵심 정리</strong></p>
+<div class="closing-table" tabindex="0" role="region" aria-label="정리 표"><table>
+<thead>
+<tr>
+<th>실습</th>
+<th>비교할 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FS1</td>
+<td>단변량 과거 96시점을 패치 토큰 11개로 줄여 인코더에 입력한다.</td>
+</tr>
+<tr>
+<td>FS2</td>
+<td>여러 채널에 같은 Transformer 가중치를 사용한다. 채널끼리 직접 어텐션을 수행하지 않으며, 최종 성능은 OT에서 평가한다.</td>
+</tr>
+<tr>
+<td>FS3</td>
+<td>FS2에 RevIN을 더해 샘플·채널별 입력 창을 따로 정규화한다.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>직접 해보기·생각해 보기</strong></p>
+<ul>
+<li>패치 길이를 바꾸면 토큰 수가 어떻게 달라지는가? 간격을 줄이면 패치 겹침과 연산량은 어떻게 달라지는가?</li>
+<li>패치 모델을 마지막 관측값 기준선과 비교한다. RevIN을 적용한 뒤 OT 예측이 개선됐는지도 확인한다.</li>
+<li>전체 학습 구간의 통계로 표준화하는 방식과 입력 창마다 정규화하는 방식은 어떻게 다른가? 채널 독립 구조는 어떤 장점과 제약이 있는가?</li>
+</ul>
+
+</section>
+<section id="lecture-20" aria-labelledby="lecture-20-title">
+<h2 id="lecture-20-title">Lecture 20</h2>
+<h3>Mini I-JEPA와 선형 프로브</h3>
+<p><strong>꼭 알아야 할 것</strong></p>
+<ul>
+<li>MAE는 보이는 패치에서 가려진 픽셀을 복원한다. I-JEPA는 보이는 문맥에서 가려진 영역의 <strong>잠재 표현</strong>을 예측한다.</li>
+<li>문맥 인코더는 보이는 패치만 읽는다. 타깃 인코더는 이미지 전체를 보고, 출력 중 목표 위치의 표현만 정답으로 사용한다.</li>
+<li>예측기는 타깃 위치를 질의로 받는다. 타깃 인코더는 지수이동평균(EMA)으로 갱신한다.</li>
+<li>고정한 표현 위에 선형 분류기를 학습해 표현 품질을 비교할 수 있다. Mini I-JEPA는 이 원리를 확인하는 축소 실습이다.</li>
+</ul>
+<p><strong>직접 해보기·생각해 보기</strong></p>
+<ul>
+<li>가릴 블록의 한 변을 2와 3, 사전학습 횟수를 3과 10, EMA 모멘텀을 0.9와 0.99로 바꿔 비교한다.</li>
+<li>전체 64개 패치가 타깃 인코더로 들어가는 위치를 확인하고 예측기의 Q·K·V가 무엇인지 설명한다.</li>
+<li>무작위 초기화 인코더와 Mini I-JEPA 인코더의 선형 프로브 결과를 비교한다. 타깃 인코더에 가려진 패치만 주면 표현이 어떻게 달라질지도 생각해 본다.</li>
+</ul>
+
+</section>
+<section id="lecture-21" aria-labelledby="lecture-21-title">
+<h2 id="lecture-21-title">Lecture 21</h2>
+<h3>CLIP과 SigLIP</h3>
+<p><strong>꼭 알아야 할 것</strong></p>
+<ul>
+<li>사전학습된 이미지·텍스트 모델은 후보 문구를 라벨로 삼아 제로샷 분류를 할 수 있다. CLIP은 두 입력을 공통 임베딩 공간에서 비교한다. 프롬프트를 바꾸면 순위도 바뀔 수 있다.</li>
+<li>CLIP 실습의 softmax 점수는 후보 전체에서 합이 1이다. SigLIP은 두 인코더를 쓰며, 사전학습 목표와 이미지·텍스트 쌍의 점수에 sigmoid를 활용한다. SigLIP 점수 합은 1일 필요가 없으므로 두 결과를 비교할 때는 순위와 상대적 경향을 본다.</li>
+</ul>
+<p><strong>직접 해보기</strong></p>
+<ul>
+<li>이미지와 후보 라벨을 바꿔 본다. 같은 대상을 단어 하나, 관사가 붙은 문구, 사진이라는 설명이 붙은 문장으로 표현해 점수를 비교한다.</li>
+<li>CLIP과 SigLIP의 순위가 같은지 확인한다. 정답과 비슷한 후보를 여러 개 넣고 점수 변화를 살펴본다.</li>
+</ul>
+<h3>BLIP 캡션과 시각 질의응답</h3>
+<p><strong>정리</strong> · CLIP·SigLIP이 이미지와 텍스트의 대응을 점수화한다면, BLIP은 이미지로부터 캡션을 만들거나 이미지와 질문으로부터 답을 생성한다.</p>
+<p><strong>직접 해보기</strong> · 색, 수량, 위치, 사람의 행동, 물체 사이의 관계를 묻는다. 답이 그림에 잘 보이는 질문과 사진만으로는 알 수 없는 질문의 응답을 비교한다.</p>
+<h3>Florence-2 멀티태스크</h3>
+<p><strong>꼭 알아야 할 것</strong> · 사전학습된 Florence-2는 작업 프롬프트로 캡션, 객체 탐지, 구문 위치 찾기를 지정한다. 같은 모델에서 문장 생성과 이미지 위치 추정을 다룬다.</p>
+<p><strong>직접 해보기·생각해 보기</strong></p>
+<ul>
+<li>상세 캡션 프롬프트를 바꿔 보고, 위치를 찾을 구문을 개·사람·여성·잔디 등으로 바꾼다.</li>
+<li>캡션, 객체 탐지, 구문 위치 찾기는 출력이 어떻게 다른가?</li>
+<li>여러 영상 과제를 하나의 시퀀스 생성 문제로 표현할 수 있는 이유는 무엇인가?</li>
+<li>말로 지정한 대상을 찾는 기능을 로봇이나 체화형 AI가 어떻게 사용할 수 있는가?</li>
+</ul>
+
+</section>
+<section id="lecture-22" aria-labelledby="lecture-22-title">
+<h2 id="lecture-22-title">Lecture 22</h2>
+<h3>VAE와 잠재 공간</h3>
+<p><strong>꼭 알아야 할 것</strong></p>
+<ul>
+<li>일반 오토인코더는 잠재 코드에 분포를 명시적으로 부여하지 않는다. VAE 인코더는 입력별 평균과 로그분산을 구한다. 표준정규 잡음 ε으로 <strong>z = μ + σ ⊙ ε</strong>를 계산하는 재매개변수화 덕분에 샘플링 경로에도 기울기를 전달할 수 있다.</li>
+<li>VAE 손실은 복원 손실과 KL 발산의 합이다. 복원 손실은 입력에 가까운 출력을 만들고, KL 항은 근사 사후분포를 사전분포에 가깝게 만든다.</li>
+<li>학습 후 표준정규 사전분포에서 잠재 벡터를 뽑아 디코더에 넣으면 새로운 이미지를 생성할 수 있다. 2차원 잠재 공간에서는 숫자가 모이는 영역과 그 사이의 연속적인 변화를 볼 수 있다.</li>
+</ul>
+<p><strong>직접 해보기·생각해 보기</strong></p>
+<ul>
+<li>평균과 로그분산이 샘플링과 KL 계산에 각각 쓰이는 위치를 찾아본다.</li>
+<li>입력과 복원을 비교한다. 같은 숫자가 잠재 공간에 모이는지, 사전분포에서 뽑은 샘플이 숫자처럼 보이는지, 잠재 격자를 따라 숫자가 연속적으로 변하는지 확인한다.</li>
+<li>잠재 차원을 2에서 10 또는 20으로 바꾸면 복원이 어떻게 달라지는가? 이 경우 2차원 산점도와 격자를 그대로 쓸 수는 없다.</li>
+<li>5·15·30 에포크를 비교한다. KL 항을 빼면 잠재 공간과 생성 샘플이 어떻게 달라질지 생각해 본다.</li>
+</ul>
+
+</section>
+<section id="lecture-23" aria-labelledby="lecture-23-title">
+<h2 id="lecture-23-title">Lecture 23</h2>
+<h3>DCGAN</h3>
+<p><strong>꼭 알아야 할 것</strong></p>
+<ul>
+<li>생성기는 잠재 벡터에서 이미지를 만들고 판별기는 이미지의 진위를 판단한다. 두 모델을 번갈아 갱신한다.</li>
+<li>DCGAN은 전치 합성곱, 스트라이드 합성곱, 배치 정규화를 사용한다. 생성기는 비포화 손실을 사용한다.</li>
+<li>GAN 학습은 불안정할 수 있고, 소수의 비슷한 출력에 집중하는 모드 붕괴가 발생할 수 있다.</li>
+</ul>
+<p><strong>직접 해보기·생각해 보기</strong></p>
+<ul>
+<li>5·10·20 에포크를 비교하고, 같은 잠재 잡음에서 생성 이미지가 어떻게 바뀌는지 관찰한다.</li>
+<li>잠재 벡터 두 개를 다시 고르고 그 사이를 보간한다. 생성기와 판별기의 손실이 각각 꾸준히 감소하지 않는 이유를 설명한다.</li>
+<li>비슷한 숫자만 반복해서 생성된다면 어떤 문제를 의심할 수 있는가?</li>
+</ul>
+<h3>사전학습 ProGAN</h3>
+<p><strong>꼭 알아야 할 것</strong></p>
+<ul>
+<li>ProGAN은 낮은 해상도에서 학습을 시작해 층을 추가하며 해상도를 높인다. 새 해상도는 페이드인으로 서서히 적용한다. 미니배치 표준편차는 판별기가 생성 샘플의 다양성을 감지하는 데 쓰인다.</li>
+<li>DCGAN 실습은 생성기와 판별기를 직접 학습한다. ProGAN 실습은 사전학습 생성기에 512차원 잠재 벡터를 넣어 128×128 RGB 이미지를 만들고 보간 결과를 관찰한다.</li>
+</ul>
+<p><strong>직접 해보기·생각해 보기</strong></p>
+<ul>
+<li>시드를 바꿔 이미지를 비교하고, 두 잠재 벡터 사이의 보간 단계를 8에서 16으로 늘린다. DCGAN의 보간 결과와도 비교한다.</li>
+<li>잠재 벡터를 조금 움직일 때 이미지의 어떤 속성이 달라지는가? 변화는 부드러운가, 특정 지점에서 갑자기 일어나는가?</li>
+<li>점진적으로 해상도를 높이는 과정이 사전학습 모델의 추론에는 왜 드러나지 않는가?</li>
+</ul>
+
+</section>
+<section id="lecture-24" aria-labelledby="lecture-24-title">
+<h2 id="lecture-24-title">Lecture 24</h2>
+<h3>VQ-VAE와 이미지 토큰</h3>
+<p><strong>꼭 알아야 할 것</strong></p>
+<div class="closing-table" tabindex="0" role="region" aria-label="정리 표"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>잠재 공간과 이미지 생성 방식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VAE</td>
+<td>연속적인 잠재 벡터를 디코더에 전달한다.</td>
+</tr>
+<tr>
+<td>VQ-VAE</td>
+<td>각 위치의 잠재 벡터를 가장 가까운 코드북 항목으로 바꾼다. 선택한 항목의 번호가 이미지 토큰이다.</td>
+</tr>
+<tr>
+<td>VQGAN</td>
+<td>이미지 토큰을 만들고 Transformer prior로 토큰 배열의 구조를 학습한다.</td>
+</tr>
+<tr>
+<td>DALL·E</td>
+<td>텍스트와 이미지를 토큰열로 표현한다. 자기회귀 Transformer가 새 이미지 토큰을 만들면 디코더가 이를 이미지로 변환한다.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>실습에서는 Fashion-MNIST에서 얻은 7×7 토큰 지도를 편집하거나 두 이미지의 토큰을 섞은 뒤 디코딩했다.</li>
+<li>임의의 코드 번호를 조합하면 이미지의 공간 배치를 반영하기 어렵다. 자연스러운 토큰열을 생성하려면 위치 간 구조를 학습하는 prior가 필요하다. 실습 마무리는 VQ-VAE의 PixelCNN prior와 VQGAN·DALL·E의 Transformer prior를 연결한다.</li>
+</ul>
+<p><strong>직접 해보기·생각해 보기</strong></p>
+<ul>
+<li>다른 이미지의 7×7 토큰 지도를 출력한다. 같은 클래스의 패턴이 비슷한지, 코드북에 거의 쓰이지 않는 번호가 있는지 살펴본다.</li>
+<li>한 토큰만 바꾸거나 위·아래 영역을 편집하고, 운동화와 가방 외의 클래스 조합도 섞어 본다.</li>
+<li>완전히 무작위인 토큰 지도의 복원과 실제 토큰 지도의 일부만 무작위로 바꾼 복원을 비교한다. 결과가 자연스럽지 않다면 그 이유를 설명한다.</li>
+<li>원본 픽셀 대신 이미지 토큰열을 학습하면 어떤 장점이 있는가? DALL·E는 텍스트와 이미지 토큰을 왜 같은 Transformer 시퀀스에서 다룰 수 있는가?</li>
+</ul>
+
+</section>
+</div>
+{% endraw %}
