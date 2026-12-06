@@ -1,9 +1,14 @@
 .coding-article {
     --coding-accent: #1d4ed8;
-    --syntax-comment: #466451;
-    --syntax-keyword: #6b21a8;
-    --syntax-string: #9a3412;
-    --syntax-number: #1d4ed8;
+    --syntax-bg: #f7f9fc;
+    --syntax-text: #20242c;
+    --syntax-comment: #26733a;
+    --syntax-keyword: #0000c0;
+    --syntax-control: #8927a3;
+    --syntax-string: #a31515;
+    --syntax-number: #08664d;
+    --syntax-function: #795000;
+    --syntax-type: #006e73;
     max-width: 68rem;
     margin-inline: auto;
     padding-bottom: 2rem;
@@ -13,10 +18,15 @@
 
 html[data-theme="dark"] .coding-article {
     --coding-accent: #93c5fd;
-    --syntax-comment: #9fceb0;
-    --syntax-keyword: #d8b4fe;
-    --syntax-string: #fbbf91;
-    --syntax-number: #93c5fd;
+    --syntax-bg: #1e1e1e;
+    --syntax-text: #d4d4d4;
+    --syntax-comment: #83ad6d;
+    --syntax-keyword: #569cd6;
+    --syntax-control: #c586c0;
+    --syntax-string: #ce9178;
+    --syntax-number: #b5cea8;
+    --syntax-function: #dcdcaa;
+    --syntax-type: #4ec9b0;
 }
 
 .coding-article .coding-lede {
@@ -166,11 +176,18 @@ html[data-theme="dark"] .coding-article {
     font: .84rem/1.64 ui-monospace, Consolas, "Liberation Mono", monospace;
 }
 
+.coding-article .coding-panel .coding-python {
+    background: var(--syntax-bg);
+    color: var(--syntax-text);
+}
 .coding-article .coding-python code { background: transparent; font-size: inherit; }
 .coding-python :is(.c, .c1, .cm) { color: var(--syntax-comment); }
-.coding-python :is(.k, .kc, .kn, .kw) { color: var(--syntax-keyword); font-weight: 700; }
-.coding-python :is(.s, .s1, .s2, .sa, .se) { color: var(--syntax-string); }
-.coding-python :is(.m, .mi, .mf, .nb) { color: var(--syntax-number); }
+.coding-python :is(.k, .kc, .kn, .kw, .ow) { color: var(--syntax-keyword); }
+.coding-python :is(.kn, .ow) { color: var(--syntax-control); }
+.coding-python :is(.s, .s1, .s2, .sa, .se, .sd) { color: var(--syntax-string); }
+.coding-python :is(.m, .mi, .mf) { color: var(--syntax-number); }
+.coding-python :is(.nf, .fm, .nb) { color: var(--syntax-function); }
+.coding-python :is(.nc, .nn) { color: var(--syntax-type); }
 
 .coding-article .coding-result {
     border-top: 1px solid var(--card-border);
