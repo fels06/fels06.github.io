@@ -7,623 +7,73 @@ permalink: /2026-fall-ai-programming-final-exam-limitations-and-solutions/
 description: "기존 설계의 원인과 한계, 후속 모델의 대응을 40개 비교 경로로 정리했습니다."
 ---
 
-6개 주제 · 40개 비교 경로
-
-화살표는 기존 설계의 한계에 대응하는 모델이나 기법을 가리킨다. 주제별 표에서 경로를 찾고, 아래 해설에서 원인과 해결 방식을 읽을 수 있다.
-
-## 목차
-
-- [CNN & 비디오](#chapter-1)
-- [NLP & 시퀀스](#chapter-2)
-- [Transformer & LLM](#chapter-3)
-- [ViT & 자기지도학습](#chapter-4)
-- [멀티모달 & VLM](#chapter-5)
-- [생성 모델](#chapter-6)
-
-<a id="chapter-1"></a>
-
-## CNN & 비디오
-
-| 기존 설계 | 한계 | 대응 모델·기법 |
-| --- | --- | --- |
-| 한 층에 한 크기의 필터 | 수용 범위가 한 크기에 고정 | [GoogLeNet](#route-1) |
-| AlexNet | 초기 공간 세부 손실 | [ZFNet](#route-2) |
-| 큰 커널을 쓰는 CNN | 큰 필터의 가중치 비용 | [VGGNet](#route-3) |
-| 지름길 없는 깊은 CNN | 깊은 망의 최적화 난도 | [ResNet](#route-4) |
-| 한 축만 키우는 CNN | 한 축만 키울 때의 병목 | [EfficientNet](#route-5) |
-| 프레임별 2D CNN | 프레임 간 움직임 누락 | [3D Convolution](#route-6) |
-
-<a id="route-1"></a>
-
-### 한 층에 한 크기의 필터 → GoogLeNet
-
-**어떤 크기의 이웃을 볼 것인가?**
-
-- **기존 설계와 원인** — 영상에는 작은 무늬와 넓게 퍼진 윤곽이 함께 있다. 한 층에서 커널 크기를 하나로 정하면 그 층이 직접 결합하는 이웃의 범위도 고정된다.
-- **그 결과 생긴 한계** — 같은 위치에서 세부 무늬와 넓은 문맥을 함께 보려면 어느 한쪽에 맞춘 특징만으로는 부족할 수 있다.
-- **해결 방식** — Inception은 같은 입력에 1×1·3×3·5×5 합성곱과 풀링을 병렬 적용한 뒤 채널 방향으로 합친다. 다음 층이 위치마다 여러 규모의 단서를 조합할 수 있다.
-- **함께 기억할 점** — 각 경로의 계산 비용이 늘어난다. 3×3·5×5 앞의 1×1 투영이 입력 채널 수를 줄인다.
-
-| 필터 크기 | 같은 중심에서 참조하는 특징 맵 위치 수 |
-| --- | ---: |
-| 1×1 | 1 |
-| 3×3 | 9 |
-| 5×5 | 25 |
-
-강의 원문 1쪽 · [Inception 원 논문](https://arxiv.org/abs/1409.4842)
-
-<a id="route-2"></a>
-
-### AlexNet → ZFNet
-
-**첫 층에서 사라진 세부를 되찾을 수 있을까?**
-
-- **기존 설계와 원인** — 첫 합성곱의 11×11 필터와 stride 4는 입력을 비교적 성기게 샘플링한다.
-- **그 결과 생긴 한계** — 인접한 위치의 차이가 일찍 사라지면 뒤쪽 층에서 세밀한 구조를 복원하기 어렵다.
-- **해결 방식** — ZFNet은 강하게 반응한 특징을 입력 공간으로 시각화해 문제를 진단하고, 첫 층을 7×7·stride 2로 바꿨다.
-- **함께 기억할 점** — 촘촘한 샘플링은 더 큰 중간 특징 맵을 만들 수 있다.
-
-강의 원문 1쪽
-
-<a id="route-3"></a>
-
-### 큰 커널을 쓰는 CNN → VGGNet
-
-**같은 영역을 더 적은 가중치로 볼 수 있을까?**
-
-- **기존 설계와 원인** — 커널의 공간 가중치 수는 한 변의 길이를 제곱한 만큼 증가한다.
-- **그 결과 생긴 한계** — 큰 커널만으로 수용 영역을 넓히면 채널 쌍마다 필요한 가중치가 많아진다.
-- **해결 방식** — VGG는 3×3을 연속으로 쓴다. stride 1인 두 층은 5×5 영역을 보고, 같은 채널 폭이면 가중치가 25개에서 18개로 줄며 중간에 ReLU도 들어간다.
-- **함께 기억할 점** — 비교는 채널 폭이 같을 때다. 중간 활성값과 추가 층의 실행 비용도 생긴다.
-
-강의 원문 1쪽
-
-<a id="route-4"></a>
-
-### 지름길 없는 깊은 CNN → ResNet
-
-**층을 더 쌓았는데 훈련 오차가 커지는 이유는?**
-
-- **기존 설계와 원인** — 추가 층이 입력을 그대로 통과시키는 것이 유리한 경우에도 여러 층의 합성으로 항등 함수를 학습해야 한다.
-- **그 결과 생긴 한계** — 표현력이 충분해도 최적화가 어려워 깊은 모델의 훈련 오차가 오히려 증가할 수 있다.
-- **해결 방식** — ResNet은 입력을 지름길로 보내고 잔차 F(x)만 더한다. F(x)가 0이면 항등 동작이 되며 역전파에도 직접 경로가 생긴다.
-- **함께 기억할 점** — 차원이 달라지는 블록은 투영이 필요하다. 깊은 망의 모든 최적화 문제가 사라지는 것은 아니다.
-
-강의 원문 1쪽 · [ResNet 원 논문](https://arxiv.org/abs/1512.03385)
-
-<a id="route-5"></a>
-
-### 한 축만 키우는 CNN → EfficientNet
-
-**같은 연산 예산을 어느 축에 쓸까?**
-
-- **기존 설계와 원인** — 깊이·채널 폭·입력 해상도는 서로 영향을 준다. 해상도가 높아지면 더 많은 위치를 처리하고 더 넓은 문맥을 읽어야 한다.
-- **그 결과 생긴 한계** — 한 축만 크게 늘리면 다른 축이 병목이 되어 추가 연산 대비 성능 이득이 줄 수 있다.
-- **해결 방식** — EfficientNet은 기준 모델에서 구한 비율로 세 축을 함께 키워 더 큰 예산을 배분한다.
-- **함께 기억할 점** — 좋은 비율은 기준 구조와 예산에 의존한다.
-
-강의 원문 2쪽
-
-<a id="route-6"></a>
-
-### 프레임별 2D CNN → 3D Convolution
-
-**한 장씩 보면 같은 동작을 구별할 수 있을까?**
-
-- **기존 설계와 원인** — 각 프레임에서 공간 필터만 적용하면 시간에 따른 변화가 한 필터의 입력에 들어오지 않는다.
-- **그 결과 생긴 한계** — 정지 영상의 외형이 비슷한 동작을 움직임의 방향이나 순서로 구별하기 어렵다.
-- **해결 방식** — 3D 합성곱은 시간·높이·너비를 함께 훑어 짧은 구간의 움직임과 외형을 동시에 특징으로 만든다.
-- **함께 기억할 점** — 필터의 시간 범위를 넘는 의존성에는 더 깊은 층이나 다른 시간 모델이 필요하다.
-
-강의 원문 2쪽
-
-<a id="chapter-2"></a>
-
-## NLP & 시퀀스
-
-| 기존 설계 | 한계 | 대응 모델·기법 |
-| --- | --- | --- |
-| 기본 RNN | 먼 과거의 학습 신호 약화 | [LSTM](#route-7) |
-| 위치별 출력을 내는 RNN | 입출력 시간축의 고정 대응 | [Seq2Seq](#route-32) |
-
-<a id="route-7"></a>
-
-### 기본 RNN → LSTM
-
-**먼 과거의 단서가 왜 약해질까?**
-
-- **기존 설계와 원인** — 이전 상태를 매 시점 다시 변환한다. 역전파 때 순환 가중치와 활성화 미분이 반복해서 곱해진다.
-- **그 결과 생긴 한계** — 초기 토큰이 뒤의 예측에 중요해도 학습 신호가 약해지거나 불안정해질 수 있다.
-- **해결 방식** — LSTM은 셀 상태에 남길 기억과 새로 쓸 후보를 게이트로 제어한다. Forget gate가 1에 가까우면 셀 상태의 직접 경로로 기억이 전달된다.
-- **함께 기억할 점** — 읽기는 여전히 순차적이며 게이트가 닫히면 오래된 정보는 줄어든다.
-
-강의 원문 5, 6쪽
-
-<a id="route-32"></a>
-
-### 위치별 출력을 내는 RNN → Seq2Seq
-
-**입력 세 단어를 출력 다섯 단어로 옮기려면?**
-
-- **기존 설계와 원인** — 시점마다 입력 하나에 출력 하나를 대응시키면 입력을 처리하는 시간축과 출력하는 시간축이 묶인다.
-- **그 결과 생긴 한계** — 어순과 길이가 다른 번역 문장을 생성할 때 어느 입력 위치가 어느 출력에 해당하는지 고정하기 어렵다.
-- **해결 방식** — Seq2Seq는 인코더가 입력을 읽은 뒤 별도 디코더가 [BOS]부터 [EOS]까지 필요한 길이의 출력을 생성한다.
-- **함께 기억할 점** — 고정 길이 문맥 하나에 입력 전체를 담는 초기 구조에는 요약 병목이 남는다.
-
-강의 원문 6쪽
-
-<a id="chapter-3"></a>
-
-## Transformer & LLM
-
-| 기존 설계 | 한계 | 대응 모델·기법 |
-| --- | --- | --- |
-| 고정 문맥 Seq2Seq | 고정 길이 문맥의 병목 | [Attention](#route-8) |
-| 순환형 Attention Seq2Seq | 순환 계산의 직렬 의존 | [Transformer](#route-9) |
-| 캐시 없는 자기회귀 디코더 | 접두사 K/V 재계산 | [Decoder-only & KV cache](#route-10) |
-| 전체 가중치 미세조정 | 전체 가중치 갱신 비용 | [LoRA](#route-11) |
-| 전체 가중치 미세조정 | 태스크별 저장 비용 | [Adapter Tuning](#route-12) |
-
-<a id="route-8"></a>
-
-### 고정 문맥 Seq2Seq → Attention
-
-**긴 문장에서 특정 단어를 어떻게 다시 찾을까?**
-
-- **기존 설계와 원인** — 디코더가 받는 입력 문장 정보가 마지막 인코더 상태 하나에 모인다.
-- **그 결과 생긴 한계** — 번역 도중 필요한 이름이나 앞부분의 세부 정보가 요약에서 희미해질 수 있다.
-- **해결 방식** — Attention은 출력 시점마다 query와 입력 위치별 key를 비교해 가중치를 정하고 value를 가중합한다. 필요한 단어로 참조 위치가 이동한다.
-- **함께 기억할 점** — 출력 위치가 생길 때마다 입력 위치들과의 정합 점수를 계산한다.
-
-강의 원문 6, 7쪽
-
-<a id="route-9"></a>
-
-### 순환형 Attention Seq2Seq → Transformer
-
-**어텐션이 있어도 왜 학습이 순차적일까?**
-
-- **기존 설계와 원인** — 정렬용 attention이 있어도 RNN의 다음 은닉 상태는 직전 상태가 준비되어야 계산할 수 있다.
-- **그 결과 생긴 한계** — 훈련을 시간축으로 병렬화하기 어렵고, 순환 경로에서 멀리 떨어진 입력 간 정보 전달이 길어진다.
-- **해결 방식** — Transformer는 self-attention으로 위치 쌍을 직접 연결하고 위치 정보를 더한다. 정답이 주어진 학습에서는 causal mask로 디코더 위치도 병렬 계산한다.
-- **함께 기억할 점** — Full attention의 점수는 길이의 제곱만큼 생긴다. 자기회귀 추론은 여전히 순차적이다.
-
-강의 원문 7, 11쪽
-
-<a id="route-10"></a>
-
-### 캐시 없는 자기회귀 디코더 → Decoder-only & KV cache
-
-**같은 접두사를 매번 계산해야 할까?**
-
-- **기존 설계와 원인** — 토큰을 하나 생성할 때마다 전체 접두사를 다시 넣으면, 과거 위치의 key와 value를 같은 값으로 반복 계산한다.
-- **그 결과 생긴 한계** — 응답이 길어질수록 이미 끝난 계산에 시간을 쓴다.
-- **해결 방식** — KV cache는 층별 과거 K/V를 저장한다. 새 위치의 Q/K/V를 구하고 이전 K/V에 새 항목을 붙여 참조한다.
-- **함께 기억할 점** — 과거 위치를 읽는 비용과 캐시 메모리는 접두사가 길수록 증가한다.
-
-강의 원문 12, 13쪽
-
-<a id="route-11"></a>
-
-### 전체 가중치 미세조정 → LoRA
-
-**태스크마다 거대한 행렬 전체를 바꿔야 할까?**
-
-- **기존 설계와 원인** — 모든 가중치를 갱신하면 그 크기에 비례하는 기울기와 옵티마이저 상태가 필요하다.
-- **그 결과 생긴 한계** — 여러 태스크에 적응할 때 훈련 메모리와 태스크별 저장 비용이 커진다.
-- **해결 방식** — LoRA는 기존 행렬을 고정하고 작은 두 행렬의 곱으로 변화량을 학습한다. 추론 시 그 곱을 기존 가중치에 더할 수 있다.
-- **함께 기억할 점** — 랭크가 작을수록 표현 가능한 변화의 범위가 제한된다.
-
-강의 원문 14쪽
-
-<a id="route-12"></a>
-
-### 전체 가중치 미세조정 → Adapter Tuning
-
-**작업마다 작은 모듈만 바꿀 수 있을까?**
-
-- **기존 설계와 원인** — 공유할 수 있는 기반 지식까지 태스크마다 새 가중치 세트로 보관하면 중복이 커진다.
-- **그 결과 생긴 한계** — 태스크가 늘어날수록 모델 저장과 배포가 부담된다.
-- **해결 방식** — Adapter는 기반 모델을 고정하고 잔차 경로에 좁은 비선형 모듈을 삽입한다. 태스크당 이 작은 모듈을 학습·교체한다.
-- **함께 기억할 점** — 병목 내부의 비선형 연산이 추론 경로에 남는다.
-
-강의 원문 14쪽
-
-<a id="chapter-4"></a>
-
-## ViT & 자기지도학습
-
-| 기존 설계 | 한계 | 대응 모델·기법 |
-| --- | --- | --- |
-| 국소 합성곱 중심 비전 모델 | 먼 영역 사이의 긴 경로 | [Vision Transformer](#route-13) |
-| SimCLR의 배치 내 대조 | 배치 크기에 묶인 negative | [MoCo](#route-14) |
-| Negative를 이용한 대조 학습 | negative 구성에 의존 | [BYOL](#route-15) |
-| 두 뷰의 벡터 예측 | 부분과 전체의 의미 대응 | [DINO](#route-16) |
-| MAE의 픽셀 복원 | 픽셀 세부에 치우친 표적 | [I-JEPA](#route-17) |
-| 쌍별 Contrastive Loss | 기준점에 대한 상대 순위 | [Triplet Loss](#route-33) |
-| 의미 라벨로 쌍을 만드는 거리 학습 | 쌍 라벨을 만드는 비용 | [SimCLR](#route-34) |
-| 라벨 분류로 학습하는 ViT | 클래스 라벨에 의존 | [MAE](#route-35) |
-
-<a id="route-13"></a>
-
-### 국소 합성곱 중심 비전 모델 → Vision Transformer
-
-**멀리 떨어진 두 영역을 어떻게 한 번에 비교할까?**
-
-- **기존 설계와 원인** — 국소 커널은 한 층에서 가까운 이웃만 직접 연결한다.
-- **그 결과 생긴 한계** — 이미지 양 끝의 관계는 여러 합성곱층을 거쳐야 전달된다.
-- **해결 방식** — ViT는 이미지를 패치 토큰으로 바꾼 뒤 self-attention으로 멀리 있는 패치를 한 블록 안에서 결합한다.
-- **함께 기억할 점** — 지역성에 대한 구조적 가정이 약해 데이터와 학습 방식의 영향이 크다.
-
-강의 원문 14, 15쪽
-
-<a id="route-14"></a>
-
-### SimCLR의 배치 내 대조 → MoCo
-
-**작은 배치로도 많은 비교 대상을 확보할 수 있을까?**
-
-- **기존 설계와 원인** — SimCLR에서 negative 수는 현재 배치에 함께 올린 뷰의 수에 묶여 있다.
-- **그 결과 생긴 한계** — 많은 negative를 확보하려고 배치를 키우면 역전파용 활성값이 메모리를 차지한다.
-- **해결 방식** — MoCo는 이전 배치에서 계산한 key를 큐에 보관한다. 모멘텀 인코더가 천천히 바뀌어 과거 key와 현재 query를 비교할 수 있다.
-- **함께 기억할 점** — 큐의 key는 과거 표현이다. 갱신 속도와 큐 길이가 표현의 일관성에 영향을 준다.
-
-강의 원문 17쪽
-
-<a id="route-15"></a>
-
-### Negative를 이용한 대조 학습 → BYOL
-
-**다른 이미지를 밀어내지 않고도 학습할 수 있을까?**
-
-- **기존 설계와 원인** — 대조 목적은 positive를 negative와 구별해야 하므로 비교 샘플의 수와 구성에 의존한다.
-- **그 결과 생긴 한계** — 배치나 큐를 관리해야 하고, 의미가 같은 두 이미지가 negative에 섞일 수 있다.
-- **해결 방식** — BYOL은 한 뷰의 online predictor가 다른 뷰의 EMA target 표현을 맞히게 한다. 학습 목표에서 negative를 제거한다.
-- **함께 기억할 점** — 동일 표현만 내는 붕괴를 피하려면 비대칭 예측과 목표 분기의 갱신 방식이 중요하다.
-
-강의 원문 18쪽 · [BYOL 원 논문](https://arxiv.org/abs/2006.07733)
-
-<a id="route-16"></a>
-
-### 두 뷰의 벡터 예측 → DINO
-
-**작은 부분이 객체 전체의 의미를 담게 하려면?**
-
-- **기존 설계와 원인** — 전체 이미지 두 장의 벡터 일치만으로는 작은 crop에서도 전체 장면의 의미를 읽으라는 감독이 약할 수 있다.
-- **그 결과 생긴 한계** — 부분 입력이 전역적인 의미를 예측하도록 가르칠 표적이 필요하다.
-- **해결 방식** — DINO는 global crop을 본 교사의 분포를 global·local crop을 본 학생이 맞히게 한다. Centering과 sharpening으로 표적 분포를 조절한다.
-- **함께 기억할 점** — 여러 crop을 처리하는 계산이 추가된다. 두 방법의 감독 신호를 비교한 경로다.
-
-강의 원문 18, 19쪽
-
-<a id="route-17"></a>
-
-### MAE의 픽셀 복원 → I-JEPA
-
-**예측해야 할 값이 픽셀이면 무엇에 집중할까?**
-
-- **기존 설계와 원인** — 가려진 영역의 원래 픽셀을 복원하면 색과 질감의 차이도 곧바로 오차가 된다.
-- **그 결과 생긴 한계** — 객체의 의미가 같아도 예측하기 어려운 미세한 디테일에 학습 용량을 쓸 수 있다.
-- **해결 방식** — I-JEPA는 보이는 문맥과 목표 위치로부터 EMA target encoder의 잠재 표현을 예측한다. 표적을 픽셀에서 학습된 표현으로 옮긴다.
-- **함께 기억할 점** — 표적 인코더의 품질과 문맥·목표 영역 선정이 중요하다.
-
-강의 원문 20쪽
-
-<a id="route-33"></a>
-
-### 쌍별 Contrastive Loss → Triplet Loss
-
-**검색 순위에 필요한 관계를 직접 학습할 수 있을까?**
-
-- **기존 설계와 원인** — 쌍별 손실은 각 양성·음성 쌍의 절대 거리를 따로 제한한다.
-- **그 결과 생긴 한계** — 기준 샘플에서 양성이 음성보다 얼마나 앞서야 하는지 직접 비교하지 않는다.
-- **해결 방식** — Triplet Loss는 같은 anchor에 대한 두 거리를 한 손실에 넣고, positive가 negative보다 마진 이상 가깝도록 학습한다.
-- **함께 기억할 점** — 이미 순서를 만족하는 쉬운 triplet만 뽑으면 기울기가 거의 생기지 않는다.
-
-강의 원문 16쪽
-
-<a id="route-34"></a>
-
-### 의미 라벨로 쌍을 만드는 거리 학습 → SimCLR
-
-**사람이 짝을 골라 주지 않아도 학습할 수 있을까?**
-
-- **기존 설계와 원인** — positive·negative를 의미 라벨로 만들면 대량 이미지에 사람이 부여한 관계 정보가 필요하다.
-- **그 결과 생긴 한계** — 라벨이 없는 대규모 이미지 모음에서 같은 감독을 얻기 어렵다.
-- **해결 방식** — SimCLR은 같은 원본의 독립 증강 두 개를 positive로, 다른 원본의 뷰를 배치 내 비교 후보로 써서 대조 학습한다.
-- **함께 기억할 점** — 증강이 대상의 의미를 보존해야 하며, 다른 원본에 같은 의미가 들어 있을 수 있다.
-
-강의 원문 16쪽
-
-<a id="route-35"></a>
-
-### 라벨 분류로 학습하는 ViT → MAE
-
-**클래스 정답이 없는 사진은 어떻게 학습에 쓸까?**
-
-- **기존 설계와 원인** — 분류 목적은 이미지별 정답 클래스가 있어야 오차를 계산할 수 있다.
-- **그 결과 생긴 한계** — 라벨이 없는 이미지에서 그 분류 목표만으로 감독 신호를 만들기 어렵다.
-- **해결 방식** — MAE는 이미지 자체를 교재로 쓴다. 패치 일부를 숨겨 보이는 부분만 인코딩하고, 가려 둔 픽셀을 목표로 예측한다.
-- **함께 기억할 점** — 복원 오차가 작아도 원하는 의미 특징이 충분히 학습되었는지는 하위 과제에서 평가해야 한다.
-
-강의 원문 19쪽
-
-<a id="chapter-5"></a>
-
-## 멀티모달 & VLM
-
-| 기존 설계 | 한계 | 대응 모델·기법 |
-| --- | --- | --- |
-| CLIP의 배치 softmax | 배치 전체의 공통 분모 | [SigLIP](#route-18) |
-| 웹 이미지–문장 쌍의 정렬 | 부정확한 웹 캡션 | [BLIP](#route-19) |
-| 태스크별 출력 형식 | 서로 다른 출력 형식 | [Florence-2](#route-20) |
-| 고정 클래스 헤드의 이미지 분류기 | 고정된 출력 클래스 | [CLIP](#route-36) |
-
-<a id="route-18"></a>
-
-### CLIP의 배치 softmax → SigLIP
-
-**한 쌍의 점수가 왜 다른 쌍에 의존할까?**
-
-- **기존 설계와 원인** — CLIP은 한 이미지가 배치의 여러 문장 중 어느 것과 짝인지 softmax로 정규화한다.
-- **그 결과 생긴 한계** — 분모가 배치 후보들에 걸쳐 있어 장치 간 분할 계산과 큰 유사도 행렬 관리가 부담이 된다.
-- **해결 방식** — SigLIP은 각 이미지–문장 쌍에 일치·불일치 라벨을 주고 sigmoid 이진 손실을 계산한다. 공통 분모 없이 쌍을 나눠 처리할 수 있다.
-- **함께 기억할 점** — 모든 쌍을 사용한다면 쌍의 수 자체는 여전히 배치 크기의 제곱이다.
-
-강의 원문 23쪽
-
-<a id="route-19"></a>
-
-### 웹 이미지–문장 쌍의 정렬 → BLIP
-
-**웹 캡션이 틀렸을 때 어떤 신호를 배우게 될까?**
-
-- **기존 설계와 원인** — 웹에서 함께 수집한 문장이 사진의 내용과 실제로 대응한다는 보장이 없다.
-- **그 결과 생긴 한계** — 정렬 목적은 잘못된 짝도 가깝게 만들 수 있다. 정렬 점수만으로는 새 캡션을 쓰는 능력도 직접 학습하지 않는다.
-- **해결 방식** — BLIP은 Captioner로 설명 후보를 늘리고 Filter로 불일치 쌍을 거른다. ITC·ITM·LM으로 정렬, 판별, 생성을 각각 훈련한다.
-- **함께 기억할 점** — 정제된 데이터도 captioner와 filter의 판단에 의존한다.
-
-강의 원문 23, 24쪽
-
-<a id="route-20"></a>
-
-### 태스크별 출력 형식 → Florence-2
-
-**탐지와 캡셔닝을 어떻게 같은 출력으로 학습할까?**
-
-- **기존 설계와 원인** — 캡션은 단어열, 탐지는 상자 좌표, 분할은 경계로 표현되어 태스크별 출력 설계가 달라진다.
-- **그 결과 생긴 한계** — 여러 과제를 한 모델로 다룰 때 목적과 출력 인터페이스가 복잡해진다.
-- **해결 방식** — Florence-2는 태스크 프롬프트로 원하는 출력 의미를 지정하고 텍스트·위치 정보를 토큰 시퀀스로 생성한다.
-- **함께 기억할 점** — 좌표와 경계를 시퀀스로 표현하고 정해진 규칙에 맞춰 해석해야 한다.
-
-강의 원문 24쪽
-
-<a id="route-36"></a>
-
-### 고정 클래스 헤드의 이미지 분류기 → CLIP
-
-**새 클래스 이름만으로 분류 기준을 만들려면?**
-
-- **기존 설계와 원인** — 기존 분류 헤드의 출력 차원은 훈련할 때 정한 클래스 집합에 묶여 있다.
-- **그 결과 생긴 한계** — 처음 보는 클래스의 이름을 주어도 그 이름에 대응하는 출력 가중치가 없다.
-- **해결 방식** — CLIP은 이미지와 설명문을 공유 공간에 정렬한다. 추론 시 후보 클래스 이름을 문장으로 인코딩해 새 분류 기준으로 사용한다.
-- **함께 기억할 점** — 프롬프트 표현과 사전학습 데이터에 해당 개념이 얼마나 담겼는지가 영향을 준다.
-
-강의 원문 21, 22쪽
-
-<a id="chapter-6"></a>
-
-## 생성 모델
-
-| 기존 설계 | 한계 | 대응 모델·기법 |
-| --- | --- | --- |
-| 기본 Autoencoder | 손상에 취약한 복사 | [Denoising Autoencoder](#route-21) |
-| 결정적 Autoencoder | 잠재 공간의 빈 영역 | [VAE](#route-22) |
-| VAE의 posterior collapse | 잠재 변수의 정보 소실 | [KL Annealing & β-VAE](#route-23) |
-| 조건 없는 VAE | 생성 조건 지정의 어려움 | [Conditional VAE](#route-24) |
-| PixelRNN | 위치마다 순환 상태 대기 | [PixelCNN](#route-25) |
-| GAN의 원래 생성자 손실 | 초기 생성자 기울기 포화 | [Non-saturating Loss](#route-26) |
-| 고해상도 GAN | 고해상도 학습 불안정 | [ProGAN](#route-27) |
-| 입력에서 z를 한 번 주입하는 GAN | 잠재 속성의 얽힘 | [StyleGAN](#route-28) |
-| 독립적으로 뽑은 코드북 ID | 코드 이웃 관계 누락 | [이산 잠재 Prior](#route-29) |
-| 복원 중심 VQ-VAE | 복원 영상의 질감 손실 | [VQGAN](#route-30) |
-| DALL-E의 텍스트 prefix | 텍스트 조건을 읽는 경로 | [Craiyon](#route-31) |
-| 일반 신경망으로 구현한 GAN | 국소 공간 구조의 활용 | [DCGAN](#route-37) |
-| 연속 잠재 VAE | 이산 이미지 어휘 부재 | [VQ-VAE](#route-38) |
-| PixelCNN으로 학습한 코드 prior | 먼 코드까지의 전달 경로 | [Transformer Prior](#route-39) |
-| 이미지 코드만 보는 생성 prior | 텍스트 조건의 부재 | [DALL-E](#route-40) |
-
-<a id="route-21"></a>
-
-### 기본 Autoencoder → Denoising Autoencoder
-
-**입력을 복사하는 표현도 유용할까?**
-
-- **기존 설계와 원인** — 입력과 복원 목표가 같으면 용량이 큰 모델은 미세한 잡음까지 그대로 전달할 수 있다.
-- **그 결과 생긴 한계** — 복원 오차가 작아도 손상된 입력에서 안정적인 특징을 얻기 어렵다.
-- **해결 방식** — Denoising AE는 입력만 손상시키고 깨끗한 원본을 목표로 삼는다. 잡음 너머의 구조가 복원에 유리해진다.
-- **함께 기억할 점** — 어떤 잡음을 넣었는지에 따라 학습하는 내성이 달라진다.
-
-강의 원문 26쪽
-
-<a id="route-22"></a>
-
-### 결정적 Autoencoder → VAE
-
-**복원은 잘하는데 임의의 코드로 생성하기 어려운 이유는?**
-
-- **기존 설계와 원인** — 각 학습 샘플의 코드는 복원에 맞게 배치되며 코드 사이의 빈 공간에는 명시적인 제약이 약하다.
-- **그 결과 생긴 한계** — 임의의 잠재 벡터를 뽑으면 디코더가 학습 중 보지 못한 영역에 들어갈 수 있다.
-- **해결 방식** — VAE는 입력별 잠재 분포를 학습하고 KL 항으로 prior와의 차이를 제한한다. 학습 뒤에는 prior에서 뽑아 디코딩한다.
-- **함께 기억할 점** — 복원 정확도와 prior 정합 사이에 균형이 필요하다.
-
-강의 원문 26, 27쪽
-
-<a id="route-23"></a>
-
-### VAE의 posterior collapse → KL Annealing & β-VAE
-
-**디코더가 잠재 변수를 왜 무시할까?**
-
-- **기존 설계와 원인** — 강한 디코더가 z 없이도 예측할 수 있는 상황에서 KL 비용은 입력별 분포를 prior에 가깝게 만들도록 압박한다.
-- **그 결과 생긴 한계** — 서로 다른 입력이 비슷한 잠재 분포를 갖고 z에 담긴 입력 정보가 줄어든다.
-- **해결 방식** — KL annealing은 초기 KL 가중치를 낮춰 복원에 유용한 z를 먼저 학습한 뒤 가중치를 높인다.
-- **함께 기억할 점** — β를 높이면 정규화가 강해진다. 모든 β 설정이 붕괴를 완화하는 것은 아니다.
-
-강의 원문 27쪽
-
-<a id="route-24"></a>
-
-### 조건 없는 VAE → Conditional VAE
-
-**원하는 숫자나 속성을 지정하려면?**
-
-- **기존 설계와 원인** — 일반 VAE의 prior에서 뽑은 z에는 사용자가 요구하는 클래스가 명시적으로 입력되지 않는다.
-- **그 결과 생긴 한계** — 표본을 생성할 수 있어도 원하는 범주의 출력을 직접 요청하기 어렵다.
-- **해결 방식** — CVAE는 인코더와 디코더 모두에 조건 y를 제공한다. 추론에서는 y를 고정하고 z를 바꿔 같은 조건의 다양한 샘플을 만든다.
-- **함께 기억할 점** — 원하는 조건을 학습할 수 있는 데이터가 필요하다.
-
-강의 원문 28쪽
-
-<a id="route-25"></a>
-
-### PixelRNN → PixelCNN
-
-**정답 이미지가 있는데도 학습이 순차적인 이유는?**
-
-- **기존 설계와 원인** — PixelRNN은 현재 은닉 상태를 이전 위치의 순환 계산에 의존해 만든다.
-- **그 결과 생긴 한계** — 이미 정답 픽셀을 모두 알고 있는 훈련에서도 위치별 계산을 충분히 병렬화하기 어렵다.
-- **해결 방식** — PixelCNN은 미래 입력을 막는 masked convolution을 써서 학습 중 모든 위치의 조건부 분포를 병렬 계산한다.
-- **함께 기억할 점** — 새 이미지를 생성할 때는 앞에서 샘플한 픽셀이 필요해 순차성이 남는다.
-
-강의 원문 30쪽
-
-<a id="route-26"></a>
-
-### GAN의 원래 생성자 손실 → Non-saturating Loss
-
-**가짜를 쉽게 구별할수록 왜 생성자 학습이 느려질까?**
-
-- **기존 설계와 원인** — 초기 D(G(z))가 0에 가까우면 원래 생성자 목적의 판별 로짓에 대한 기울기도 0에 가까워진다.
-- **그 결과 생긴 한계** — 샘플이 나쁠 때 오히려 생성자를 움직일 신호가 약해진다.
-- **해결 방식** — 비포화 손실 −log D(G(z))를 쓰면 같은 영역에서 로짓에 대한 기울기 크기가 1에 가까워져 초기 갱신 신호가 강해진다.
-- **함께 기억할 점** — 학습 신호를 바꾸는 방법이다. 모드 붕괴와 학습 불안정까지 직접 해결하지는 않는다.
-
-강의 원문 31쪽
-
-<a id="route-27"></a>
-
-### 고해상도 GAN → ProGAN
-
-**처음부터 고해상도로 경쟁시키면 무엇이 어려울까?**
-
-- **기존 설계와 원인** — 생성자와 판별자가 큰 구조와 미세한 질감을 동시에 배우면서 서로의 학습 목표도 바꾼다.
-- **그 결과 생긴 한계** — 고해상도 세부에 반응하기 전에 전체 구도를 안정적으로 형성하기 어려울 수 있다.
-- **해결 방식** — ProGAN은 4×4에서 큰 구조를 먼저 배우고 층을 차례로 추가한다. Fade-in으로 이전 출력과 새 출력을 점진적으로 섞는다.
-- **함께 기억할 점** — 해상도별 훈련 단계와 전환 일정을 관리해야 한다.
-
-강의 원문 32쪽
-
-<a id="route-28"></a>
-
-### 입력에서 z를 한 번 주입하는 GAN → StyleGAN
-
-**얼굴의 한 속성만 바꾸기 어려운 이유는?**
-
-- **기존 설계와 원인** — 여러 해상도에서 필요한 속성을 하나의 입력 코드에서 함께 만들어야 한다.
-- **그 결과 생긴 한계** — 잠재 벡터를 조금 움직였을 때 자세·얼굴형·세부 질감이 함께 변할 수 있다.
-- **해결 방식** — StyleGAN은 z를 w로 매핑하고 층별 affine·AdaIN으로 스타일을 조절한다. 별도 noise 경로가 국소적인 확률적 변화를 담당한다.
-- **함께 기억할 점** — 각 속성이 완전히 독립된 축으로 분리된다는 보장은 없다.
-
-강의 원문 33쪽
-
-<a id="route-29"></a>
-
-### 독립적으로 뽑은 코드북 ID → 이산 잠재 Prior
-
-**진짜 코드만 골라도 왜 장면이 어색할까?**
-
-- **기존 설계와 원인** — 유효한 코드라도 이웃 코드와 어떤 조합으로 나타나는지 무시하고 각 위치에서 독립 추출하면 공간적 관계가 깨진다.
-- **그 결과 생긴 한계** — 국소 질감은 그럴듯해도 객체 구조가 이어지지 않을 수 있다.
-- **해결 방식** — 코드 맵 위에 PixelCNN prior를 학습해 앞선 코드에 조건부로 다음 ID를 뽑는다. 디코더가 이 격자를 영상으로 복원한다.
-- **함께 기억할 점** — ID를 순차적으로 생성하는 시간이 필요하다.
-
-강의 원문 34, 35쪽
-
-<a id="route-30"></a>
-
-### 복원 중심 VQ-VAE → VQGAN
-
-**코드가 맞는데도 디테일이 뭉개지는 이유는?**
-
-- **기존 설계와 원인** — 픽셀 평균 오차 중심의 복원은 여러 가능한 질감 중 평균적인 값을 유리하게 만들 수 있다.
-- **그 결과 생긴 한계** — 이산 코드로 압축해도 선명한 경계와 자연스러운 국소 질감이 약해질 수 있다.
-- **해결 방식** — VQGAN은 특징 공간의 지각 손실과 PatchGAN의 패치별 판별 신호를 더해 구조와 질감을 함께 평가한다.
-- **함께 기억할 점** — 더 그럴듯한 질감이 원본 픽셀과 정확히 일치하는 것은 아니다.
-
-강의 원문 35쪽
-
-<a id="route-31"></a>
-
-### DALL-E의 텍스트 prefix → Craiyon
-
-**이미지를 그리는 동안 문장을 어떻게 참조할까?**
-
-- **기존 설계와 원인** — 원본 DALL-E는 텍스트와 이미지 ID를 한 토큰열로 처리해 causal self-attention으로 문장 조건을 읽는다.
-- **그 결과 생긴 한계** — 문장 각 위치를 양방향으로 먼저 해석한 뒤, 그 문맥 표현을 이미지 생성 전용 메모리로 쓰려면 다른 구조가 필요하다.
-- **해결 방식** — Craiyon은 텍스트 인코더의 위치별 출력을 보관하고 이미지 디코더가 매 단계 cross-attention으로 참조한다.
-- **함께 기억할 점** — 두 방식 모두 전체 텍스트를 참조할 수 있다. 차이는 문맥을 만드는 위치와 읽어 오는 경로다.
-
-강의 원문 39쪽
-
-<a id="route-37"></a>
-
-### 일반 신경망으로 구현한 GAN → DCGAN
-
-**생성자의 각 층에서 영상의 공간 구조를 어떻게 살릴까?**
-
-- **기존 설계와 원인** — 기본 GAN 목적은 진위 판별만 정하고, 이웃 픽셀을 어떤 공간 구조로 합성할지는 지정하지 않는다.
-- **그 결과 생긴 한계** — 완전연결층 중심 구현에서는 위치마다 유사한 국소 무늬를 효율적으로 공유해 만들기가 어렵다.
-- **해결 방식** — DCGAN은 작은 공간 특징 맵에서 전치 합성곱으로 해상도를 단계적으로 올리고, 판별자에도 strided convolution을 써서 국소 구조를 활용한다.
-- **함께 기억할 점** — 합성곱 구조를 사용해도 학습률과 두 네트워크의 균형은 여전히 중요하다.
-
-강의 원문 31, 32쪽
-
-<a id="route-38"></a>
-
-### 연속 잠재 VAE → VQ-VAE
-
-**잠재 표현을 이미지의 어휘처럼 다룰 수 있을까?**
-
-- **기존 설계와 원인** — 연속 잠재 벡터에는 다음 범주를 예측할 때 쓸 명시적인 코드 ID가 없다.
-- **그 결과 생긴 한계** — 이미지를 유한한 토큰열로 바꾸고 토큰 간 공간적 규칙을 학습하려면 별도의 이산화 방식이 필요하다.
-- **해결 방식** — VQ-VAE는 각 위치의 특징을 학습한 코드북에서 가장 가까운 벡터로 바꿔 ID 격자를 얻는다. 이후 범주형 prior를 학습할 수 있다.
-- **함께 기억할 점** — 양자화 과정에서 정보가 줄며, 실제로 다양한 코드가 사용되는지도 중요하다.
-
-강의 원문 33, 34쪽
-
-<a id="route-39"></a>
-
-### PixelCNN으로 학습한 코드 prior → Transformer Prior
-
-**멀리 떨어진 이미지 코드끼리 직접 참조하려면?**
-
-- **기존 설계와 원인** — 국소 masked convolution은 여러 층을 통해 수용 영역을 넓혀 먼 코드의 정보를 전달한다.
-- **그 결과 생긴 한계** — 먼 영역의 구조적 대응을 바로 비교하거나 가변 길이 텍스트 조건을 같은 토큰열에 결합하기가 덜 직접적이다.
-- **해결 방식** — VQGAN의 2단계는 코드 격자를 펼쳐 Transformer prior를 학습한다. 허용된 문맥의 코드와 조건 토큰을 attention으로 참조한다.
-- **함께 기억할 점** — 문맥 길이가 길수록 attention 비용이 커지고, 생성은 자기회귀로 진행한다.
-
-강의 원문 36, 37쪽
-
-<a id="route-40"></a>
-
-### 이미지 코드만 보는 생성 prior → DALL-E
-
-**장면을 문장으로 지정하려면?**
-
-- **기존 설계와 원인** — 무조건부 코드 prior는 앞선 이미지 ID만 받으므로 어떤 설명문을 따라야 하는지 입력에 주어지지 않는다.
-- **그 결과 생긴 한계** — 그럴듯한 이미지는 생성할 수 있어도 ‘아보카도 모양의 의자’ 같은 조합을 문장으로 요청하기 어렵다.
-- **해결 방식** — 원본 DALL-E는 dVAE로 이미지를 토큰화하고, 텍스트와 이미지 토큰의 결합 시퀀스를 Transformer로 학습한다. 생성할 때 문장을 고정하고 이미지 ID를 뽑는다.
-- **함께 기억할 점** — 이는 조건 정보의 유무를 비교한 경로다. dVAE의 확률적 코드 선택은 VQ-VAE의 최근접 양자화와 다르다.
-
-강의 원문 37, 38쪽
+<link rel="stylesheet" href="/assets/ai-programming-study/diagrams.css">
+<script defer src="/assets/ai-programming-study/diagrams.js"></script>
+
+<div class="study-diagrams study-causes">
+<p class="study-intro">화살표로 기존 설계와 대응 모델의 관계를 읽고, 경로를 눌러 원인과 해결 방식을 확인하세요.</p>
+<div class="study-toolbar" hidden>
+<label>주제 <select data-study-chapter><option value="">전체 주제</option><option value="0">CNN &amp; 비디오</option><option value="1">NLP &amp; 시퀀스</option><option value="2">Transformer &amp; LLM</option><option value="3">ViT &amp; 자기지도학습</option><option value="4">멀티모달 &amp; VLM</option><option value="5">생성 모델</option></select></label>
+<label>검색 <input type="search" data-study-search placeholder="모델, 기법 검색"></label>
+<span class="study-count" data-unit="개 경로" aria-live="polite">40개 경로</span>
+</div>
+<p class="study-empty" hidden>검색 조건에 맞는 항목이 없습니다.</p>
+<section class="study-chapter teal" data-chapter="0">
+<h2>CNN &amp; 비디오</h2>
+<details id="study-1" class="study-item" data-model-alias="Inception 인셉션"><summary class="study-route"><span class="study-node">한 층에 한 크기의 필터</span><span class="study-edge">수용 범위가 한 크기에 고정<i aria-hidden="true"></i></span><span class="study-node study-node-target">GoogLeNet<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>어떤 크기의 이웃을 볼 것인가?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>영상에는 작은 무늬와 넓게 퍼진 윤곽이 함께 있다. 한 층에서 커널 크기를 하나로 정하면 그 층이 직접 결합하는 이웃의 범위도 고정된다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>같은 위치에서 세부 무늬와 넓은 문맥을 함께 보려면 어느 한쪽에 맞춘 특징만으로는 부족할 수 있다.</p></div><div class="study-step"><h4>해결 방식</h4><p>Inception은 같은 입력에 1×1·3×3·5×5 합성곱과 풀링을 병렬 적용한 뒤 채널 방향으로 합친다. 다음 층이 위치마다 여러 규모의 단서를 조합할 수 있다.</p></div></div><div class="study-field"><div class="study-grid" aria-hidden="true"><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="2" class=""></i><i data-distance="2" class=""></i><i data-distance="2" class=""></i><i data-distance="2" class=""></i><i data-distance="2" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="2" class=""></i><i data-distance="1" class="active"></i><i data-distance="1" class="active"></i><i data-distance="1" class="active"></i><i data-distance="2" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="2" class=""></i><i data-distance="1" class="active"></i><i data-distance="0" class="active"></i><i data-distance="1" class="active"></i><i data-distance="2" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="2" class=""></i><i data-distance="1" class="active"></i><i data-distance="1" class="active"></i><i data-distance="1" class="active"></i><i data-distance="2" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="2" class=""></i><i data-distance="2" class=""></i><i data-distance="2" class=""></i><i data-distance="2" class=""></i><i data-distance="2" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i><i data-distance="3" class=""></i></div><div><strong>같은 위치에서 읽는 범위</strong><div class="study-sizes" role="group" aria-label="필터 크기"><button type="button" data-kernel="1" aria-pressed="false">1×1</button><button type="button" data-kernel="3" aria-pressed="true">3×3</button><button type="button" data-kernel="5" aria-pressed="false">5×5</button></div><p class="study-field-status" aria-live="polite">3×3 필터는 특징 맵의 9개 위치를 읽습니다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>각 경로의 계산 비용이 늘어난다. 3×3·5×5 앞의 1×1 투영이 입력 채널 수를 줄인다.</p></div></div></details>
+<details id="study-2" class="study-item"><summary class="study-route"><span class="study-node">AlexNet</span><span class="study-edge">초기 공간 세부 손실<i aria-hidden="true"></i></span><span class="study-node study-node-target">ZFNet<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>첫 층에서 사라진 세부를 되찾을 수 있을까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>첫 합성곱의 11×11 필터와 stride 4는 입력을 비교적 성기게 샘플링한다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>인접한 위치의 차이가 일찍 사라지면 뒤쪽 층에서 세밀한 구조를 복원하기 어렵다.</p></div><div class="study-step"><h4>해결 방식</h4><p>ZFNet은 강하게 반응한 특징을 입력 공간으로 시각화해 문제를 진단하고, 첫 층을 7×7·stride 2로 바꿨다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>촘촘한 샘플링은 더 큰 중간 특징 맵을 만들 수 있다.</p></div></div></details>
+<details id="study-3" class="study-item"><summary class="study-route"><span class="study-node">큰 커널을 쓰는 CNN</span><span class="study-edge">큰 필터의 가중치 비용<i aria-hidden="true"></i></span><span class="study-node study-node-target">VGGNet<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>같은 영역을 더 적은 가중치로 볼 수 있을까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>커널의 공간 가중치 수는 한 변의 길이를 제곱한 만큼 증가한다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>큰 커널만으로 수용 영역을 넓히면 채널 쌍마다 필요한 가중치가 많아진다.</p></div><div class="study-step"><h4>해결 방식</h4><p>VGG는 3×3을 연속으로 쓴다. stride 1인 두 층은 5×5 영역을 보고, 같은 채널 폭이면 가중치가 25개에서 18개로 줄며 중간에 ReLU도 들어간다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>비교는 채널 폭이 같을 때다. 중간 활성값과 추가 층의 실행 비용도 생긴다.</p></div></div></details>
+<details id="study-4" class="study-item"><summary class="study-route"><span class="study-node">지름길 없는 깊은 CNN</span><span class="study-edge">깊은 망의 최적화 난도<i aria-hidden="true"></i></span><span class="study-node study-node-target">ResNet<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>층을 더 쌓았는데 훈련 오차가 커지는 이유는?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>추가 층이 입력을 그대로 통과시키는 것이 유리한 경우에도 여러 층의 합성으로 항등 함수를 학습해야 한다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>표현력이 충분해도 최적화가 어려워 깊은 모델의 훈련 오차가 오히려 증가할 수 있다.</p></div><div class="study-step"><h4>해결 방식</h4><p>ResNet은 입력을 지름길로 보내고 잔차 F(x)만 더한다. F(x)가 0이면 항등 동작이 되며 역전파에도 직접 경로가 생긴다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>차원이 달라지는 블록은 투영이 필요하다. 깊은 망의 모든 최적화 문제가 사라지는 것은 아니다.</p></div></div></details>
+<details id="study-5" class="study-item"><summary class="study-route"><span class="study-node">한 축만 키우는 CNN</span><span class="study-edge">한 축만 키울 때의 병목<i aria-hidden="true"></i></span><span class="study-node study-node-target">EfficientNet<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>같은 연산 예산을 어느 축에 쓸까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>깊이·채널 폭·입력 해상도는 서로 영향을 준다. 해상도가 높아지면 더 많은 위치를 처리하고 더 넓은 문맥을 읽어야 한다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>한 축만 크게 늘리면 다른 축이 병목이 되어 추가 연산 대비 성능 이득이 줄 수 있다.</p></div><div class="study-step"><h4>해결 방식</h4><p>EfficientNet은 기준 모델에서 구한 비율로 세 축을 함께 키워 더 큰 예산을 배분한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>좋은 비율은 기준 구조와 예산에 의존한다.</p></div></div></details>
+<details id="study-6" class="study-item"><summary class="study-route"><span class="study-node">프레임별 2D CNN</span><span class="study-edge">프레임 간 움직임 누락<i aria-hidden="true"></i></span><span class="study-node study-node-target">3D Convolution<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>한 장씩 보면 같은 동작을 구별할 수 있을까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>각 프레임에서 공간 필터만 적용하면 시간에 따른 변화가 한 필터의 입력에 들어오지 않는다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>정지 영상의 외형이 비슷한 동작을 움직임의 방향이나 순서로 구별하기 어렵다.</p></div><div class="study-step"><h4>해결 방식</h4><p>3D 합성곱은 시간·높이·너비를 함께 훑어 짧은 구간의 움직임과 외형을 동시에 특징으로 만든다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>필터의 시간 범위를 넘는 의존성에는 더 깊은 층이나 다른 시간 모델이 필요하다.</p></div></div></details>
+</section>
+<section class="study-chapter blue" data-chapter="1">
+<h2>NLP &amp; 시퀀스</h2>
+<details id="study-7" class="study-item"><summary class="study-route"><span class="study-node">기본 RNN</span><span class="study-edge">먼 과거의 학습 신호 약화<i aria-hidden="true"></i></span><span class="study-node study-node-target">LSTM<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>먼 과거의 단서가 왜 약해질까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>이전 상태를 매 시점 다시 변환한다. 역전파 때 순환 가중치와 활성화 미분이 반복해서 곱해진다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>초기 토큰이 뒤의 예측에 중요해도 학습 신호가 약해지거나 불안정해질 수 있다.</p></div><div class="study-step"><h4>해결 방식</h4><p>LSTM은 셀 상태에 남길 기억과 새로 쓸 후보를 게이트로 제어한다. Forget gate가 1에 가까우면 셀 상태의 직접 경로로 기억이 전달된다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>읽기는 여전히 순차적이며 게이트가 닫히면 오래된 정보는 줄어든다.</p></div></div></details>
+<details id="study-32" class="study-item"><summary class="study-route"><span class="study-node">위치별 출력을 내는 RNN</span><span class="study-edge">입출력 시간축의 고정 대응<i aria-hidden="true"></i></span><span class="study-node study-node-target">Seq2Seq<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>입력 세 단어를 출력 다섯 단어로 옮기려면?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>시점마다 입력 하나에 출력 하나를 대응시키면 입력을 처리하는 시간축과 출력하는 시간축이 묶인다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>어순과 길이가 다른 번역 문장을 생성할 때 어느 입력 위치가 어느 출력에 해당하는지 고정하기 어렵다.</p></div><div class="study-step"><h4>해결 방식</h4><p>Seq2Seq는 인코더가 입력을 읽은 뒤 별도 디코더가 [BOS]부터 [EOS]까지 필요한 길이의 출력을 생성한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>고정 길이 문맥 하나에 입력 전체를 담는 초기 구조에는 요약 병목이 남는다.</p></div></div></details>
+</section>
+<section class="study-chapter violet" data-chapter="2">
+<h2>Transformer &amp; LLM</h2>
+<details id="study-8" class="study-item"><summary class="study-route"><span class="study-node">고정 문맥 Seq2Seq</span><span class="study-edge">고정 길이 문맥의 병목<i aria-hidden="true"></i></span><span class="study-node study-node-target">Attention<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>긴 문장에서 특정 단어를 어떻게 다시 찾을까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>디코더가 받는 입력 문장 정보가 마지막 인코더 상태 하나에 모인다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>번역 도중 필요한 이름이나 앞부분의 세부 정보가 요약에서 희미해질 수 있다.</p></div><div class="study-step"><h4>해결 방식</h4><p>Attention은 출력 시점마다 query와 입력 위치별 key를 비교해 가중치를 정하고 value를 가중합한다. 필요한 단어로 참조 위치가 이동한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>출력 위치가 생길 때마다 입력 위치들과의 정합 점수를 계산한다.</p></div></div></details>
+<details id="study-9" class="study-item"><summary class="study-route"><span class="study-node">순환형 Attention Seq2Seq</span><span class="study-edge">순환 계산의 직렬 의존<i aria-hidden="true"></i></span><span class="study-node study-node-target">Transformer<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>어텐션이 있어도 왜 학습이 순차적일까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>정렬용 attention이 있어도 RNN의 다음 은닉 상태는 직전 상태가 준비되어야 계산할 수 있다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>훈련을 시간축으로 병렬화하기 어렵고, 순환 경로에서 멀리 떨어진 입력 간 정보 전달이 길어진다.</p></div><div class="study-step"><h4>해결 방식</h4><p>Transformer는 self-attention으로 위치 쌍을 직접 연결하고 위치 정보를 더한다. 정답이 주어진 학습에서는 causal mask로 디코더 위치도 병렬 계산한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>Full attention의 점수는 길이의 제곱만큼 생긴다. 자기회귀 추론은 여전히 순차적이다.</p></div></div></details>
+<details id="study-10" class="study-item"><summary class="study-route"><span class="study-node">캐시 없는 자기회귀 디코더</span><span class="study-edge">접두사 K/V 재계산<i aria-hidden="true"></i></span><span class="study-node study-node-target">Decoder-only &amp; KV cache<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>같은 접두사를 매번 계산해야 할까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>토큰을 하나 생성할 때마다 전체 접두사를 다시 넣으면, 과거 위치의 key와 value를 같은 값으로 반복 계산한다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>응답이 길어질수록 이미 끝난 계산에 시간을 쓴다.</p></div><div class="study-step"><h4>해결 방식</h4><p>KV cache는 층별 과거 K/V를 저장한다. 새 위치의 Q/K/V를 구하고 이전 K/V에 새 항목을 붙여 참조한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>과거 위치를 읽는 비용과 캐시 메모리는 접두사가 길수록 증가한다.</p></div></div></details>
+<details id="study-11" class="study-item"><summary class="study-route"><span class="study-node">전체 가중치 미세조정</span><span class="study-edge">전체 가중치 갱신 비용<i aria-hidden="true"></i></span><span class="study-node study-node-target">LoRA<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>태스크마다 거대한 행렬 전체를 바꿔야 할까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>모든 가중치를 갱신하면 그 크기에 비례하는 기울기와 옵티마이저 상태가 필요하다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>여러 태스크에 적응할 때 훈련 메모리와 태스크별 저장 비용이 커진다.</p></div><div class="study-step"><h4>해결 방식</h4><p>LoRA는 기존 행렬을 고정하고 작은 두 행렬의 곱으로 변화량을 학습한다. 추론 시 그 곱을 기존 가중치에 더할 수 있다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>랭크가 작을수록 표현 가능한 변화의 범위가 제한된다.</p></div></div></details>
+<details id="study-12" class="study-item"><summary class="study-route"><span class="study-node">전체 가중치 미세조정</span><span class="study-edge">태스크별 저장 비용<i aria-hidden="true"></i></span><span class="study-node study-node-target">Adapter Tuning<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>작업마다 작은 모듈만 바꿀 수 있을까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>공유할 수 있는 기반 지식까지 태스크마다 새 가중치 세트로 보관하면 중복이 커진다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>태스크가 늘어날수록 모델 저장과 배포가 부담된다.</p></div><div class="study-step"><h4>해결 방식</h4><p>Adapter는 기반 모델을 고정하고 잔차 경로에 좁은 비선형 모듈을 삽입한다. 태스크당 이 작은 모듈을 학습·교체한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>병목 내부의 비선형 연산이 추론 경로에 남는다.</p></div></div></details>
+</section>
+<section class="study-chapter amber" data-chapter="3">
+<h2>ViT &amp; 자기지도학습</h2>
+<details id="study-13" class="study-item"><summary class="study-route"><span class="study-node">국소 합성곱 중심 비전 모델</span><span class="study-edge">먼 영역 사이의 긴 경로<i aria-hidden="true"></i></span><span class="study-node study-node-target">Vision Transformer<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>멀리 떨어진 두 영역을 어떻게 한 번에 비교할까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>국소 커널은 한 층에서 가까운 이웃만 직접 연결한다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>이미지 양 끝의 관계는 여러 합성곱층을 거쳐야 전달된다.</p></div><div class="study-step"><h4>해결 방식</h4><p>ViT는 이미지를 패치 토큰으로 바꾼 뒤 self-attention으로 멀리 있는 패치를 한 블록 안에서 결합한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>지역성에 대한 구조적 가정이 약해 데이터와 학습 방식의 영향이 크다.</p></div></div></details>
+<details id="study-14" class="study-item"><summary class="study-route"><span class="study-node">SimCLR의 배치 내 대조</span><span class="study-edge">배치 크기에 묶인 negative<i aria-hidden="true"></i></span><span class="study-node study-node-target">MoCo<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>작은 배치로도 많은 비교 대상을 확보할 수 있을까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>SimCLR에서 negative 수는 현재 배치에 함께 올린 뷰의 수에 묶여 있다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>많은 negative를 확보하려고 배치를 키우면 역전파용 활성값이 메모리를 차지한다.</p></div><div class="study-step"><h4>해결 방식</h4><p>MoCo는 이전 배치에서 계산한 key를 큐에 보관한다. 모멘텀 인코더가 천천히 바뀌어 과거 key와 현재 query를 비교할 수 있다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>큐의 key는 과거 표현이다. 갱신 속도와 큐 길이가 표현의 일관성에 영향을 준다.</p></div></div></details>
+<details id="study-15" class="study-item"><summary class="study-route"><span class="study-node">Negative를 이용한 대조 학습</span><span class="study-edge">negative 구성에 의존<i aria-hidden="true"></i></span><span class="study-node study-node-target">BYOL<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>다른 이미지를 밀어내지 않고도 학습할 수 있을까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>대조 목적은 positive를 negative와 구별해야 하므로 비교 샘플의 수와 구성에 의존한다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>배치나 큐를 관리해야 하고, 의미가 같은 두 이미지가 negative에 섞일 수 있다.</p></div><div class="study-step"><h4>해결 방식</h4><p>BYOL은 한 뷰의 online predictor가 다른 뷰의 EMA target 표현을 맞히게 한다. 학습 목표에서 negative를 제거한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>동일 표현만 내는 붕괴를 피하려면 비대칭 예측과 목표 분기의 갱신 방식이 중요하다.</p></div></div></details>
+<details id="study-16" class="study-item"><summary class="study-route"><span class="study-node">두 뷰의 벡터 예측</span><span class="study-edge">부분과 전체의 의미 대응<i aria-hidden="true"></i></span><span class="study-node study-node-target">DINO<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>작은 부분이 객체 전체의 의미를 담게 하려면?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>전체 이미지 두 장의 벡터 일치만으로는 작은 crop에서도 전체 장면의 의미를 읽으라는 감독이 약할 수 있다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>부분 입력이 전역적인 의미를 예측하도록 가르칠 표적이 필요하다.</p></div><div class="study-step"><h4>해결 방식</h4><p>DINO는 global crop을 본 교사의 분포를 global·local crop을 본 학생이 맞히게 한다. Centering과 sharpening으로 표적 분포를 조절한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>여러 crop을 처리하는 계산이 추가된다. 두 방법의 감독 신호를 비교한 경로다.</p></div></div></details>
+<details id="study-17" class="study-item"><summary class="study-route"><span class="study-node">MAE의 픽셀 복원</span><span class="study-edge">픽셀 세부에 치우친 표적<i aria-hidden="true"></i></span><span class="study-node study-node-target">I-JEPA<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>예측해야 할 값이 픽셀이면 무엇에 집중할까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>가려진 영역의 원래 픽셀을 복원하면 색과 질감의 차이도 곧바로 오차가 된다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>객체의 의미가 같아도 예측하기 어려운 미세한 디테일에 학습 용량을 쓸 수 있다.</p></div><div class="study-step"><h4>해결 방식</h4><p>I-JEPA는 보이는 문맥과 목표 위치로부터 EMA target encoder의 잠재 표현을 예측한다. 표적을 픽셀에서 학습된 표현으로 옮긴다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>표적 인코더의 품질과 문맥·목표 영역 선정이 중요하다.</p></div></div></details>
+<details id="study-33" class="study-item"><summary class="study-route"><span class="study-node">쌍별 Contrastive Loss</span><span class="study-edge">기준점에 대한 상대 순위<i aria-hidden="true"></i></span><span class="study-node study-node-target">Triplet Loss<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>검색 순위에 필요한 관계를 직접 학습할 수 있을까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>쌍별 손실은 각 양성·음성 쌍의 절대 거리를 따로 제한한다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>기준 샘플에서 양성이 음성보다 얼마나 앞서야 하는지 직접 비교하지 않는다.</p></div><div class="study-step"><h4>해결 방식</h4><p>Triplet Loss는 같은 anchor에 대한 두 거리를 한 손실에 넣고, positive가 negative보다 마진 이상 가깝도록 학습한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>이미 순서를 만족하는 쉬운 triplet만 뽑으면 기울기가 거의 생기지 않는다.</p></div></div></details>
+<details id="study-34" class="study-item"><summary class="study-route"><span class="study-node">의미 라벨로 쌍을 만드는 거리 학습</span><span class="study-edge">쌍 라벨을 만드는 비용<i aria-hidden="true"></i></span><span class="study-node study-node-target">SimCLR<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>사람이 짝을 골라 주지 않아도 학습할 수 있을까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>positive·negative를 의미 라벨로 만들면 대량 이미지에 사람이 부여한 관계 정보가 필요하다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>라벨이 없는 대규모 이미지 모음에서 같은 감독을 얻기 어렵다.</p></div><div class="study-step"><h4>해결 방식</h4><p>SimCLR은 같은 원본의 독립 증강 두 개를 positive로, 다른 원본의 뷰를 배치 내 비교 후보로 써서 대조 학습한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>증강이 대상의 의미를 보존해야 하며, 다른 원본에 같은 의미가 들어 있을 수 있다.</p></div></div></details>
+<details id="study-35" class="study-item"><summary class="study-route"><span class="study-node">라벨 분류로 학습하는 ViT</span><span class="study-edge">클래스 라벨에 의존<i aria-hidden="true"></i></span><span class="study-node study-node-target">MAE<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>클래스 정답이 없는 사진은 어떻게 학습에 쓸까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>분류 목적은 이미지별 정답 클래스가 있어야 오차를 계산할 수 있다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>라벨이 없는 이미지에서 그 분류 목표만으로 감독 신호를 만들기 어렵다.</p></div><div class="study-step"><h4>해결 방식</h4><p>MAE는 이미지 자체를 교재로 쓴다. 패치 일부를 숨겨 보이는 부분만 인코딩하고, 가려 둔 픽셀을 목표로 예측한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>복원 오차가 작아도 원하는 의미 특징이 충분히 학습되었는지는 하위 과제에서 평가해야 한다.</p></div></div></details>
+</section>
+<section class="study-chapter rose" data-chapter="4">
+<h2>멀티모달 &amp; VLM</h2>
+<details id="study-18" class="study-item"><summary class="study-route"><span class="study-node">CLIP의 배치 softmax</span><span class="study-edge">배치 전체의 공통 분모<i aria-hidden="true"></i></span><span class="study-node study-node-target">SigLIP<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>한 쌍의 점수가 왜 다른 쌍에 의존할까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>CLIP은 한 이미지가 배치의 여러 문장 중 어느 것과 짝인지 softmax로 정규화한다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>분모가 배치 후보들에 걸쳐 있어 장치 간 분할 계산과 큰 유사도 행렬 관리가 부담이 된다.</p></div><div class="study-step"><h4>해결 방식</h4><p>SigLIP은 각 이미지–문장 쌍에 일치·불일치 라벨을 주고 sigmoid 이진 손실을 계산한다. 공통 분모 없이 쌍을 나눠 처리할 수 있다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>모든 쌍을 사용한다면 쌍의 수 자체는 여전히 배치 크기의 제곱이다.</p></div></div></details>
+<details id="study-19" class="study-item"><summary class="study-route"><span class="study-node">웹 이미지–문장 쌍의 정렬</span><span class="study-edge">부정확한 웹 캡션<i aria-hidden="true"></i></span><span class="study-node study-node-target">BLIP<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>웹 캡션이 틀렸을 때 어떤 신호를 배우게 될까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>웹에서 함께 수집한 문장이 사진의 내용과 실제로 대응한다는 보장이 없다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>정렬 목적은 잘못된 짝도 가깝게 만들 수 있다. 정렬 점수만으로는 새 캡션을 쓰는 능력도 직접 학습하지 않는다.</p></div><div class="study-step"><h4>해결 방식</h4><p>BLIP은 Captioner로 설명 후보를 늘리고 Filter로 불일치 쌍을 거른다. ITC·ITM·LM으로 정렬, 판별, 생성을 각각 훈련한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>정제된 데이터도 captioner와 filter의 판단에 의존한다.</p></div></div></details>
+<details id="study-20" class="study-item"><summary class="study-route"><span class="study-node">태스크별 출력 형식</span><span class="study-edge">서로 다른 출력 형식<i aria-hidden="true"></i></span><span class="study-node study-node-target">Florence-2<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>탐지와 캡셔닝을 어떻게 같은 출력으로 학습할까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>캡션은 단어열, 탐지는 상자 좌표, 분할은 경계로 표현되어 태스크별 출력 설계가 달라진다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>여러 과제를 한 모델로 다룰 때 목적과 출력 인터페이스가 복잡해진다.</p></div><div class="study-step"><h4>해결 방식</h4><p>Florence-2는 태스크 프롬프트로 원하는 출력 의미를 지정하고 텍스트·위치 정보를 토큰 시퀀스로 생성한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>좌표와 경계를 시퀀스로 표현하고 정해진 규칙에 맞춰 해석해야 한다.</p></div></div></details>
+<details id="study-36" class="study-item"><summary class="study-route"><span class="study-node">고정 클래스 헤드의 이미지 분류기</span><span class="study-edge">고정된 출력 클래스<i aria-hidden="true"></i></span><span class="study-node study-node-target">CLIP<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>새 클래스 이름만으로 분류 기준을 만들려면?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>기존 분류 헤드의 출력 차원은 훈련할 때 정한 클래스 집합에 묶여 있다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>처음 보는 클래스의 이름을 주어도 그 이름에 대응하는 출력 가중치가 없다.</p></div><div class="study-step"><h4>해결 방식</h4><p>CLIP은 이미지와 설명문을 공유 공간에 정렬한다. 추론 시 후보 클래스 이름을 문장으로 인코딩해 새 분류 기준으로 사용한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>프롬프트 표현과 사전학습 데이터에 해당 개념이 얼마나 담겼는지가 영향을 준다.</p></div></div></details>
+</section>
+<section class="study-chapter slate" data-chapter="5">
+<h2>생성 모델</h2>
+<details id="study-21" class="study-item"><summary class="study-route"><span class="study-node">기본 Autoencoder</span><span class="study-edge">손상에 취약한 복사<i aria-hidden="true"></i></span><span class="study-node study-node-target">Denoising Autoencoder<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>입력을 복사하는 표현도 유용할까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>입력과 복원 목표가 같으면 용량이 큰 모델은 미세한 잡음까지 그대로 전달할 수 있다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>복원 오차가 작아도 손상된 입력에서 안정적인 특징을 얻기 어렵다.</p></div><div class="study-step"><h4>해결 방식</h4><p>Denoising AE는 입력만 손상시키고 깨끗한 원본을 목표로 삼는다. 잡음 너머의 구조가 복원에 유리해진다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>어떤 잡음을 넣었는지에 따라 학습하는 내성이 달라진다.</p></div></div></details>
+<details id="study-22" class="study-item"><summary class="study-route"><span class="study-node">결정적 Autoencoder</span><span class="study-edge">잠재 공간의 빈 영역<i aria-hidden="true"></i></span><span class="study-node study-node-target">VAE<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>복원은 잘하는데 임의의 코드로 생성하기 어려운 이유는?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>각 학습 샘플의 코드는 복원에 맞게 배치되며 코드 사이의 빈 공간에는 명시적인 제약이 약하다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>임의의 잠재 벡터를 뽑으면 디코더가 학습 중 보지 못한 영역에 들어갈 수 있다.</p></div><div class="study-step"><h4>해결 방식</h4><p>VAE는 입력별 잠재 분포를 학습하고 KL 항으로 prior와의 차이를 제한한다. 학습 뒤에는 prior에서 뽑아 디코딩한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>복원 정확도와 prior 정합 사이에 균형이 필요하다.</p></div></div></details>
+<details id="study-23" class="study-item"><summary class="study-route"><span class="study-node">VAE의 posterior collapse</span><span class="study-edge">잠재 변수의 정보 소실<i aria-hidden="true"></i></span><span class="study-node study-node-target">KL Annealing &amp; β-VAE<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>디코더가 잠재 변수를 왜 무시할까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>강한 디코더가 z 없이도 예측할 수 있는 상황에서 KL 비용은 입력별 분포를 prior에 가깝게 만들도록 압박한다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>서로 다른 입력이 비슷한 잠재 분포를 갖고 z에 담긴 입력 정보가 줄어든다.</p></div><div class="study-step"><h4>해결 방식</h4><p>KL annealing은 초기 KL 가중치를 낮춰 복원에 유용한 z를 먼저 학습한 뒤 가중치를 높인다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>β를 높이면 정규화가 강해진다. 모든 β 설정이 붕괴를 완화하는 것은 아니다.</p></div></div></details>
+<details id="study-24" class="study-item"><summary class="study-route"><span class="study-node">조건 없는 VAE</span><span class="study-edge">생성 조건 지정의 어려움<i aria-hidden="true"></i></span><span class="study-node study-node-target">Conditional VAE<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>원하는 숫자나 속성을 지정하려면?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>일반 VAE의 prior에서 뽑은 z에는 사용자가 요구하는 클래스가 명시적으로 입력되지 않는다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>표본을 생성할 수 있어도 원하는 범주의 출력을 직접 요청하기 어렵다.</p></div><div class="study-step"><h4>해결 방식</h4><p>CVAE는 인코더와 디코더 모두에 조건 y를 제공한다. 추론에서는 y를 고정하고 z를 바꿔 같은 조건의 다양한 샘플을 만든다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>원하는 조건을 학습할 수 있는 데이터가 필요하다.</p></div></div></details>
+<details id="study-25" class="study-item"><summary class="study-route"><span class="study-node">PixelRNN</span><span class="study-edge">위치마다 순환 상태 대기<i aria-hidden="true"></i></span><span class="study-node study-node-target">PixelCNN<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>정답 이미지가 있는데도 학습이 순차적인 이유는?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>PixelRNN은 현재 은닉 상태를 이전 위치의 순환 계산에 의존해 만든다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>이미 정답 픽셀을 모두 알고 있는 훈련에서도 위치별 계산을 충분히 병렬화하기 어렵다.</p></div><div class="study-step"><h4>해결 방식</h4><p>PixelCNN은 미래 입력을 막는 masked convolution을 써서 학습 중 모든 위치의 조건부 분포를 병렬 계산한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>새 이미지를 생성할 때는 앞에서 샘플한 픽셀이 필요해 순차성이 남는다.</p></div></div></details>
+<details id="study-26" class="study-item"><summary class="study-route"><span class="study-node">GAN의 원래 생성자 손실</span><span class="study-edge">초기 생성자 기울기 포화<i aria-hidden="true"></i></span><span class="study-node study-node-target">Non-saturating Loss<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>가짜를 쉽게 구별할수록 왜 생성자 학습이 느려질까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>초기 D(G(z))가 0에 가까우면 원래 생성자 목적의 판별 로짓에 대한 기울기도 0에 가까워진다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>샘플이 나쁠 때 오히려 생성자를 움직일 신호가 약해진다.</p></div><div class="study-step"><h4>해결 방식</h4><p>비포화 손실 −log D(G(z))를 쓰면 같은 영역에서 로짓에 대한 기울기 크기가 1에 가까워져 초기 갱신 신호가 강해진다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>학습 신호를 바꾸는 방법이다. 모드 붕괴와 학습 불안정까지 직접 해결하지는 않는다.</p></div></div></details>
+<details id="study-27" class="study-item"><summary class="study-route"><span class="study-node">고해상도 GAN</span><span class="study-edge">고해상도 학습 불안정<i aria-hidden="true"></i></span><span class="study-node study-node-target">ProGAN<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>처음부터 고해상도로 경쟁시키면 무엇이 어려울까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>생성자와 판별자가 큰 구조와 미세한 질감을 동시에 배우면서 서로의 학습 목표도 바꾼다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>고해상도 세부에 반응하기 전에 전체 구도를 안정적으로 형성하기 어려울 수 있다.</p></div><div class="study-step"><h4>해결 방식</h4><p>ProGAN은 4×4에서 큰 구조를 먼저 배우고 층을 차례로 추가한다. Fade-in으로 이전 출력과 새 출력을 점진적으로 섞는다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>해상도별 훈련 단계와 전환 일정을 관리해야 한다.</p></div></div></details>
+<details id="study-28" class="study-item"><summary class="study-route"><span class="study-node">입력에서 z를 한 번 주입하는 GAN</span><span class="study-edge">잠재 속성의 얽힘<i aria-hidden="true"></i></span><span class="study-node study-node-target">StyleGAN<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>얼굴의 한 속성만 바꾸기 어려운 이유는?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>여러 해상도에서 필요한 속성을 하나의 입력 코드에서 함께 만들어야 한다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>잠재 벡터를 조금 움직였을 때 자세·얼굴형·세부 질감이 함께 변할 수 있다.</p></div><div class="study-step"><h4>해결 방식</h4><p>StyleGAN은 z를 w로 매핑하고 층별 affine·AdaIN으로 스타일을 조절한다. 별도 noise 경로가 국소적인 확률적 변화를 담당한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>각 속성이 완전히 독립된 축으로 분리된다는 보장은 없다.</p></div></div></details>
+<details id="study-29" class="study-item"><summary class="study-route"><span class="study-node">독립적으로 뽑은 코드북 ID</span><span class="study-edge">코드 이웃 관계 누락<i aria-hidden="true"></i></span><span class="study-node study-node-target">이산 잠재 Prior<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>진짜 코드만 골라도 왜 장면이 어색할까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>유효한 코드라도 이웃 코드와 어떤 조합으로 나타나는지 무시하고 각 위치에서 독립 추출하면 공간적 관계가 깨진다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>국소 질감은 그럴듯해도 객체 구조가 이어지지 않을 수 있다.</p></div><div class="study-step"><h4>해결 방식</h4><p>코드 맵 위에 PixelCNN prior를 학습해 앞선 코드에 조건부로 다음 ID를 뽑는다. 디코더가 이 격자를 영상으로 복원한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>ID를 순차적으로 생성하는 시간이 필요하다.</p></div></div></details>
+<details id="study-30" class="study-item"><summary class="study-route"><span class="study-node">복원 중심 VQ-VAE</span><span class="study-edge">복원 영상의 질감 손실<i aria-hidden="true"></i></span><span class="study-node study-node-target">VQGAN<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>코드가 맞는데도 디테일이 뭉개지는 이유는?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>픽셀 평균 오차 중심의 복원은 여러 가능한 질감 중 평균적인 값을 유리하게 만들 수 있다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>이산 코드로 압축해도 선명한 경계와 자연스러운 국소 질감이 약해질 수 있다.</p></div><div class="study-step"><h4>해결 방식</h4><p>VQGAN은 특징 공간의 지각 손실과 PatchGAN의 패치별 판별 신호를 더해 구조와 질감을 함께 평가한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>더 그럴듯한 질감이 원본 픽셀과 정확히 일치하는 것은 아니다.</p></div></div></details>
+<details id="study-31" class="study-item"><summary class="study-route"><span class="study-node">DALL-E의 텍스트 prefix</span><span class="study-edge">텍스트 조건을 읽는 경로<i aria-hidden="true"></i></span><span class="study-node study-node-target">Craiyon<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>이미지를 그리는 동안 문장을 어떻게 참조할까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>원본 DALL-E는 텍스트와 이미지 ID를 한 토큰열로 처리해 causal self-attention으로 문장 조건을 읽는다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>문장 각 위치를 양방향으로 먼저 해석한 뒤, 그 문맥 표현을 이미지 생성 전용 메모리로 쓰려면 다른 구조가 필요하다.</p></div><div class="study-step"><h4>해결 방식</h4><p>Craiyon은 텍스트 인코더의 위치별 출력을 보관하고 이미지 디코더가 매 단계 cross-attention으로 참조한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>두 방식 모두 전체 텍스트를 참조할 수 있다. 차이는 문맥을 만드는 위치와 읽어 오는 경로다.</p></div></div></details>
+<details id="study-37" class="study-item"><summary class="study-route"><span class="study-node">일반 신경망으로 구현한 GAN</span><span class="study-edge">국소 공간 구조의 활용<i aria-hidden="true"></i></span><span class="study-node study-node-target">DCGAN<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>생성자의 각 층에서 영상의 공간 구조를 어떻게 살릴까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>기본 GAN 목적은 진위 판별만 정하고, 이웃 픽셀을 어떤 공간 구조로 합성할지는 지정하지 않는다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>완전연결층 중심 구현에서는 위치마다 유사한 국소 무늬를 효율적으로 공유해 만들기가 어렵다.</p></div><div class="study-step"><h4>해결 방식</h4><p>DCGAN은 작은 공간 특징 맵에서 전치 합성곱으로 해상도를 단계적으로 올리고, 판별자에도 strided convolution을 써서 국소 구조를 활용한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>합성곱 구조를 사용해도 학습률과 두 네트워크의 균형은 여전히 중요하다.</p></div></div></details>
+<details id="study-38" class="study-item"><summary class="study-route"><span class="study-node">연속 잠재 VAE</span><span class="study-edge">이산 이미지 어휘 부재<i aria-hidden="true"></i></span><span class="study-node study-node-target">VQ-VAE<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>잠재 표현을 이미지의 어휘처럼 다룰 수 있을까?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>연속 잠재 벡터에는 다음 범주를 예측할 때 쓸 명시적인 코드 ID가 없다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>이미지를 유한한 토큰열로 바꾸고 토큰 간 공간적 규칙을 학습하려면 별도의 이산화 방식이 필요하다.</p></div><div class="study-step"><h4>해결 방식</h4><p>VQ-VAE는 각 위치의 특징을 학습한 코드북에서 가장 가까운 벡터로 바꿔 ID 격자를 얻는다. 이후 범주형 prior를 학습할 수 있다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>양자화 과정에서 정보가 줄며, 실제로 다양한 코드가 사용되는지도 중요하다.</p></div></div></details>
+<details id="study-39" class="study-item"><summary class="study-route"><span class="study-node">PixelCNN으로 학습한 코드 prior</span><span class="study-edge">먼 코드까지의 전달 경로<i aria-hidden="true"></i></span><span class="study-node study-node-target">Transformer Prior<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>멀리 떨어진 이미지 코드끼리 직접 참조하려면?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>국소 masked convolution은 여러 층을 통해 수용 영역을 넓혀 먼 코드의 정보를 전달한다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>먼 영역의 구조적 대응을 바로 비교하거나 가변 길이 텍스트 조건을 같은 토큰열에 결합하기가 덜 직접적이다.</p></div><div class="study-step"><h4>해결 방식</h4><p>VQGAN의 2단계는 코드 격자를 펼쳐 Transformer prior를 학습한다. 허용된 문맥의 코드와 조건 토큰을 attention으로 참조한다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>문맥 길이가 길수록 attention 비용이 커지고, 생성은 자기회귀로 진행한다.</p></div></div></details>
+<details id="study-40" class="study-item"><summary class="study-route"><span class="study-node">이미지 코드만 보는 생성 prior</span><span class="study-edge">텍스트 조건의 부재<i aria-hidden="true"></i></span><span class="study-node study-node-target">DALL-E<span class="study-chevron" aria-hidden="true"></span></span></summary><div class="study-answer"><h3>장면을 문장으로 지정하려면?</h3><div class="study-steps"><div class="study-step"><h4>기존 설계와 원인</h4><p>무조건부 코드 prior는 앞선 이미지 ID만 받으므로 어떤 설명문을 따라야 하는지 입력에 주어지지 않는다.</p></div><div class="study-step"><h4>그 결과 생긴 한계</h4><p>그럴듯한 이미지는 생성할 수 있어도 ‘아보카도 모양의 의자’ 같은 조합을 문장으로 요청하기 어렵다.</p></div><div class="study-step"><h4>해결 방식</h4><p>원본 DALL-E는 dVAE로 이미지를 토큰화하고, 텍스트와 이미지 토큰의 결합 시퀀스를 Transformer로 학습한다. 생성할 때 문장을 고정하고 이미지 ID를 뽑는다.</p></div></div><div class="study-caveat"><strong>함께 기억할 점</strong><p>이는 조건 정보의 유무를 비교한 경로다. dVAE의 확률적 코드 선택은 VQ-VAE의 최근접 양자화와 다르다.</p></div></div></details>
+</section>
+</div>
