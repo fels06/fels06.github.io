@@ -243,6 +243,10 @@ html[data-theme="dark"] .coding-article {
     user-select: none;
 }
 .coding-source { padding-right: 1rem; }
+.coding-gap { min-height: 1.35lh; }
+.coding-gap .coding-gutter {
+    color: color-mix(in srgb, var(--syntax-gutter) 65%, var(--syntax-bg));
+}
 .coding-python :is(.c, .c1, .cm) { color: var(--syntax-comment); }
 .coding-python :is(.k, .kc, .kn, .kw, .ow) { color: var(--syntax-keyword); }
 .coding-python :is(.kn, .ow) { color: var(--syntax-control); }
