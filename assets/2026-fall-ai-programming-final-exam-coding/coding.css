@@ -9,6 +9,7 @@
     --syntax-number: #08664d;
     --syntax-function: #795000;
     --syntax-type: #006e73;
+    --syntax-gutter: #52647c;
     max-width: 68rem;
     margin-inline: auto;
     padding-bottom: 2rem;
@@ -27,6 +28,7 @@ html[data-theme="dark"] .coding-article {
     --syntax-number: #b5cea8;
     --syntax-function: #dcdcaa;
     --syntax-type: #4ec9b0;
+    --syntax-gutter: #969696;
 }
 
 .coding-article .coding-lede {
@@ -160,7 +162,7 @@ html[data-theme="dark"] .coding-article {
 }
 
 .coding-article .coding-panel summary:hover { text-decoration: underline; }
-.coding-article :is(a, summary, pre, .coding-table):focus-visible {
+.coding-article :is(a, summary, button, pre, .coding-table):focus-visible {
     outline: 2px solid var(--coding-accent);
     outline-offset: -2px;
 }
@@ -179,8 +181,68 @@ html[data-theme="dark"] .coding-article {
 .coding-article .coding-panel .coding-python {
     background: var(--syntax-bg);
     color: var(--syntax-text);
+    padding: .55rem 0 .8rem;
+    border-radius: 0;
+}
+.coding-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .65rem;
+    min-height: 2.7rem;
+    padding: .35rem .75rem .35rem 1rem;
+    border-top: 1px solid var(--card-border);
+    background: var(--syntax-bg);
+}
+.coding-language {
+    color: var(--syntax-gutter);
+    font: .77rem ui-monospace, Consolas, monospace;
+}
+.coding-copy {
+    min-width: 4.8rem;
+    padding: .27rem .65rem;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.35;
+    cursor: pointer;
+}
+.coding-copy:hover { border-color: var(--coding-accent); color: var(--coding-accent); }
+.coding-copy-status {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 .coding-article .coding-python code { background: transparent; font-size: inherit; }
+.coding-line {
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    min-height: 1lh;
+}
+.coding-gutter {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    flex: 0 0 3.1rem;
+    margin-right: .85rem;
+    padding-right: .65rem;
+    border-right: 1px solid var(--card-border);
+    color: var(--syntax-gutter);
+    background: var(--syntax-bg);
+    text-align: right;
+    user-select: none;
+}
+.coding-source { padding-right: 1rem; }
 .coding-python :is(.c, .c1, .cm) { color: var(--syntax-comment); }
 .coding-python :is(.k, .kc, .kn, .kw, .ow) { color: var(--syntax-keyword); }
 .coding-python :is(.kn, .ow) { color: var(--syntax-control); }
@@ -211,4 +273,5 @@ html[data-theme="dark"] .coding-article {
     .coding-section + .coding-section { margin-top: 1.5rem; }
     .coding-section { padding-top: 1.5rem; }
     .coding-article .coding-panel pre { font-size: .78rem; }
+    .coding-gutter { flex-basis: 2.45rem; margin-right: .6rem; padding-right: .5rem; }
 }
