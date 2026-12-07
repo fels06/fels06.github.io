@@ -7,7 +7,13 @@ permalink: /2026-fall-ai-programming-final-exam-summary/
 description: "CNN부터 Transformer, 멀티모달과 이미지 생성 모델까지 핵심을 정리한 3쪽 요약 PDF입니다."
 ---
 
-<style>.post-content .exam-summary-group + .exam-summary-group { margin-top: 1.8rem } .post-content .exam-summary-group p { margin: 0 0 .7rem; line-height: 1.6 }</style>
+<style>
+.exam-summary-transcription { --exam-summary-label: var(--accent-hover, #2563eb); }
+html[data-theme="dark"] .exam-summary-transcription { --exam-summary-label: #60a5fa; }
+.post-content .exam-summary-group + .exam-summary-group { margin-top: 1.8rem; }
+.post-content .exam-summary-group p { margin: 0 0 .7rem; line-height: 1.6; }
+.post-content .exam-summary-group strong { color: var(--exam-summary-label); }
+</style>
 
 <div class="exam-summary-transcription">
 <div class="exam-summary-group">
