@@ -25,7 +25,7 @@
         tags: 'ams'
       },
       options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
       },
       startup: {
         pageReady: () => {
@@ -67,25 +67,21 @@
                 .trim();
             }
 
-            let html = article.innerHTML;
+            function normalizeMath(html) {
+              // Display math uses paired double-dollar delimiters.
+              html = html.replace(/\$\$([\s\S]*?)\$\$/g, (_, content) => {
+                const latex = cleanMath(content);
+                return '<div style="overflow-x:auto;text-align:center;margin:1.2em 0;">$$' + latex + '$$</div>';
+              });
 
-            // ── Display math: $$ ... $$ ──────────────────────────────
-            html = html.replace(/\$\$([\s\S]*?)\$\$/g, (_, content) => {
-              const latex = cleanMath(content);
-              return (
-                '<div style="overflow-x:auto;text-align:center;margin:1.2em 0;">$$' +
-                latex +
-                '$$</div>'
-              );
-            });
+              return html.replace(/(?<!\$)\$([^$\n]{1,400}?)\$(?!\$)/g, (_, content) => '$' + cleanMath(content) + '$');
+            }
 
-            // ── Inline math: $ ... $  ($$ 제외, 줄바꿈 불허) ─────────
-            html = html.replace(/(?<!\$)\$([^$\n]{1,400}?)\$(?!\$)/g, (_, content) => {
-              const latex = cleanMath(content);
-              return '$' + latex + '$';
-            });
-
-            article.innerHTML = html;
+            const codeBlocks = /(<pre\b[^>]*>[\s\S]*?<\/pre>|<code\b[^>]*>[\s\S]*?<\/code>)/gi;
+            article.innerHTML = article.innerHTML
+              .split(codeBlocks)
+              .map((part, index) => index % 2 === 0 ? normalizeMath(part) : part)
+              .join('');
           }
 
           return MathJax.startup.defaultPageReady();
