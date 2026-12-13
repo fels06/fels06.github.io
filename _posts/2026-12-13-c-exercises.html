@@ -1,0 +1,1192 @@
+---
+layout: post
+title: "C 프로그래밍 8~17장 · 연습문제"
+date: 2026-12-13 00:00:00 +0900
+categories: ["C 프로그래밍"]
+permalink: /c-exercises/
+description: "배열, 포인터, 구조체, 파일 입출력 등 161개 개념 문제와 코드 읽기 연습"
+c_study: true
+---
+<div class="c-study">
+<nav class="study-links" aria-label="C 프로그래밍 자료">
+<a href="/c-exercises/" aria-current="page">연습문제</a>
+<a href="/c-exercises-answers/">연습문제 정답</a>
+<a href="/c-programs/">프로그래밍 문제</a>
+<a href="/c-programs-answers/">프로그래밍 문제 정답</a>
+</nav>
+<div class="study-filter"><input class="paper-search" type="search" placeholder="문제, 함수명, 코드 검색" aria-label="자료 내 검색">
+<select aria-label="장 선택"><option value="">전체 장</option>
+<option value="8">8장 · 함수</option>
+<option value="9">9장 · 변수의 범위와 저장 유형</option>
+<option value="10">10장 · 배열</option>
+<option value="11">11장 · 포인터</option>
+<option value="12">12장 · 배열과 포인터</option>
+<option value="13">13장 · 문자와 문자열</option>
+<option value="14">14장 · 구조체와 공용체</option>
+<option value="15">15장 · 파일 입출력</option>
+<option value="16">16장 · 동적 메모리와 연결 리스트</option>
+<option value="17">17장 · 선행 처리기와 다중 소스 파일</option>
+</select></div><div role="status"></div>
+<section data-chapter="8"><h2 id="ch8">8장 · 함수</h2>
+<div class="problem" id="q8-1"><h3>1. C 컴파일러를 제작한 회사에서 제공하는 함수가 아닌 것은?</h3>
+<p class="option">① 수학 함수</p>
+<p class="option">② 사용자 정의 함수</p>
+<p class="option">③ 난수 발생 함수</p>
+<p class="option">④ 유틸리티 함수</p>
+<a class="pair" href="/c-exercises-answers/#q8-1">정답 보기</a></div>
+<div class="problem" id="q8-2"><h3>2. 특정한 규칙 없이 예측할 수 없는 임의의 값이 무작위로 생성되는 수를 처리하는 함수는?</h3>
+<p class="option">① 수학 함수</p>
+<p class="option">② 사용자 정의 함수</p>
+<p class="option">③ 시간 함수</p>
+<p class="option">④ 난수 발생 함수</p>
+<a class="pair" href="/c-exercises-answers/#q8-2">정답 보기</a></div>
+<div class="problem" id="q8-3"><h3>3. 난수 발생 함수를 사용하기 위해 가져오는 헤더 파일은?</h3>
+<p class="option">① stdlib.h</p>
+<p class="option">② stdio.h</p>
+<p class="option">③ conio.h</p>
+<p class="option">④ math.h</p>
+<a class="pair" href="/c-exercises-answers/#q8-3">정답 보기</a></div>
+<div class="problem" id="q8-4"><h3>4. 수학 함수를 사용하기 위해 가져오는 헤더 파일은?</h3>
+<p class="option">① stdlib.h</p>
+<p class="option">② stdio.h</p>
+<p class="option">③ conio.h</p>
+<p class="option">④ math.h</p>
+<a class="pair" href="/c-exercises-answers/#q8-4">정답 보기</a></div>
+<div class="problem" id="q8-5"><h3>5. 소수점 이하의 값을 무조건 올려주는 함수는?</h3>
+<p class="option">① floor() 함수</p>
+<p class="option">② ceil() 함수</p>
+<p class="option">③ srand() 함수</p>
+<p class="option">④ sqrt() 함수</p>
+<a class="pair" href="/c-exercises-answers/#q8-5">정답 보기</a></div>
+<div class="problem" id="q8-6"><h3>6. 제시한 실수의 절댓값을 구하는 함수는?</h3>
+<p class="option">① floor() 함수</p>
+<p class="option">② pow() 함수</p>
+<p class="option">③ fabs() 함수</p>
+<p class="option">④ sqrt() 함수</p>
+<a class="pair" href="/c-exercises-answers/#q8-6">정답 보기</a></div>
+<div class="problem" id="q8-7"><h3>7. 호출하여 실행 중인 프로세스를 강제로 종료할 때 사용하는 함수는?</h3>
+<p class="option">① system() 함수</p>
+<p class="option">② sleep() 함수</p>
+<p class="option">③ exit() 함수</p>
+<p class="option">④ sqrt() 함수</p>
+<a class="pair" href="/c-exercises-answers/#q8-7">정답 보기</a></div>
+<div class="problem" id="q8-8"><h3>8. 화면을 보여주는 시간을 설정하는 Sleep() 함수를 사용하기 위해 불러와야 할 헤더 파일은?</h3>
+<p class="option">① windows.h</p>
+<p class="option">② stdio.h</p>
+<p class="option">③ conio.h</p>
+<p class="option">④ stdlib.h</p>
+<a class="pair" href="/c-exercises-answers/#q8-8">정답 보기</a></div>
+<div class="problem" id="q8-9"><h3>9. 사용자 정의 함수의 구성 요소에 해당하지 않는 것은?</h3>
+<p class="option">① 자료형</p>
+<p class="option">② 함수 이름</p>
+<p class="option">③ 매개변수</p>
+<p class="option">④ 함수의 개수</p>
+<a class="pair" href="/c-exercises-answers/#q8-9">정답 보기</a></div>
+<div class="problem" id="q8-10"><h3>10. 3단계 과정으로 함수를 선언하고 호출할 때의 올바른 순서는?</h3>
+<p class="option">① 함수 정의 → 함수 선언 → 함수 호출</p>
+<p class="option">② 함수 호출 → 함수 선언 → 함수 정의</p>
+<p class="option">③ 함수 선언 → 함수 정의 → 함수 호출</p>
+<p class="option">④ 함수 정의 → 함수 호출 → 함수 선언</p>
+<a class="pair" href="/c-exercises-answers/#q8-10">정답 보기</a></div>
+<div class="problem" id="q8-11"><h3>11. 함수를 호출할 때 전달하는 값을 의미하는 것은?</h3>
+<p class="option">① 매개변수</p>
+<p class="option">② 함수의 이름</p>
+<p class="option">③ 인수</p>
+<p class="option">④ 반환값</p>
+<a class="pair" href="/c-exercises-answers/#q8-11">정답 보기</a></div>
+<div class="problem" id="q8-12"><h3>12. 순환 함수에 대해서 간단하게 작성하시오.</h3>
+<a class="pair" href="/c-exercises-answers/#q8-12">정답 보기</a></div>
+<div class="problem" id="q8-13"><h3>13. 사용자 정의 함수의 구성 요소를 나타내는 그림이다. 빈칸을 채우시오.</h3>
+<pre><code>   [    A    ]  [    B    ]   [    C    ]
+        |           |             |
+        v           v             v
+       int         Add     (int num1, int num2)  &lt;- [    D    ]
+       {                                         \
+           int sum = 0;                           |
+           sum = num1 + num2;                     | [    E    ]
+           return sum;                            |
+       }                                         /</code></pre>
+<a class="pair" href="/c-exercises-answers/#q8-13">정답 보기</a></div>
+<div class="problem" id="q8-14"><h3>14. 소스 코드를 보고 프로그램의 실행 결과를 예측해서 적으시오.</h3>
+<p>①</p>
+<pre><code>#include &lt;stdio.h&gt;
+void foun(void);
+int main(void)
+{
+    int a;
+    for (a = 0; a &lt; 10; a += 3)
+        foun();
+    return 0;
+}
+void foun(void)
+{
+    int n;
+    for (n = 0; n &lt; 20; n += 3)
+        printf(&quot;♡&quot;);
+    printf(&quot;\n&quot;);
+}</code></pre>
+<p>②</p>
+<pre><code>#include &lt;stdio.h&gt;
+int foun(int n);
+int main(void)
+{
+    int a = 100, result = 0;
+    result = foun(a) + 50;
+    printf(&quot;a : %d\n&quot;, a);
+    printf(&quot;result : %d\n&quot;, result);
+    return 0;
+}
+int foun(int n)
+{
+    n = 200;
+    return n;
+}</code></pre>
+<a class="pair" href="/c-exercises-answers/#q8-14">정답 보기</a></div>
+<div class="problem" id="q8-15"><h3>15. 소스 코드를 보고 프로그램의 실행 결과 출력값과 함수의 반환값을 예측해서 적으시오.</h3>
+<p>①</p>
+<pre><code>#include &lt;stdio.h&gt;
+int sum(int a);
+int main(void)
+{
+    int result;
+    result = sum(5);
+    printf(&quot;result = %d\n&quot;, result);
+    return 0;
+}
+int sum(int a)
+{
+    printf(&quot;%02d &quot;, a);
+    if (a &lt; 1)
+        return 1;
+    else
+        return (a + sum(a - 2));
+}</code></pre>
+<p>②</p>
+<pre><code>#include &lt;stdio.h&gt;
+int f(int a);
+int main(void)
+{
+    int result;
+    result = f(5);
+    printf(&quot;result = %d\n&quot;, result);
+    return 0;
+}
+int f(int a)
+{
+    printf(&quot;%02d &quot;, a);
+    if (a &lt; 1)
+        return 3;
+    else
+        return (3 * f(a - 3) + 1);
+}</code></pre>
+<a class="pair" href="/c-exercises-answers/#q8-15">정답 보기</a></div>
+<div class="problem" id="q8-16"><h3>16. 소스 코드를 보고 실행 결과 시 발생할 컴파일 오류, 경고, 논리 오류를 예측해서 적으시오.</h3>
+<p>①</p>
+<pre><code>#include &lt;stdio.h&gt;
+void err_msg(void);
+int main(void)
+{
+    err_msg(3);
+    return 0;
+}
+void err_msg(void)
+{
+    printf(&quot;오류 발생\n&quot;);
+}</code></pre>
+<p>② [추정 복원: 원본 사진이 심하게 흐려 호출 인수 등 세부 표기는 확인할 수 없음]</p>
+<pre><code>#include &lt;stdio.h&gt;
+float add(int su1, int su2);
+int main(void)
+{
+    int result;
+    result = add(3, 9);
+    printf(&quot;result = %d&quot;, result);
+    return 0;
+}
+float add(int su1, int su2)
+{
+    return su1 + su2;
+}</code></pre>
+<a class="pair" href="/c-exercises-answers/#q8-16">정답 보기</a></div>
+</section>
+<section data-chapter="9"><h2 id="ch9">9장 · 변수의 범위와 저장 유형</h2>
+<div class="problem" id="q9-1"><h3>1. 다음 중 특정 함수 또는 코드 블록 안에서 선언하여 사용하는 변수는?</h3>
+<p class="option">① 전역 변수</p>
+<p class="option">② 지역 변수</p>
+<p class="option">③ 매개변수</p>
+<p class="option">④ 인수</p>
+<a class="pair" href="/c-exercises-answers/#q9-1">정답 보기</a></div>
+<div class="problem" id="q9-2"><h3>2. 변수가 생성되고 소멸되는 주기는?</h3>
+<p class="option">① 변수의 상속</p>
+<p class="option">② 변수의 의미</p>
+<p class="option">③ 변수의 속성</p>
+<p class="option">④ 변수의 생존 시간</p>
+<a class="pair" href="/c-exercises-answers/#q9-2">정답 보기</a></div>
+<div class="problem" id="q9-3"><h3>3. 생성된 지역 변수가 소멸되는 시점은?</h3>
+<p class="option">① 코드 블록의 시작</p>
+<p class="option">② 코드 블록의 중간</p>
+<p class="option">③ 코드 블록의 마지막</p>
+<p class="option">④ 프로그램 종료</p>
+<a class="pair" href="/c-exercises-answers/#q9-3">정답 보기</a></div>
+<div class="problem" id="q9-4"><h3>4. 다음 중 지역 변수를 사용할 때 오류가 발생하는 경우는?</h3>
+<p class="option">① 함수 안에서 사용</p>
+<p class="option">② 코드 블록 밖에서 사용</p>
+<p class="option">③ 코드 블록 안에서 사용</p>
+<p class="option">④ 코드 블록 중간에서 사용</p>
+<a class="pair" href="/c-exercises-answers/#q9-4">정답 보기</a></div>
+<div class="problem" id="q9-5"><h3>5. 선언을 하면 컴파일러가 자동으로 0의 값으로 초기화를 해주는 변수는?</h3>
+<p class="option">① 지역 변수</p>
+<p class="option">② 매개변수</p>
+<p class="option">③ 인수</p>
+<p class="option">④ 전역 변수</p>
+<a class="pair" href="/c-exercises-answers/#q9-5">정답 보기</a></div>
+<div class="problem" id="q9-6"><h3>6. 전역 변수를 선언하는 위치는?</h3>
+<p class="option">① 함수 안</p>
+<p class="option">② 함수 밖</p>
+<p class="option">③ 코드 블록 안</p>
+<p class="option">④ 코드 블록 중간</p>
+<a class="pair" href="/c-exercises-answers/#q9-6">정답 보기</a></div>
+<div class="problem" id="q9-7"><h3>7. 생성된 전역 변수가 소멸되는 시점은?</h3>
+<p class="option">① 코드 블록의 시작</p>
+<p class="option">② 코드 블록의 중간</p>
+<p class="option">③ 프로그램 종료</p>
+<p class="option">④ 코드 블록의 마지막</p>
+<a class="pair" href="/c-exercises-answers/#q9-7">정답 보기</a></div>
+<div class="problem" id="q9-8"><h3>8. 동적 변수를 선언할 때 변수명 앞에 선언하는 키워드는?</h3>
+<p class="option">① extern</p>
+<p class="option">② auto</p>
+<p class="option">③ static</p>
+<p class="option">④ register</p>
+<a class="pair" href="/c-exercises-answers/#q9-8">정답 보기</a></div>
+<div class="problem" id="q9-9"><h3>9. 정적 변수를 선언할 때 변수명 앞에 선언하는 키워드는?</h3>
+<p class="option">① extern</p>
+<p class="option">② auto</p>
+<p class="option">③ static</p>
+<p class="option">④ register</p>
+<a class="pair" href="/c-exercises-answers/#q9-9">정답 보기</a></div>
+<div class="problem" id="q9-10"><h3>10. 하나의 프로젝트에 파일이 여러 개 존재할 경우 변수를 외부와 연결할 때 사용하는 키워드는?</h3>
+<p class="option">① extern</p>
+<p class="option">② auto</p>
+<p class="option">③ static</p>
+<p class="option">④ register</p>
+<a class="pair" href="/c-exercises-answers/#q9-10">정답 보기</a></div>
+<div class="problem" id="q9-11"><h3>11. CPU 내에 있는 레지스터 공간을 사용하는 변수를 선언하는 키워드는?</h3>
+<p class="option">① extern</p>
+<p class="option">② auto</p>
+<p class="option">③ static</p>
+<p class="option">④ register</p>
+<a class="pair" href="/c-exercises-answers/#q9-11">정답 보기</a></div>
+<div class="problem" id="q9-12"><h3>12. 변수의 저장 타입에 대한 범위와 생존 기간을 채우시오.</h3>
+<div class="table-scroll"><table>
+<tr><th>종류</th><th>구분</th><th>범위</th><th>생존 기간</th></tr>
+<tr><td>auto</td><td>자동 변수</td><td>[빈칸]</td><td>[빈칸]</td></tr>
+<tr><td>static</td><td>정적 전역 변수</td><td>[빈칸]</td><td>[빈칸]</td></tr>
+<tr><td>static</td><td>정적 지역 변수</td><td>[빈칸]</td><td>[빈칸]</td></tr>
+<tr><td>extern</td><td>외부 연결 변수</td><td>[빈칸]</td><td>[빈칸]</td></tr>
+<tr><td>register</td><td>레지스터 변수</td><td>[빈칸]</td><td>[빈칸]</td></tr>
+<tr><td>없음</td><td>전역 변수</td><td>[빈칸]</td><td>[빈칸]</td></tr>
+</table></div>
+<a class="pair" href="/c-exercises-answers/#q9-12">정답 보기</a></div>
+<div class="problem" id="q9-13"><h3>13. 소스 코드가 의미하는 것을 주석문으로 적으시오.</h3>
+<p>①</p>
+<pre><code>#include &lt;stdio.h&gt;
+int main(void)
+{
+    auto int total = 0;  // [빈칸]
+    int a = 1;           // [빈칸]
+    ...
+    return 0;
+}</code></pre>
+<p>②</p>
+<pre><code>#include &lt;stdio.h&gt;
+static long s = 0;       // [빈칸]
+int main(void)
+{
+    static long a = 0;   // [빈칸]
+    int b = 1;           // [빈칸]
+    ...
+    return 0;
+}</code></pre>
+<a class="pair" href="/c-exercises-answers/#q9-13">정답 보기</a></div>
+<div class="problem" id="q9-14"><h3>14. 소스 코드를 보고 실행 결과를 예측해서 적으시오.</h3>
+<p>①</p>
+<pre><code>#include &lt;stdio.h&gt;
+void foun(void);
+int a;
+int main(void)
+{
+    for (a = 0; a &lt; 10; a += 3) {
+        foun();
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}
+void foun(void)
+{
+    for (a = 0; a &lt; 20; a += 3)
+        printf(&quot;♡&quot;);
+    printf(&quot;\n&quot;);
+}</code></pre>
+<p>②</p>
+<pre><code>#include &lt;stdio.h&gt;
+int foun(int);
+int a = 100;
+int main(void)
+{
+    int result;
+    result = foun(a) + 50;
+    printf(&quot;&gt;&gt; result = %d \n&quot;, result);
+    return 0;
+}
+int foun(int a)
+{
+    a = 200;
+    return a;
+}</code></pre>
+<a class="pair" href="/c-exercises-answers/#q9-14">정답 보기</a></div>
+</section>
+<section data-chapter="10"><h2 id="ch10">10장 · 배열</h2>
+<div class="problem" id="q10-1"><h3>1. 같은 종류의 자료형을 모아 놓은 자료구조는?</h3>
+<p class="option">① 함수</p>
+<p class="option">② 구조체</p>
+<p class="option">③ 배열</p>
+<p class="option">④ 포인터</p>
+<a class="pair" href="/c-exercises-answers/#q10-1">정답 보기</a></div>
+<div class="problem" id="q10-2"><h3>2. 배열에서 개별 요소(데이터)에 접근할 때 사용하는 식별자는?</h3>
+<p class="option">① 배열 요소</p>
+<p class="option">② 인덱스</p>
+<p class="option">③ 배열 이름</p>
+<p class="option">④ 배열 크기</p>
+<a class="pair" href="/c-exercises-answers/#q10-2">정답 보기</a></div>
+<div class="problem" id="q10-3"><h3>3. 배열을 선언할 때 필요한 4가지 기본 항목에 해당하지 않는 것은?</h3>
+<p class="option">① 배열의 이름</p>
+<p class="option">② 배열의 자료형</p>
+<p class="option">③ 배열의 크기</p>
+<p class="option">④ 메모리 주소</p>
+<a class="pair" href="/c-exercises-answers/#q10-3">정답 보기</a></div>
+<div class="problem" id="q10-4"><h3>4. 다음 중에서 배열을 바르게 선언한 것은?</h3>
+<p class="option">① int weight[size]</p>
+<p class="option">② int age[-3]</p>
+<p class="option">③ char name[0]</p>
+<p class="option">④ int point[]</p>
+<a class="pair" href="/c-exercises-answers/#q10-4">정답 보기</a></div>
+<div class="problem" id="q10-5"><h3>5. int score[5] = {87, 92, 89, 98, 78}과 같이 선언한 배열에 대한 설명 중 틀린 것은?</h3>
+<p class="option">① 배열의 가장 큰 인덱스는 5</p>
+<p class="option">② 배열의 이름은 score</p>
+<p class="option">③ 배열의 크기는 5</p>
+<p class="option">④ 인덱스 2에 해당하는 배열 요소의 값은 92</p>
+<a class="pair" href="/c-exercises-answers/#q10-5">정답 보기</a></div>
+<div class="problem" id="q10-6"><h3>6. 배열의 크기보다 초깃값을 더 크게 선언할 때 발생하는 현상은?</h3>
+<p class="option">① 나머지가 0으로 채워짐</p>
+<p class="option">② 오류 발생</p>
+<p class="option">③ 정상 수행</p>
+<p class="option">④ NULL 값으로 채워짐</p>
+<a class="pair" href="/c-exercises-answers/#q10-6">정답 보기</a></div>
+<div class="problem" id="q10-7"><h3>7. 배열을 선언할 때 배열의 인덱스는 크기와 어떤 관계인가?</h3>
+<p class="option">① 배열의 크기-1</p>
+<p class="option">② 0</p>
+<p class="option">③ 배열의 크기+1</p>
+<p class="option">④ 2</p>
+<a class="pair" href="/c-exercises-answers/#q10-7">정답 보기</a></div>
+<div class="problem" id="q10-8"><h3>8. 배열 요소의 개수를 구하는 공식은?</h3>
+<p class="option">① sizeof(배열명) / sizeof(배열명[배열의 크기])</p>
+<p class="option">② sizeof(배열의 크기) / sizeof(배열 요소 수)</p>
+<p class="option">③ sizeof(배열명) / sizeof(배열명[0])</p>
+<p class="option">④ sizeof(배열의 크기) / sizeof(배열명[0])</p>
+<a class="pair" href="/c-exercises-answers/#q10-8">정답 보기</a></div>
+<div class="problem" id="q10-9"><h3>9. char s[5]; s = &quot;apple&quot;;과 같이 선언할 경우 발생하는 현상은?</h3>
+<p class="option">① 정상 수행</p>
+<p class="option">② 나머지가 0으로 채워짐</p>
+<p class="option">③ 나머지가 NULL 값으로 채워짐</p>
+<p class="option">④ 컴파일 오류 발생</p>
+<a class="pair" href="/c-exercises-answers/#q10-9">정답 보기</a></div>
+<div class="problem" id="q10-10"><h3>10. 문자열을 배열로 표현할 때 문자열의 끝을 알리는 문자는?</h3>
+<p class="option">① 0</p>
+<p class="option">② NULL</p>
+<p class="option">③ /0</p>
+<p class="option">④ {0}</p>
+<a class="pair" href="/c-exercises-answers/#q10-10">정답 보기</a></div>
+<div class="problem" id="q10-11"><h3>11. 다음 용어의 의미를 간략하게 적으시오.</h3>
+<p>① 선택 정렬  ② 순차 탐색  ③ 이진 탐색</p>
+<a class="pair" href="/c-exercises-answers/#q10-11">정답 보기</a></div>
+<div class="problem" id="q10-12"><h3>12. 배열의 선언과 메모리 저장 관계를 설명한 그림이다. 빈칸을 채워 완성하시오.</h3>
+<pre><code>  [ A ]        [ B ]           [ C ]
+    |            |               |
+   int  arr  [   3   ]  =  { 75, 96, 88 };
+         |
+      array name
+
+   9697352       9697356       9697360   &lt;- memory address
+  +----------+  +----------+  +----------+
+  |    75    |  |    96    |  |    88    |
+  +----------+  +----------+  +----------+
+     arr[0]        arr[1]        arr[2]    -&gt; [ D ]</code></pre>
+<a class="pair" href="/c-exercises-answers/#q10-12">정답 보기</a></div>
+<div class="problem" id="q10-13"><h3>13. 다음과 같이 배열을 선언한 경우에 발생할 수 있는 현상을 적으시오.</h3>
+<p>① int a[3] = {23, 33, 45, 55};</p>
+<p>② int b[5] = {88, 23, 56};</p>
+<p>③ char c[3] = &quot;korea&quot;;</p>
+<p>④ char d[5] = {&#x27;s&#x27;, &#x27;k&#x27;, &#x27;y&#x27;, &#x27;\0&#x27;};</p>
+<a class="pair" href="/c-exercises-answers/#q10-13">정답 보기</a></div>
+<div class="problem" id="q10-14"><h3>14. 다음의 배열 선언에서 잘못된 점을 적으시오.</h3>
+<p>① int one[size];</p>
+<p>② int two[-5];</p>
+<p>③ char c[4] = &#x27;spa&#x27;;</p>
+<a class="pair" href="/c-exercises-answers/#q10-14">정답 보기</a></div>
+</section>
+<section data-chapter="11"><h2 id="ch11">11장 · 포인터</h2>
+<div class="problem" id="q11-1"><h3>1. 데이터나 프로그램이 저장되어 있는 메모리의 주소를 지정하는 변수는?</h3>
+<p class="option">① 배열</p>
+<p class="option">② 포인터</p>
+<p class="option">③ 기호 상수</p>
+<p class="option">④ 정적 변수</p>
+<a class="pair" href="/c-exercises-answers/#q11-1">정답 보기</a></div>
+<div class="problem" id="q11-2"><h3>2. double형으로 변수를 선언할 때 확보되는 메모리의 크기는?</h3>
+<p class="option">① 2바이트</p>
+<p class="option">② 4바이트</p>
+<p class="option">③ 8바이트</p>
+<p class="option">④ 16바이트</p>
+<a class="pair" href="/c-exercises-answers/#q11-2">정답 보기</a></div>
+<div class="problem" id="q11-3"><h3>3. 변수를 선언하면 메모리 주소는 어디서 할당해 주는가?</h3>
+<p class="option">① 컴파일러와 운영체제</p>
+<p class="option">② 컴파일러와 프로그래머</p>
+<p class="option">③ 운영체제와 프로그래머</p>
+<p class="option">④ 운영체제와 레지스터</p>
+<a class="pair" href="/c-exercises-answers/#q11-3">정답 보기</a></div>
+<div class="problem" id="q11-4"><h3>4. 변수를 선언하고 대입한 값이 저장되어 있는 메모리의 주소를 반환하는 역할을 하는 연산자는?</h3>
+<p class="option">① %</p>
+<p class="option">② -&gt;</p>
+<p class="option">③ %%</p>
+<p class="option">④ &amp;</p>
+<a class="pair" href="/c-exercises-answers/#q11-4">정답 보기</a></div>
+<div class="problem" id="q11-5"><h3>5. 포인터를 선언할 때 변수명 앞에 반드시 선언해야 하는 기호는?</h3>
+<p class="option">① &amp;</p>
+<p class="option">② *</p>
+<p class="option">③ #</p>
+<p class="option">④ $</p>
+<a class="pair" href="/c-exercises-answers/#q11-5">정답 보기</a></div>
+<div class="problem" id="q11-6"><h3>6. 여러 개의 포인터를 선언할 때 올바른 것은?</h3>
+<p class="option">① int *a, b, *c;</p>
+<p class="option">② int *a, &amp;b, c;</p>
+<p class="option">③ int *a, *b, *c;</p>
+<p class="option">④ int *(a, b, c);</p>
+<a class="pair" href="/c-exercises-answers/#q11-6">정답 보기</a></div>
+<div class="problem" id="q11-7"><h3>7. 임베디드 시스템과 같은 하드웨어 장치에서 컨트롤을 수행하기 위해 사용되는 주소값은?</h3>
+<p class="option">① 임의의 주소값</p>
+<p class="option">② 상대 주소값</p>
+<p class="option">③ 절대 주소값</p>
+<p class="option">④ NULL</p>
+<a class="pair" href="/c-exercises-answers/#q11-7">정답 보기</a></div>
+<div class="problem" id="q11-8"><h3>8. int *a = (int *)25000;으로 포인터를 선언할 경우에 대한 설명으로 틀린 것은?</h3>
+<p class="option">① 포인터 a 선언</p>
+<p class="option">② 정수형 변수 a의 초깃값에 25000 대입</p>
+<p class="option">③ 절대 주소값으로 25000번지 사용</p>
+<p class="option">④ int *a; a = (int *)25000;과 같은 표현</p>
+<a class="pair" href="/c-exercises-answers/#q11-8">정답 보기</a></div>
+<div class="problem" id="q11-9"><h3>9. 포인터를 초기화할 때 메모리 주소에 비어 있는 공간을 찾아서 할당해 주는 것은?</h3>
+<p class="option">① 임의의 주소값</p>
+<p class="option">② 상대 주소값</p>
+<p class="option">③ 절대 주소값</p>
+<p class="option">④ NULL</p>
+<a class="pair" href="/c-exercises-answers/#q11-9">정답 보기</a></div>
+<div class="problem" id="q11-10"><h3>10. 문자형 변수 c의 값이 상대 주소값으로 메모리에 저장되어 있는 위치를 포인터 *a에 대입하는 방법은?</h3>
+<p class="option">① char *a = (char *)300000</p>
+<p class="option">② char *a = c;</p>
+<p class="option">③ char *a = &amp;c;</p>
+<p class="option">④ char *a = (char *)c</p>
+<a class="pair" href="/c-exercises-answers/#q11-10">정답 보기</a></div>
+<div class="problem" id="q11-11"><h3>11. 포인터 p가 가리키는 일반 변수가 a일 때 간접 참조 연산자를 선언한 *p와 일반 변수 a가 수행하는 명령의 결과는?</h3>
+<p class="option">① 동일하게 수행</p>
+<p class="option">② 각각 독립해서 수행</p>
+<p class="option">③ 오류 발생</p>
+<p class="option">④ 시스템 종료</p>
+<a class="pair" href="/c-exercises-answers/#q11-11">정답 보기</a></div>
+<div class="problem" id="q11-12"><h3>12. 선언한 포인터를 초기화하는 값은?</h3>
+<p class="option">① 0</p>
+<p class="option">② NULL</p>
+<p class="option">③ **</p>
+<p class="option">④ &amp;&amp;</p>
+<a class="pair" href="/c-exercises-answers/#q11-12">정답 보기</a></div>
+<div class="problem" id="q11-13"><h3>13. 포인터 연산 규칙 중 틀린 설명은?</h3>
+<p class="option">① 포인터에 정수 증감 연산(++ 또는 --) 가능</p>
+<p class="option">② 포인터와 실수의 연산은 불가능</p>
+<p class="option">③ 포인터와 정수의 연산은 가능</p>
+<p class="option">④ 포인터끼리 덧셈과 뺄셈 연산 가능</p>
+<a class="pair" href="/c-exercises-answers/#q11-13">정답 보기</a></div>
+<div class="problem" id="q11-14"><h3>14. 포인터 p가 가리키는 주소의 데이터값을 1 증가시킨 다음 그 값을 참조하는 포인터 연산은?</h3>
+<p class="option">① ++*p</p>
+<p class="option">② *p++</p>
+<p class="option">③ (*p)++</p>
+<p class="option">④ *++p</p>
+<a class="pair" href="/c-exercises-answers/#q11-14">정답 보기</a></div>
+<div class="problem" id="q11-15"><h3>15. 다음 포인터 주소를 기준으로 포인터 연산 결과값을 구하시오.</h3>
+<pre><code>int arr[] = {100, 200, 300};
+int *p = NULL;
+p = arr;</code></pre>
+<p>현재 포인터 주소: 20003000. 각 연산의 주소값과 데이터값을 구하시오.</p>
+<p>① *p + 1  ② *(p + 1)  ③ *p++  ④ (*p)++  ⑤ *++p  ⑥ ++*p</p>
+<a class="pair" href="/c-exercises-answers/#q11-15">정답 보기</a></div>
+<div class="problem" id="q11-16"><h3>16. 자료형에 따른 포인터의 메모리 공간 주소값 변동 내역을 나타낸 그림이다. 빈칸을 채워 완성하시오.</h3>
+<pre><code>char (1 byte):  ... 5 [ A ]  6 [ B ]  7 [*pc]  8 [ C ]  9 [ D ] ...
+int  (4 bytes): ... 5 [ A ]            9 [*pi]           13 [ B ] ...
+double (8 bytes): . 1 [ A ]            9 [*pd]           17 [ B ] ...</code></pre>
+<a class="pair" href="/c-exercises-answers/#q11-16">정답 보기</a></div>
+</section>
+<section data-chapter="12"><h2 id="ch12">12장 · 배열과 포인터</h2>
+<div class="problem" id="q12-1"><h3>1. 배열로 문자열 상수를 처리할 때 문자열 끝에 자동으로 포함되는 것은?</h3>
+<p class="option">① 주소값</p>
+<p class="option">② 포인터</p>
+<p class="option">③ 기호 상수</p>
+<p class="option">④ NULL</p>
+<a class="pair" href="/c-exercises-answers/#q12-1">정답 보기</a></div>
+<div class="problem" id="q12-2"><h3>2. 배열로 문자열 상수를 처리할 때 배열의 크기 설정은?</h3>
+<p class="option">① 문자열 길이 - 1</p>
+<p class="option">② 0</p>
+<p class="option">③ 문자열 길이 + 1</p>
+<p class="option">④ 문자열 길이 + 2</p>
+<a class="pair" href="/c-exercises-answers/#q12-2">정답 보기</a></div>
+<div class="problem" id="q12-3"><h3>3. 포인터 배열을 사용할 때 배열 요소는 문자열의 무엇을 저장하는 포인터로 구성되는가?</h3>
+<p class="option">① 주소값</p>
+<p class="option">② 포인터</p>
+<p class="option">③ 시작 주소</p>
+<p class="option">④ NULL</p>
+<a class="pair" href="/c-exercises-answers/#q12-3">정답 보기</a></div>
+<div class="problem" id="q12-4"><h3>4. 포인터 배열에서 문자열의 길이에 따라 메모리 공간을 가변적으로 확보해 주는 배열은?</h3>
+<p class="option">① 레그드 배열</p>
+<p class="option">② 피보나치 배열</p>
+<p class="option">③ 레노나 배열</p>
+<p class="option">④ 절대 주소값 배열</p>
+<a class="pair" href="/c-exercises-answers/#q12-4">정답 보기</a></div>
+<div class="problem" id="q12-5"><h3>5. 배열의 이름은 배열의 첫 번째 요소를 가리키는 상수 포인터 역할을 수행하는 반면에 배열 포인터가 가리키는 것은?</h3>
+<p class="option">① 배열 일부</p>
+<p class="option">② 배열 전체</p>
+<p class="option">③ 배열 크기</p>
+<p class="option">④ NULL</p>
+<a class="pair" href="/c-exercises-answers/#q12-5">정답 보기</a></div>
+<div class="problem" id="q12-6"><h3>6. 함수의 시작 주소를 저장하는 포인터는?</h3>
+<p class="option">① 포인터 배열</p>
+<p class="option">② 함수 포인터</p>
+<p class="option">③ 이중 포인터</p>
+<p class="option">④ void형 포인터</p>
+<a class="pair" href="/c-exercises-answers/#q12-6">정답 보기</a></div>
+<div class="problem" id="q12-7"><h3>7. 함수의 시작 주소를 배열 요소에 저장하기 위해 선언하는 배열은?</h3>
+<p class="option">① 포인터 배열</p>
+<p class="option">② 함수 포인터의 배열</p>
+<p class="option">③ 이중 포인터의 배열</p>
+<p class="option">④ void형 포인터</p>
+<a class="pair" href="/c-exercises-answers/#q12-7">정답 보기</a></div>
+<div class="problem" id="q12-8"><h3>8. 포인터가 배열 요소인 포인터 배열에서 포인터 변수로 저장하기 위해 필요한 것은?</h3>
+<p class="option">① 포인터 배열</p>
+<p class="option">② 함수 포인터</p>
+<p class="option">③ 이중 포인터</p>
+<p class="option">④ void형 포인터</p>
+<a class="pair" href="/c-exercises-answers/#q12-8">정답 보기</a></div>
+<div class="problem" id="q12-9"><h3>9. 메모리 공간의 주소만 할당받는 변수의 역할을 수행하는 포인터는?</h3>
+<p class="option">① 포인터 배열</p>
+<p class="option">② 함수 포인터</p>
+<p class="option">③ 이중 포인터</p>
+<p class="option">④ void형 포인터</p>
+<a class="pair" href="/c-exercises-answers/#q12-9">정답 보기</a></div>
+<div class="problem" id="q12-10"><h3>10. 문자열을 처리할 때 배열과 포인터를 사용할 경우 비교하여 간략하게 작성하시오.</h3>
+<p>구분: 배열 요소, 메모리 공간, 문자열 상수 / 비교 항목: 배열 사용, 포인터 사용</p>
+<a class="pair" href="/c-exercises-answers/#q12-10">정답 보기</a></div>
+<div class="problem" id="q12-11"><h3>11. 배열과 포인터 배열이 메모리 공간을 확보하는 방법은 어떤 차이점이 있는지 간략하게 작성하시오.</h3>
+<p>구분: 배열 요소, 메모리 관리 / 비교 항목: 배열 사용, 포인터 배열 사용</p>
+<a class="pair" href="/c-exercises-answers/#q12-11">정답 보기</a></div>
+<div class="problem" id="q12-12"><h3>12. 다음은 함수 포인터를 사용하는 형식이다. 소스 코드의 의미를 주석문으로 적으시오.</h3>
+<pre><code>int hap(int, int);             // [빈칸]
+int main(void)
+{
+    int result;
+    int (*fp)(int, int);       // [빈칸]
+    fp = hap;                  // [빈칸]
+    result = (*fp)(100, 200);  // [빈칸]</code></pre>
+<a class="pair" href="/c-exercises-answers/#q12-12">정답 보기</a></div>
+<div class="problem" id="q12-13"><h3>13. 다음은 이중 포인터를 사용하는 형식이다. 소스 코드의 의미를 주석문으로 적으시오.</h3>
+<pre><code>char c = &#x27;F&#x27;;        // [빈칸]
+char *pc;            // [빈칸]
+char **ppc;          // [빈칸]
+char *season[4];     // [빈칸]
+pc = &amp;c;             // [빈칸]
+ppc = &amp;pc;           // [빈칸]
+ppc = season;        // [빈칸]</code></pre>
+<a class="pair" href="/c-exercises-answers/#q12-13">정답 보기</a></div>
+<div class="problem" id="q12-14"><h3>14. 소스 코드를 실행한 후에 2를 입력하면 나타날 출력값을 적으시오.</h3>
+<pre><code>char *task[] = {&quot;Desk&quot;, &quot;Computer&quot;, &quot;Books&quot;, &quot;USB&quot;, &quot;EXIT&quot;};
+scanf_s(&quot;%d&quot;, &amp;choice);
+printf(&quot;%s\n&quot;, task[choice - 1]);</code></pre>
+<a class="pair" href="/c-exercises-answers/#q12-14">정답 보기</a></div>
+<div class="problem" id="q12-15"><h3>15. 소스 코드를 실행하면 나타날 출력값을 적으시오.</h3>
+<p>①</p>
+<pre><code>char *ps = &quot;Academy&quot;;
+printf(&quot;%c&quot;, *(ps + 3));</code></pre>
+<p>②</p>
+<pre><code>int a[5] = {10, 20, 30, 40, 50};
+int (*ap)[5];
+printf(&quot;%d\n&quot;, (*ap)[3]);</code></pre>
+<p>③</p>
+<pre><code>int a[2][4] = &#123;&#123;10, 20, 30, 0}, {40, 50, 60, 0}};
+int (*four)[4] = a;
+printf(&quot;%d\n&quot;, four[0][1]);</code></pre>
+<p>④</p>
+<pre><code>char *season[] = {&quot;Spring&quot;, &quot;Summer&quot;, &quot;Fall&quot;, &quot;Winter&quot;};
+char **choice;
+choice = season;
+printf(&quot;%s\n&quot;, *choice);</code></pre>
+<a class="pair" href="/c-exercises-answers/#q12-15">정답 보기</a></div>
+</section>
+<section data-chapter="13"><h2 id="ch13">13장 · 문자와 문자열</h2>
+<div class="problem" id="q13-1"><h3>1. C 언어에서 문자와 문자열을 구분하는 방법은?</h3>
+<p class="option">① 변수의 자료형</p>
+<p class="option">② 변수의 초깃값</p>
+<p class="option">③ 포인터 선언</p>
+<p class="option">④ 문자나 문자열을 묶어주는 따옴표</p>
+<a class="pair" href="/c-exercises-answers/#q13-1">정답 보기</a></div>
+<div class="problem" id="q13-2"><h3>2. 배열을 NULL 문자열로 초기화하는 방법은?</h3>
+<p class="option">① char s[5] = &quot; &quot;;</p>
+<p class="option">② char s[5] = /0;</p>
+<p class="option">③ char s[5] = &quot;&quot;;</p>
+<p class="option">④ char s[5];</p>
+<a class="pair" href="/c-exercises-answers/#q13-2">정답 보기</a></div>
+<div class="problem" id="q13-3"><h3>3. 텍스트 파일의 끝을 알리는 문자는?</h3>
+<p class="option">① 0</p>
+<p class="option">② 1</p>
+<p class="option">③ EOF</p>
+<p class="option">④ NULL</p>
+<a class="pair" href="/c-exercises-answers/#q13-3">정답 보기</a></div>
+<div class="problem" id="q13-4"><h3>4. 읽기만 가능하고 사용자가 임의로 변경할 수 없는 메모리 영역은?</h3>
+<p class="option">① 데이터 세그먼트</p>
+<p class="option">② 텍스트 세그먼트</p>
+<p class="option">③ 배열 세그먼트</p>
+<p class="option">④ 포인터 세그먼트</p>
+<a class="pair" href="/c-exercises-answers/#q13-4">정답 보기</a></div>
+<div class="problem" id="q13-5"><h3>5. 직접형 단일 문자 함수는 버퍼라는 임시 기억 장소 대신 무엇을 사용하여 데이터를 직접 처리하는가?</h3>
+<p class="option">① 초깃값</p>
+<p class="option">② 주소값</p>
+<p class="option">③ 스트림</p>
+<p class="option">④ NULL</p>
+<a class="pair" href="/c-exercises-answers/#q13-5">정답 보기</a></div>
+<div class="problem" id="q13-6"><h3>6. 버퍼 메모리에 남아 있는 Enter 키값을 지우기 위해 사용하는 함수는?</h3>
+<p class="option">① char()</p>
+<p class="option">② getchar()</p>
+<p class="option">③ srand()</p>
+<p class="option">④ system()</p>
+<a class="pair" href="/c-exercises-answers/#q13-6">정답 보기</a></div>
+<div class="problem" id="q13-7"><h3>7. 컴퓨터 CPU와 주변 장치 사이에 발생하는 전송 속도 차이를 극복하기 위한 임시 기억 장치는?</h3>
+<p class="option">① RAM</p>
+<p class="option">② ROM</p>
+<p class="option">③ Register</p>
+<p class="option">④ Buffer</p>
+<a class="pair" href="/c-exercises-answers/#q13-7">정답 보기</a></div>
+<div class="problem" id="q13-8"><h3>8. EOF 문자를 입력할 때 사용하는 단축키는?</h3>
+<p class="option">① Ctrl+Z</p>
+<p class="option">② Ctrl+F5</p>
+<p class="option">③ Shift+Z</p>
+<p class="option">④ Shift+F5</p>
+<a class="pair" href="/c-exercises-answers/#q13-8">정답 보기</a></div>
+<div class="problem" id="q13-9"><h3>9. 다음 중에서 Enter 키값을 나타내는 것은?</h3>
+<p class="option">① \0</p>
+<p class="option">② \n</p>
+<p class="option">③ \r</p>
+<p class="option">④ \t</p>
+<a class="pair" href="/c-exercises-answers/#q13-9">정답 보기</a></div>
+<div class="problem" id="q13-10"><h3>10. 문자를 검사하는 함수가 존재하는 헤더 파일은?</h3>
+<p class="option">① string.h</p>
+<p class="option">② ctype.h</p>
+<p class="option">③ stdio.h</p>
+<p class="option">④ stdlib.h</p>
+<a class="pair" href="/c-exercises-answers/#q13-10">정답 보기</a></div>
+<div class="problem" id="q13-11"><h3>11. 알파벳이 대문자이면 참을 반환하고 아니면 거짓을 반환하는 함수는?</h3>
+<p class="option">① islower()</p>
+<p class="option">② isupper()</p>
+<p class="option">③ isalpha()</p>
+<p class="option">④ iscntrl()</p>
+<a class="pair" href="/c-exercises-answers/#q13-11">정답 보기</a></div>
+<div class="problem" id="q13-12"><h3>12. 입력한 문자를 모두 소문자로 변환하는 함수는?</h3>
+<p class="option">① toupper()</p>
+<p class="option">② toascii()</p>
+<p class="option">③ tolower()</p>
+<p class="option">④ tocntrl()</p>
+<a class="pair" href="/c-exercises-answers/#q13-12">정답 보기</a></div>
+<div class="problem" id="q13-13"><h3>13. 문자열 수치 변환 함수가 문자열을 수치로 변환할 수 없을 경우 반환하는 값은?</h3>
+<p class="option">① -1</p>
+<p class="option">② 0</p>
+<p class="option">③ 1</p>
+<p class="option">④ EOF</p>
+<a class="pair" href="/c-exercises-answers/#q13-13">정답 보기</a></div>
+<div class="problem" id="q13-14"><h3>14. 문자열을 정수형으로 변환하는 함수는?</h3>
+<p class="option">① atoi()</p>
+<p class="option">② atol()</p>
+<p class="option">③ atof()</p>
+<p class="option">④ atooi()</p>
+<a class="pair" href="/c-exercises-answers/#q13-14">정답 보기</a></div>
+<div class="problem" id="q13-15"><h3>15. 문자열 s1과 s2의 크기를 비교하는 함수는?</h3>
+<p class="option">① strcpy_s(s1, s2)</p>
+<p class="option">② strncpy_s(s1, s2, n)</p>
+<p class="option">③ strncmp(s1, s2, n)</p>
+<p class="option">④ strcmp(s1, s2)</p>
+<a class="pair" href="/c-exercises-answers/#q13-15">정답 보기</a></div>
+<div class="problem" id="q13-16"><h3>16. 문자열에서 더 이상 나눌 수 없는 문법 단위 요소를 의미하는 것은?</h3>
+<p class="option">① 포인터</p>
+<p class="option">② 배열</p>
+<p class="option">③ 토큰</p>
+<p class="option">④ 구분자</p>
+<a class="pair" href="/c-exercises-answers/#q13-16">정답 보기</a></div>
+<div class="problem" id="q13-17"><h3>17. 주어진 문자열을 토큰 단위로 분리할 때 사용하는 함수는?</h3>
+<p class="option">① islower()</p>
+<p class="option">② strtok_s()</p>
+<p class="option">③ tolower()</p>
+<p class="option">④ strcpy_s()</p>
+<a class="pair" href="/c-exercises-answers/#q13-17">정답 보기</a></div>
+<div class="problem" id="q13-18"><h3>18. 문자열의 크기에 맞추어 메모리 공간을 동적으로 확보해 주는 것은?</h3>
+<p class="option">① 포인터 배열</p>
+<p class="option">② 이중 포인터</p>
+<p class="option">③ void형 포인터</p>
+<p class="option">④ 중첩 포인터</p>
+<a class="pair" href="/c-exercises-answers/#q13-18">정답 보기</a></div>
+<div class="problem" id="q13-19"><h3>19. 문자열을 비교할 때 알파벳 대소문자를 엄격하게 구분하는 함수는?</h3>
+<p class="option">① strcpy_s()</p>
+<p class="option">② strncpy_s()</p>
+<p class="option">③ strncmp()</p>
+<p class="option">④ strcmp()</p>
+<a class="pair" href="/c-exercises-answers/#q13-19">정답 보기</a></div>
+<div class="problem" id="q13-20"><h3>20. 빈칸에 해당하는 문자 검사 함수의 종류를 써넣으시오.</h3>
+<p>① 알파벳이나 숫자이면 참  ② 알파벳 대소 문자이면 참</p>
+<p>③ 알파벳 대문자이면 참  ④ 알파벳 소문자이면 참</p>
+<p>⑤ 10진 숫자이면 참  ⑥ 16진수 숫자이면 참</p>
+<p>⑦ 공백이 존재하면 참  ⑧ 제어 문자가 존재하면 참</p>
+<p>⑨ 빈칸을 포함하여 인쇄할 수 있으면 참  ⑩ 구두점 문자를 포함하면 참  ⑪ 아스키코드이면 참</p>
+<a class="pair" href="/c-exercises-answers/#q13-20">정답 보기</a></div>
+<div class="problem" id="q13-21"><h3>21. 버퍼형 표준 입출력 함수의 수행 과정을 보고 빈칸을 채우시오.</h3>
+<pre><code>#include &lt;stdio.h&gt;
+int main(void)
+{
+    char m;
+    scanf_s(&quot;%c&quot;, &amp;m, sizeof(m));
+    printf(&quot;출력 : %c&quot;, m);
+    return 0;
+}
+
+ program ----stream----&gt; [  A  ] ----stream----&gt; [  B  ]
+ program &lt;---stream---- [  C  ] &lt;---stream----- [  D  ]</code></pre>
+<a class="pair" href="/c-exercises-answers/#q13-21">정답 보기</a></div>
+<div class="problem" id="q13-22"><h3>22. 포인터로 문자열을 선언한 후 복사하는 소스 코드이다. 소스 코드의 의미를 주석문으로 적으시오.</h3>
+<pre><code>char *str = &quot;Korea&quot;;                     // [빈칸]
+char data[10] = &quot;&quot;;                      // [빈칸]
+strcpy_s(data, sizeof(data), str);         // [빈칸]
+printf(&quot;%s&quot;, data);                       // [빈칸]
+strncpy_s(data, sizeof(data), str, 3);     // [빈칸]
+printf(&quot;%s&quot;, data);                       // [빈칸]</code></pre>
+<a class="pair" href="/c-exercises-answers/#q13-22">정답 보기</a></div>
+<div class="problem" id="q13-23"><h3>23. 포인터 대신 배열을 선언한 후 문자열을 복사하는 소스 코드이다. 소스 코드의 의미를 주석문으로 적으시오.</h3>
+<pre><code>char str[6] = &quot;C program&quot;;                // [빈칸]
+char data[3] = &quot;&quot;;                        // [빈칸]
+strcpy_s(data, sizeof(data), str);         // [빈칸]
+printf(&quot;%s&quot;, data);                       // [빈칸]
+strncpy_s(data, sizeof(data), str, 5);     // [빈칸]
+printf(&quot;%s&quot;, data);                       // [빈칸]</code></pre>
+<a class="pair" href="/c-exercises-answers/#q13-23">정답 보기</a></div>
+<div class="problem" id="q13-24"><h3>24. 소스 코드를 보고 실행 결과를 예측해서 적으시오.</h3>
+<p>①</p>
+<pre><code>char s[] = &quot;C Project Programming&quot;;
+printf(&quot;검색 결과 : %s&quot;, strstr(s, &quot;Pro&quot;));</code></pre>
+<p>②</p>
+<pre><code>char str[] = &quot;Have a Good Time&quot;;
+_strrev(str); printf(&quot;변환 결과 : %s&quot;, str);</code></pre>
+<a class="pair" href="/c-exercises-answers/#q13-24">정답 보기</a></div>
+</section>
+<section data-chapter="14"><h2 id="ch14">14장 · 구조체와 공용체</h2>
+<div class="problem" id="q14-1"><h3>1. 서로 연관성 있는 필드로 구성된 데이터 집합을 무엇이라고 하는가?</h3>
+<p class="option">① 배열</p>
+<p class="option">② 포인터</p>
+<p class="option">③ 구조체</p>
+<p class="option">④ 중첩 포인터</p>
+<a class="pair" href="/c-exercises-answers/#q14-1">정답 보기</a></div>
+<div class="problem" id="q14-2"><h3>2. 구조체를 선언할 때 사용하는 키워드는?</h3>
+<p class="option">① typedef</p>
+<p class="option">② struct</p>
+<p class="option">③ define</p>
+<p class="option">④ extern</p>
+<a class="pair" href="/c-exercises-answers/#q14-2">정답 보기</a></div>
+<div class="problem" id="q14-3"><h3>3. 구조체 요소에 해당하지 않는 것은?</h3>
+<p class="option">① 형틀</p>
+<p class="option">② 태그</p>
+<p class="option">③ 기억 클래스</p>
+<p class="option">④ 지역 변수</p>
+<a class="pair" href="/c-exercises-answers/#q14-3">정답 보기</a></div>
+<div class="problem" id="q14-4"><h3>4. 구조체 배열을 초기화할 때 각 배열 요소 단위가 분리되도록 선언하는 기호는?</h3>
+<p class="option">① {}</p>
+<p class="option">② []</p>
+<p class="option">③ ()</p>
+<p class="option">④ &lt;&gt;</p>
+<a class="pair" href="/c-exercises-answers/#q14-4">정답 보기</a></div>
+<div class="problem" id="q14-5"><h3>5. 구조체 포인터 변수가 가리키는 구조체 멤버에 접근할 때 사용하는 간접 멤버 연산자는?</h3>
+<p class="option">① .</p>
+<p class="option">② ,</p>
+<p class="option">③ -&gt;</p>
+<p class="option">④ &gt;&gt;</p>
+<a class="pair" href="/c-exercises-answers/#q14-5">정답 보기</a></div>
+<div class="problem" id="q14-6"><h3>6. 구조체 변수 s의 멤버인 포인터 sd에 구조체 d의 주소를 대입하는 형식은?</h3>
+<p class="option">① sd.s = &amp;d</p>
+<p class="option">② s.sd = &amp;d</p>
+<p class="option">③ s.sd = d</p>
+<p class="option">④ sd.s = d</p>
+<a class="pair" href="/c-exercises-answers/#q14-6">정답 보기</a></div>
+<div class="problem" id="q14-7"><h3>7. 구조체를 함수의 인수나 반환값으로 사용할 경우 함수를 호출하는 방식은?</h3>
+<p class="option">① 배열 참조에 의한 호출</p>
+<p class="option">② 포인터 참조에 의한 호출</p>
+<p class="option">③ 참조에 의한 호출</p>
+<p class="option">④ 값에 의한 호출</p>
+<a class="pair" href="/c-exercises-answers/#q14-7">정답 보기</a></div>
+<div class="problem" id="q14-8"><h3>8. 중첩 구조체는 구조체를 또 다른 구조체의 무엇으로 선언한 것인가?</h3>
+<p class="option">① 배열</p>
+<p class="option">② 포인터</p>
+<p class="option">③ 멤버</p>
+<p class="option">④ 전역 변수</p>
+<a class="pair" href="/c-exercises-answers/#q14-8">정답 보기</a></div>
+<div class="problem" id="q14-9"><h3>9. 다음 중에서 구조체 연산자는?</h3>
+<p class="option">① .</p>
+<p class="option">② ,</p>
+<p class="option">③ -&gt;</p>
+<p class="option">④ &gt;&gt;</p>
+<a class="pair" href="/c-exercises-answers/#q14-9">정답 보기</a></div>
+<div class="problem" id="q14-10"><h3>10. 여러 개의 변수가 동일한 메모리를 공유할 수 있게 해주는 기능은?</h3>
+<p class="option">① 열거형</p>
+<p class="option">② 공용체</p>
+<p class="option">③ 배열</p>
+<p class="option">④ 포인터</p>
+<a class="pair" href="/c-exercises-answers/#q14-10">정답 보기</a></div>
+<div class="problem" id="q14-11"><h3>11. 열거형은 변수에 대입할 수 있는 값을 나타내는 무엇을 모아놓은 자료형인가?</h3>
+<p class="option">① 포인터</p>
+<p class="option">② 배열</p>
+<p class="option">③ 상수</p>
+<p class="option">④ 전역 변수</p>
+<a class="pair" href="/c-exercises-answers/#q14-11">정답 보기</a></div>
+<div class="problem" id="q14-12"><h3>12. C 언어에서 제공하는 기본 자료형 외에 새로운 자료형을 정의할 때 사용하는 키워드는?</h3>
+<p class="option">① typedef</p>
+<p class="option">② struct</p>
+<p class="option">③ define</p>
+<p class="option">④ extern</p>
+<a class="pair" href="/c-exercises-answers/#q14-12">정답 보기</a></div>
+<div class="problem" id="q14-13"><h3>13. 비트 필드를 사용하려면 가장 먼저 비트 필드의 무엇을 선언해야 하는가?</h3>
+<p class="option">① 형틀</p>
+<p class="option">② 태그</p>
+<p class="option">③ 기억 클래스</p>
+<p class="option">④ 지역 변수</p>
+<a class="pair" href="/c-exercises-answers/#q14-13">정답 보기</a></div>
+<div class="problem" id="q14-14"><h3>14. 구조체를 가리키는 포인터를 사용한 소스 코드의 의미를 주석문으로 적으시오.</h3>
+<pre><code>struct member m = {&quot;홍길동&quot;, &quot;M&quot;, 23};
+struct member *p;                      // [빈칸]
+p = &amp;m;                                // [빈칸]
+printf(&quot;%s, %c, %d \n&quot;, (*p).name, (*p).gender, (*p).age);</code></pre>
+<a class="pair" href="/c-exercises-answers/#q14-14">정답 보기</a></div>
+<div class="problem" id="q14-15"><h3>15. 구조체를 사용한 소스 코드의 의미를 주석문으로 적으시오.</h3>
+<pre><code>struct first {                  // [빈칸]
+    int a; int b;
+};
+struct second {                 // [빈칸]
+    struct first sa;            // [빈칸]
+    struct first sb;
+};</code></pre>
+<a class="pair" href="/c-exercises-answers/#q14-15">정답 보기</a></div>
+<div class="problem" id="q14-16"><h3>16. 비트 필드 구조체를 선언한 소스 코드의 의미를 주석문으로 적으시오.</h3>
+<pre><code>struct bitdata {
+    unsigned b0: 1;      // [빈칸]
+    unsigned b1: 4;      // [빈칸]
+    unsigned b2: 5;      // [빈칸]
+    unsigned   : 6;      // [빈칸]
+};</code></pre>
+<a class="pair" href="/c-exercises-answers/#q14-16">정답 보기</a></div>
+</section>
+<section data-chapter="15"><h2 id="ch15">15장 · 파일 입출력</h2>
+<div class="problem" id="q15-1"><h3>1. 데이터를 입력받거나 출력할 때 입출력 장치로부터 데이터가 한쪽으로 흘러가는 것을 가리키는 것은?</h3>
+<p class="option">① 배열</p>
+<p class="option">② 포인터</p>
+<p class="option">③ 스트림</p>
+<p class="option">④ 버퍼</p>
+<a class="pair" href="/c-exercises-answers/#q15-1">정답 보기</a></div>
+<div class="problem" id="q15-2"><h3>2. 표준 입출력에서 스트림이 생성되는 시기는?</h3>
+<p class="option">① 변수를 선언할 때</p>
+<p class="option">② 변수에 값을 대입할 때</p>
+<p class="option">③ 프로그램을 시작할 때</p>
+<p class="option">④ 프로그램을 종료할 때</p>
+<a class="pair" href="/c-exercises-answers/#q15-2">정답 보기</a></div>
+<div class="problem" id="q15-3"><h3>3. 표준 입출력 스트림이 아닌 것은?</h3>
+<p class="option">① stdin</p>
+<p class="option">② studin</p>
+<p class="option">③ stdou</p>
+<p class="option">④ stderr</p>
+<a class="pair" href="/c-exercises-answers/#q15-3">정답 보기</a></div>
+<div class="problem" id="q15-4"><h3>4. 데이터에 다른 의미를 부여하지 않고 단순하게 숫자 그 자체를 취급하는 속성을 가지고 있는 것은?</h3>
+<p class="option">① 바이너리</p>
+<p class="option">② 스트림</p>
+<p class="option">③ 버퍼</p>
+<p class="option">④ 포인터</p>
+<a class="pair" href="/c-exercises-answers/#q15-4">정답 보기</a></div>
+<div class="problem" id="q15-5"><h3>5. NULL 문자를 나타낸 것이 아닌 것은?</h3>
+<p class="option">① 0</p>
+<p class="option">② &#x27;&#x27;</p>
+<p class="option">③ &quot;&quot;</p>
+<p class="option">④ /0</p>
+<a class="pair" href="/c-exercises-answers/#q15-5">정답 보기</a></div>
+<div class="problem" id="q15-6"><h3>6. 다음과 같이 배열을 선언하고 strlen() 함수를 사용한 경우 변수에 대입되는 값은?</h3>
+<pre><code>char test[8] = {&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, 0};
+int d_size = strlen(test);</code></pre>
+<p class="option">① 3</p>
+<p class="option">② 4</p>
+<p class="option">③ 8</p>
+<p class="option">④ NULL</p>
+<a class="pair" href="/c-exercises-answers/#q15-6">정답 보기</a></div>
+<div class="problem" id="q15-7"><h3>7. 실제 파일과 프로그램을 연결해 주는 통로로 사용되는 것은?</h3>
+<p class="option">① 스트림</p>
+<p class="option">② 파일 포인터</p>
+<p class="option">③ 구조체</p>
+<p class="option">④ 중첩 포인터</p>
+<a class="pair" href="/c-exercises-answers/#q15-7">정답 보기</a></div>
+<div class="problem" id="q15-8"><h3>8. fopen_s() 함수를 사용할 때 파일 열기의 성공과 실패를 판별하기 위한 반환값은?</h3>
+<p class="option">① -1</p>
+<p class="option">② 0</p>
+<p class="option">③ 1</p>
+<p class="option">④ NULL</p>
+<a class="pair" href="/c-exercises-answers/#q15-8">정답 보기</a></div>
+<div class="problem" id="q15-9"><h3>9. stm 스트림으로 a의 값을 출력하는 함수의 원형은?</h3>
+<p>① int fgetc(FILE, *stm)  ② int fgetc(int a, FILE, *stm)</p>
+<p>③ int fputc(FILE, *stm)  ④ int fputc(int a, FILE, *stm)</p>
+<a class="pair" href="/c-exercises-answers/#q15-9">정답 보기</a></div>
+<div class="problem" id="q15-10"><h3>10. 바이너리 파일에서 데이터를 읽어올 때 사용하는 함수는?</h3>
+<p class="option">① fread()</p>
+<p class="option">② fgets()</p>
+<p class="option">③ fseek()</p>
+<p class="option">④ fclose()</p>
+<a class="pair" href="/c-exercises-answers/#q15-10">정답 보기</a></div>
+<div class="problem" id="q15-11"><h3>11. fopen_s() 함수에서 사용하는 파일 모드를 빈칸에 적으시오.</h3>
+<p>① 파일을 처음부터 읽기 위해 open, 파일이 존재하지 않으면 오류 발생</p>
+<p>② 이미 존재하는 파일을 읽기와 쓰기로 open, 파일이 존재하지 않으면 오류 발생</p>
+<p>③ 파일을 새로 생성하여 처음부터 쓰기 위해 open, 이미 존재하는 파일 내용은 삭제</p>
+<p>④ 파일을 생성하여 읽기와 쓰기로 open, 이미 존재하는 파일 내용은 삭제</p>
+<p>⑤ 파일의 끝에 새로운 내용을 추가하기 위해 open, 파일이 없으면 새로 생성</p>
+<p>⑥ 파일의 끝에 새로운 내용을 추가하거나 읽기 위해 open, 파일이 없으면 새로 생성</p>
+<p>⑦ 파일을 바이너리 모드로 open  ⑧ 파일을 텍스트 모드로 open</p>
+<a class="pair" href="/c-exercises-answers/#q15-11">정답 보기</a></div>
+<div class="problem" id="q15-12"><h3>12. 소스 코드의 의미를 주석문으로 적으시오.</h3>
+<pre><code>FILE *fb;
+...
+fseek(fb, 0, SEEK_SET);   // [빈칸]
+fseek(fb, 13, SEEK_CUR);  // [빈칸]</code></pre>
+<a class="pair" href="/c-exercises-answers/#q15-12">정답 보기</a></div>
+<div class="problem" id="q15-13"><h3>13. 다음의 소스 코드에서 변수 d_size에 대입되는 값은?</h3>
+<p>① char test[8] = {&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, 0}; int d_size = sizeof(test);</p>
+<p>② char test[8] = {&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, 0}; int d_size = strlen(test);</p>
+<a class="pair" href="/c-exercises-answers/#q15-13">정답 보기</a></div>
+<div class="problem" id="q15-14"><h3>14. fseek() 함수에서 데이터를 읽는 기준 위치를 나타내는 그림이다. 빈칸을 채워 완성하시오.</h3>
+<pre><code> SEEK_SET                SEEK_CUR                  SEEK_END
+    |                       |                         |
+    v                       v                         v
+ +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+EOF+
+    `-----&gt; [ blank A ]                  [ blank B ] &lt;---&#x27;</code></pre>
+<a class="pair" href="/c-exercises-answers/#q15-14">정답 보기</a></div>
+<div class="problem" id="q15-15"><h3>15. fwrite() 함수 안에 선언한 각각의 인수가 의미하는 것을 적으시오.</h3>
+<pre><code>int su_list = {1, 2, 3};
+FILE *fb;
+...
+fwrite(su_list, sizeof(int), 3, fb);</code></pre>
+<p>① su_list  ② sizeof(int)  ③ 3  ④ fb</p>
+<a class="pair" href="/c-exercises-answers/#q15-15">정답 보기</a></div>
+</section>
+<section data-chapter="16"><h2 id="ch16">16장 · 동적 메모리와 연결 리스트</h2>
+<div class="problem" id="q16-1"><h3>1. 프로그램 실행 도중에 메모리가 필요하면 메모리를 사용한 후 끝나면 반환하는 방식은?</h3>
+<p class="option">① 정적 메모리 할당</p>
+<p class="option">② 동적 메모리 할당</p>
+<p class="option">③ 포인터 배열</p>
+<p class="option">④ 중첩 포인터</p>
+<a class="pair" href="/c-exercises-answers/#q16-1">정답 보기</a></div>
+<div class="problem" id="q16-2"><h3>2. 할당된 동적 메모리를 반환할 때 사용하는 함수는?</h3>
+<p class="option">① fread()</p>
+<p class="option">② fgets()</p>
+<p class="option">③ fseek()</p>
+<p class="option">④ free()</p>
+<a class="pair" href="/c-exercises-answers/#q16-2">정답 보기</a></div>
+<div class="problem" id="q16-3"><h3>3. 동적 메모리 할당은 프로그램에서 필요할 때마다 어디에 요청하여 메모리 공간을 확보하는가?</h3>
+<p class="option">① 컴파일러</p>
+<p class="option">② 프로그래머</p>
+<p class="option">③ 운영체제</p>
+<p class="option">④ 버퍼</p>
+<a class="pair" href="/c-exercises-answers/#q16-3">정답 보기</a></div>
+<div class="problem" id="q16-4"><h3>4. 정수 10개를 저장할 수 있는 동적 메모리 할당을 요청하는 소스 코드는?</h3>
+<p class="option">① int score = (int)malloc(10 * sizeof(int))</p>
+<p class="option">② int score = (int *)malloc(10 * sizeof(int))</p>
+<p class="option">③ int *score = (int)malloc(10 * sizeof(int))</p>
+<p class="option">④ int *score = (int *)malloc(10 * sizeof(int))</p>
+<a class="pair" href="/c-exercises-answers/#q16-4">정답 보기</a></div>
+<div class="problem" id="q16-5"><h3>5. 실행 시간을 조금이라도 단축시켜 효율성을 높이기 위해 메모리를 초기화하지 않는 함수는?</h3>
+<p class="option">① fread()</p>
+<p class="option">② malloc()</p>
+<p class="option">③ fseek()</p>
+<p class="option">④ molloc()</p>
+<a class="pair" href="/c-exercises-answers/#q16-5">정답 보기</a></div>
+<div class="problem" id="q16-6"><h3>6. 다음과 같이 소스 코드를 선언할 경우 확보되는 동적 메모리의 크기는?</h3>
+<pre><code>int *score;
+score = (int *)malloc(10 * sizeof(int));</code></pre>
+<p class="option">① 4바이트</p>
+<p class="option">② 10바이트</p>
+<p class="option">③ 20바이트</p>
+<p class="option">④ 40바이트</p>
+<a class="pair" href="/c-exercises-answers/#q16-6">정답 보기</a></div>
+<div class="problem" id="q16-7"><h3>7. 동적 메모리를 모두 0으로 초기화할 때 사용하는 함수는?</h3>
+<p class="option">① realloc()</p>
+<p class="option">② calloc()</p>
+<p class="option">③ fseek()</p>
+<p class="option">④ malloc()</p>
+<a class="pair" href="/c-exercises-answers/#q16-7">정답 보기</a></div>
+<div class="problem" id="q16-8"><h3>8. 다음과 같이 할당된 메모리 블록의 크기를 8바이트 단위로 변경하려면?</h3>
+<pre><code>int *p;
+p = (int *)malloc(sizeof(int) * 5);</code></pre>
+<p class="option">① p = (int *)malloc(p, sizeof(int)*8)</p>
+<p class="option">② p = (int *)malloc(sizeof(int)*8)</p>
+<p class="option">③ p = (int *)realloc(p, sizeof(int)*8)</p>
+<p class="option">④ p = (int *)calloc(p, sizeof(int)*8)</p>
+<a class="pair" href="/c-exercises-answers/#q16-8">정답 보기</a></div>
+<div class="problem" id="q16-9"><h3>9. 각 데이터를 포인터로 연결하여 관리하는 자료구조는?</h3>
+<p class="option">① 배열</p>
+<p class="option">② 포인터</p>
+<p class="option">③ 구조체</p>
+<p class="option">④ 연결 리스트</p>
+<a class="pair" href="/c-exercises-answers/#q16-9">정답 보기</a></div>
+<div class="problem" id="q16-10"><h3>10. 연결 리스트에서 사용하는 노드의 앞과 뒤에 존재하는 구성 요소는?</h3>
+<p class="option">① 데이터 영역과 배열 영역</p>
+<p class="option">② 데이터 영역과 포인터 영역</p>
+<p class="option">③ 포인터 영역과 배열 영역</p>
+<p class="option">④ 포인터 영역과 데이터 영역</p>
+<a class="pair" href="/c-exercises-answers/#q16-10">정답 보기</a></div>
+<div class="problem" id="q16-11"><h3>11. 구성 멤버 중에서 동일한 타입의 구조체를 가리키는 포인터가 존재하는 구조체는?</h3>
+<p class="option">① 중첩 구조체</p>
+<p class="option">② 할당 구조체</p>
+<p class="option">③ 포인터 구조체</p>
+<p class="option">④ 자기 참조 구조체</p>
+<a class="pair" href="/c-exercises-answers/#q16-11">정답 보기</a></div>
+<div class="problem" id="q16-12"><h3>12. 다음과 같이 포인터를 선언했을 때 malloc() 함수를 사용하여 노드를 동적으로 생성하기 위한 소스 코드는?</h3>
+<pre><code>NODE *p_head = NULL;</code></pre>
+<p class="option">① p_head = (int *)malloc(sizeof(int))</p>
+<p class="option">② p_head = (NODE)malloc(sizeof(NODE))</p>
+<p class="option">③ p_head = (NODE *)malloc(sizeof(NODE))</p>
+<p class="option">④ p_head = (NODE *)calloc(sizeof(NODE))</p>
+<a class="pair" href="/c-exercises-answers/#q16-12">정답 보기</a></div>
+<div class="problem" id="q16-13"><h3>13. 연결 리스트를 더 이상 방문하지 않겠다는 의미를 나타내는 노드의 링크 필드값은?</h3>
+<p class="option">① -1</p>
+<p class="option">② 0</p>
+<p class="option">③ 1</p>
+<p class="option">④ NULL</p>
+<a class="pair" href="/c-exercises-answers/#q16-13">정답 보기</a></div>
+<div class="problem" id="q16-14"><h3>14. 동적 메모리를 할당받아 사용한 후 반환하지 않아 메모리가 낭비되는 경우를 뜻하는 것은?</h3>
+<p class="option">① 메모리 누수 현상</p>
+<p class="option">② 메모리 알림 현상</p>
+<p class="option">③ 메모리 초기화 현상</p>
+<p class="option">④ 메모리 효율화 현상</p>
+<a class="pair" href="/c-exercises-answers/#q16-14">정답 보기</a></div>
+<div class="problem" id="q16-15"><h3>15. 다음 소스 코드가 의미하는 것을 주석문으로 적으시오.</h3>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;                         // [빈칸]
+...
+int *score;                                 // [빈칸]
+score = (int *)malloc(10 * sizeof(int));    // [빈칸]</code></pre>
+<a class="pair" href="/c-exercises-answers/#q16-15">정답 보기</a></div>
+<div class="problem" id="q16-16"><h3>16. 다음 소스 코드의 의미를 주석문으로 적으시오.</h3>
+<p>①</p>
+<pre><code>int *p;
+p = (int *)malloc(sizeof(int) * 5);       // [빈칸]
+p = (int *)realloc(p, sizeof(int) * 8);  // [빈칸]</code></pre>
+<p>②</p>
+<pre><code>struct NODE {              // [빈칸]
+    int data;              // [빈칸]
+    struct NODE *link;     // [빈칸]
+};</code></pre>
+<p>③</p>
+<pre><code>typedef struct SD {        // [빈칸]
+    int data;              // [빈칸]
+    struct SD *step;       // [빈칸]
+};;</code></pre>
+<a class="pair" href="/c-exercises-answers/#q16-16">정답 보기</a></div>
+</section>
+<section data-chapter="17"><h2 id="ch17">17장 · 선행 처리기와 다중 소스 파일</h2>
+<div class="problem" id="q17-1"><h3>1. 컴파일러가 소스 프로그램을 기계어 코드로 번역하기 전에 수행하는 일련의 작업은?</h3>
+<p class="option">① 컴파일</p>
+<p class="option">② 링크</p>
+<p class="option">③ 선행처리기</p>
+<p class="option">④ 디버깅</p>
+<a class="pair" href="/c-exercises-answers/#q17-1">정답 보기</a></div>
+<div class="problem" id="q17-2"><h3>2. 선행처리기는 지정된 명령어를 해석하여 변환한 결과를 어디에 추가하는가?</h3>
+<p class="option">① 레지스터</p>
+<p class="option">② 소스 프로그램</p>
+<p class="option">③ 버퍼</p>
+<p class="option">④ 스트림</p>
+<a class="pair" href="/c-exercises-answers/#q17-2">정답 보기</a></div>
+<div class="problem" id="q17-3"><h3>3. 소스 프로그램에 여러 가지 명령을 수행하는 선행처리는 어떤 작업을 하기 전에 이루어지는가?</h3>
+<p class="option">① 컴파일</p>
+<p class="option">② 분석</p>
+<p class="option">③ 순서도 작성</p>
+<p class="option">④ 디버깅</p>
+<a class="pair" href="/c-exercises-answers/#q17-3">정답 보기</a></div>
+<div class="problem" id="q17-4"><h3>4. 선행처리기의 특징을 잘못 설명한 것은?</h3>
+<p class="option">① #으로 시작</p>
+<p class="option">② 선행처리기 문장 끝에는 세미콜론(;) 사용</p>
+<p class="option">③ C 언어 문법의 영향을 받지 않음</p>
+<p class="option">④ C 언어 키워드의 영향을 받지 않음</p>
+<a class="pair" href="/c-exercises-answers/#q17-4">정답 보기</a></div>
+<div class="problem" id="q17-5"><h3>5. 헤더 파일 안에 정의되어 있지 않은 것은?</h3>
+<p class="option">① 매크로</p>
+<p class="option">② 지역 변수</p>
+<p class="option">③ 상수</p>
+<p class="option">④ 라이브러리 함수의 원형</p>
+<a class="pair" href="/c-exercises-answers/#q17-5">정답 보기</a></div>
+<div class="problem" id="q17-6"><h3>6. 키보드나 마우스 조작 등의 단순 반복 기능을 한 번의 동작으로 자동 실행되도록 수행하는 기능은?</h3>
+<p class="option">① 함수</p>
+<p class="option">② 구조체</p>
+<p class="option">③ 배열</p>
+<p class="option">④ 매크로</p>
+<a class="pair" href="/c-exercises-answers/#q17-6">정답 보기</a></div>
+<div class="problem" id="q17-7"><h3>7. 매크로 문자로 사용할 수 없는 것은?</h3>
+<p class="option">① 영문자</p>
+<p class="option">② 숫자</p>
+<p class="option">③ 콤마</p>
+<p class="option">④ _</p>
+<a class="pair" href="/c-exercises-answers/#q17-7">정답 보기</a></div>
+<div class="problem" id="q17-8"><h3>8. 매크로 상수로 정의한 키워드를 다른 키워드로 정의하여 매크로의 실제 값이 치환되도록 수행하는 과정을 나타내는 것은?</h3>
+<p class="option">① 매크로 선언</p>
+<p class="option">② 매크로 호출</p>
+<p class="option">③ 매크로 확장</p>
+<p class="option">④ 매크로 저장</p>
+<a class="pair" href="/c-exercises-answers/#q17-8">정답 보기</a></div>
+<div class="problem" id="q17-9"><h3>9. 이미 정의된 매크로를 취소할 때 사용하는 명령은?</h3>
+<p class="option">① #include</p>
+<p class="option">② #define</p>
+<p class="option">③ #inndef</p>
+<p class="option">④ #undef</p>
+<a class="pair" href="/c-exercises-answers/#q17-9">정답 보기</a></div>
+<div class="problem" id="q17-10"><h3>10. 조건 컴파일에서 사용하지 않는 선행처리기 명령어는?</h3>
+<p class="option">① #ifdef</p>
+<p class="option">② #define</p>
+<p class="option">③ #ifndef</p>
+<p class="option">④ #else</p>
+<a class="pair" href="/c-exercises-answers/#q17-10">정답 보기</a></div>
+<div class="problem" id="q17-11"><h3>11. 다음 빈칸에 들어갈 알맞은 말은?</h3>
+<p>#ifdef는 매크로가 정의된 경우를 (    )(으)로 판단하고, #ifndef는 매크로가 정의되지 않은 경우를 (    )(으)로 판단합니다.</p>
+<p class="option">① 참, 거짓</p>
+<p class="option">② 참, 참</p>
+<p class="option">③ 거짓, 참</p>
+<p class="option">④ 거짓, 거짓</p>
+<a class="pair" href="/c-exercises-answers/#q17-11">정답 보기</a></div>
+<div class="problem" id="q17-12"><h3>12. 하나의 프로젝트에 여러 개의 소스 파일을 생성할 경우 이렇게 생성된 소스 파일을 뜻하는 용어는?</h3>
+<p class="option">① 모듈</p>
+<p class="option">② 코드 블록</p>
+<p class="option">③ 구조체</p>
+<p class="option">④ 매크로</p>
+<a class="pair" href="/c-exercises-answers/#q17-12">정답 보기</a></div>
+<div class="problem" id="q17-13"><h3>13. 선행처리기의 특징을 서술하시오.</h3>
+<a class="pair" href="/c-exercises-answers/#q17-13">정답 보기</a></div>
+<div class="problem" id="q17-14"><h3>14. 매크로 이름을 정할 때 유의할 사항을 서술하시오.</h3>
+<a class="pair" href="/c-exercises-answers/#q17-14">정답 보기</a></div>
+<div class="problem" id="q17-15"><h3>15. 일반 함수와 매크로 함수의 차이점을 적으시오.</h3>
+<p>비교 항목: 실행 속도, 프로그램 크기 변화 / 비교 대상: 일반 함수, 매크로 함수</p>
+<a class="pair" href="/c-exercises-answers/#q17-15">정답 보기</a></div>
+</section>
+</div>

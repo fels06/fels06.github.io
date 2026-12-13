@@ -1,0 +1,38 @@
+.paper-search, .study-filter select {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: .8rem 1rem;
+    border-radius: 12px;
+    min-width: 0;
+    width: 100%;
+}
+.paper-search:focus, .study-filter select:focus { outline: 2px solid var(--accent-color); }
+.home-filter { margin-bottom: 1.5rem; }
+.home-filter [role=status], .c-study [role=status] { color: var(--text-secondary); font-size: .9rem; margin-top: .5rem; }
+.post-card[hidden], .c-study [hidden] { display: none; }
+.c-study { max-width: 62rem; margin: auto; font-size: 1rem; }
+.study-links, .study-filter { display: flex; gap: .65rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.study-filter .paper-search { flex: 2 1 17rem; }
+.study-filter select { flex: 1 1 14rem; }
+.c-study a::before, .c-study a::after { content: none; }
+.c-study a { text-decoration: none; font-size: .93rem; color: var(--accent-hover); }
+.study-links a { padding: .45rem .85rem; border: 1px solid var(--card-border); border-radius: 10px; }
+.study-links a[aria-current], .study-links a:hover { background: var(--tag-bg); color: var(--text-primary); }
+.c-study section h2 { font-size: clamp(1.45rem, 4vw, 2rem); margin: 2.2rem 0 .5rem; color: var(--accent-hover); }
+.c-study .problem { scroll-margin-top: 6rem; border-top: 1px solid var(--card-border); padding: 1.45rem 0; }
+.c-study .problem:target { border-color: var(--accent-color); }
+.c-study h3 { font-size: 1.13rem; margin: 0 0 .85rem; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+.c-study p { margin: .35rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.c-study pre { margin: 1rem 0; line-height: 1.65; white-space: pre; overflow-wrap: normal; }
+.c-study code { font: inherit; }
+.c-study .solution { color: #bd2436; }
+html[data-theme=dark] .c-study .solution { color: #ff939c; }
+.c-study .option.solution, .c-study .result { font-weight: 600; }
+.c-study .result { margin-top: 1rem; }
+.c-study .pair { display: inline-block; margin-top: .85rem; }
+.c-study .pair:hover { text-decoration: underline; }
+.c-study .table-scroll { overflow-x: auto; }
+.c-study table { white-space: nowrap; margin: 1rem 0; }

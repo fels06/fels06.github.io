@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=2">
+    {% if page.c_study or page.layout == 'home' %}
+    <link rel="stylesheet" href="{{ '/assets/css/search.css' | relative_url }}">
+    <script defer src="{{ '/assets/search.js' | relative_url }}"></script>
+    {% endif %}
     <script>
         // 깜빡임 방지를 위해 head에서 테마 설정
         const savedTheme = localStorage.getItem('theme');
@@ -33,7 +37,7 @@
             '.tt_article_useless_p_margin, .article_view, .entry-content, .post-content'
           );
 
-          if (article) {
+          if (article && !article.querySelector('.c-study')) {
             /**
              * 수식 내부 HTML을 깨끗한 LaTeX 문자열로 복원합니다.
              * 티스토리 에디터가 망가뜨리는 패턴을 순서대로 처리합니다.
