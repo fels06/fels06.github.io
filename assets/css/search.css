@@ -36,3 +36,36 @@ html[data-theme=dark] .c-study .solution { color: #ff939c; }
 .c-study .pair:hover { text-decoration: underline; }
 .c-study .table-scroll { overflow-x: auto; }
 .c-study table { white-space: nowrap; margin: 1rem 0; }
+
+.c-answers section h2 { color: var(--text-primary); }
+.c-answers .chapter-number { color: #195bcc; }
+html[data-theme=dark] .c-answers .chapter-number { color: #80baff; }
+.c-answers .c-source {
+    --keyword: #8231ad;
+    --type: #005fb8;
+    --function: #825000;
+    --string: #a12d18;
+    --number: #00765b;
+    --comment: #477044;
+    --escape: #a11b69;
+    color: var(--text-primary);
+    font-family: Consolas, 'D2Coding', monospace;
+}
+html[data-theme=dark] .c-answers .c-source {
+    --keyword: #d8a0ed;
+    --type: #78bfff;
+    --function: #e4d99b;
+    --string: #f2ab8d;
+    --number: #86dfc2;
+    --comment: #92bc78;
+    --escape: #ffa2cf;
+    background: #171b22;
+}
+.c-source :is(.kw, .directive) { color: var(--keyword); }
+.c-source .type { color: var(--type); }
+.c-source .fn { color: var(--function); }
+.c-source .str { color: var(--string); }
+.c-source .num { color: var(--number); }
+.c-source .comment { color: var(--comment); font-style: italic; }
+.c-source .escape { color: var(--escape); }
+.c-source .op { color: var(--keyword); }
