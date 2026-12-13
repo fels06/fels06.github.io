@@ -55,7 +55,10 @@ c_study: true
 <p>Q. 프로그램 종료</p>
 <p>선택 : Q</p>
 <p>프로그램을 종료합니다.</p>
-<pre class="c-source"><code><span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="directive">#ifdef</span> _MSC_VER</span>
+<span class="source-line"><span class="directive">#define</span> _CRT_SECURE_NO_WARNINGS</span>
+<span class="source-line"><span class="directive">#endif</span></span>
+<span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">void</span> <span class="fn">inch_to_cm</span><span class="br0">(</span><span class="type">char</span> choice, <span class="type">float</span> inch<span class="br0">)</span>;</span>
 <span class="source-line"><span class="type">void</span> <span class="fn">pyeong_to_sqm</span><span class="br0">(</span><span class="type">char</span> choice, <span class="type">float</span> pyeong<span class="br0">)</span>;</span>
@@ -154,7 +157,10 @@ c_study: true
 <p>프로그램을 다시 실행하겠습니까? (Y/N) : k</p>
 <p>k는(은) 허용되지 않는 알파벳입니다.</p>
 <p>알파벳을 다시 입력하세요.</p>
-<pre class="c-source"><code><span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="directive">#ifdef</span> _MSC_VER</span>
+<span class="source-line"><span class="directive">#define</span> _CRT_SECURE_NO_WARNINGS</span>
+<span class="source-line"><span class="directive">#endif</span></span>
+<span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">void</span> <span class="fn">hanoi</span><span class="br0">(</span><span class="type">int</span> n, <span class="type">char</span> a, <span class="type">char</span> b, <span class="type">char</span> c<span class="br0">)</span>;</span>
 <span class="source-line"></span>
@@ -182,6 +188,7 @@ c_study: true
 <span class="source-line"><span class="guides">            </span><span class="kw">case</span> <span class="str">'</span><span class="str">n</span><span class="str">'</span>:</span>
 <span class="source-line"><span class="guides">                </span><span class="kw">return</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="guides">            </span><span class="kw">default</span><span class="op">:</span></span>
+<span class="source-line"><span class="guides">                </span><span class="fn">printf</span><span class="br0">(</span><span class="str">"%c는(은) 허용되지 않는 알파벳입니다.<span class="escape">\n</span>"</span>, c<span class="br0">)</span>;</span>
 <span class="source-line"><span class="guides">                </span><span class="fn">puts</span><span class="br0">(</span><span class="str">"</span><span class="str">알파벳을 다시 입력하세요.</span><span class="str">"</span><span class="br0">)</span>;</span>
 <span class="source-line"><span class="guides">                </span><span class="kw">goto</span> again;</span>
 <span class="source-line"><span class="guides">        </span><span class="br2">}</span></span>
@@ -216,7 +223,10 @@ c_study: true
 <p>1회 실행: 현금 500000 / 입금 500000 / 잔액 500000</p>
 <p>2회 실행: 현금 -25000 / 출금 25000 / 잔액 475000</p>
 <p>총 2회 실행 후 프로그램 종료</p>
-<pre class="c-source"><code><span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="directive">#ifdef</span> _MSC_VER</span>
+<span class="source-line"><span class="directive">#define</span> _CRT_SECURE_NO_WARNINGS</span>
+<span class="source-line"><span class="directive">#endif</span></span>
+<span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">void</span> <span class="fn">account</span><span class="br0">(</span><span class="type">int</span> amount<span class="br0">)</span>;</span>
 <span class="source-line"></span>
@@ -250,11 +260,11 @@ c_study: true
 <span class="source-line"></span>
 <span class="source-line"><span class="type">void</span> <span class="fn">account</span><span class="br0">(</span><span class="type">int</span> amount<span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
-<span class="source-line"><span class="guides">    </span><span class="kw">static</span> <span class="type">int</span> balance <span class="op">=</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="type">static</span> <span class="type">long</span> <span class="type">long</span> balance <span class="op">=</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="guides">    </span>balance <span class="op">+</span><span class="op">=</span> amount;</span>
 <span class="source-line"><span class="guides">    </span><span class="fn">puts</span><span class="br1">(</span><span class="str">"</span><span class="str">입금        출금        잔액</span><span class="str">"</span><span class="br1">)</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"</span><span class="str">%d        %d        %d</span><span class="escape">\n</span><span class="str">"</span>, amount <span class="op">&gt;</span> <span class="num">0</span> <span class="op">?</span> amount <span class="op">:</span> <span class="num">0</span>,</span>
-<span class="source-line"><span class="guides">        </span>   amount <span class="op">&lt;</span> <span class="num">0</span> <span class="op">?</span> <span class="op">-</span>amount <span class="op">:</span> <span class="num">0</span>, balance<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"%d        %lld        %lld<span class="escape">\n</span>"</span>, amount <span class="op">&gt;</span> <span class="num">0</span> <span class="op">?</span> amount : <span class="num">0</span>,</span>
+<span class="source-line"><span class="guides">           </span>amount <span class="op">&lt;</span> <span class="num">0</span> <span class="op">?</span> <span class="op">-</span><span class="br2">(</span><span class="type">long</span> <span class="type">long</span><span class="br2">)</span>amount : <span class="num">0</span>, balance<span class="br1">)</span>;</span>
 <span class="source-line"><span class="br0">}</span></span></code></pre>
 <a class="pair" href="/c-programs/#q9-1">문제로 돌아가기</a></div>
 <div class="problem" id="q9-2"><h3>2. 다음 내용에 맞는 프로그램을 작성하시오.</h3>
@@ -324,7 +334,7 @@ c_study: true
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
 <span class="source-line"><span class="guides">    </span><span class="fn">title</span><span class="br1">(</span><span class="br1">)</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"</span><span class="str">%d</span><span class="escape">\n</span><span class="str">"</span>, <span class="fn">add</span><span class="br2">(</span>a, b<span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"연산 결과 : %d<span class="escape">\n</span>"</span>, <span class="fn">add</span><span class="br2">(</span>a, b<span class="br2">)</span><span class="br1">)</span>;</span>
 <span class="source-line"></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="br0">}</span></span>
@@ -359,7 +369,7 @@ c_study: true
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
 <span class="source-line"><span class="guides">    </span><span class="type">double</span> list<span class="br1">[</span>N<span class="br1">]</span> <span class="op">=</span> <span class="br1">{</span><span class="num">12.3</span>, <span class="num">35.8</span>, <span class="num">57.29</span>, <span class="num">96.53</span>, <span class="num">28.37</span><span class="br1">}</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"</span><span class="str">%.2f</span><span class="escape">\n</span><span class="str">"</span>, <span class="fn">sum</span><span class="br2">(</span>list<span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"배열 요소의 합계 : %.2f<span class="escape">\n</span>"</span>, <span class="fn">sum</span><span class="br2">(</span>list<span class="br2">)</span><span class="br1">)</span>;</span>
 <span class="source-line"></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="br0">}</span></span>
@@ -389,7 +399,10 @@ c_study: true
 int score[SR][SC];
 char det[DR][DC] = {&quot;국어 점수&quot;, &quot;영어 점수&quot;, &quot;수학 점수&quot;};</code></pre>
 <p>[출력 예시] 1번째 학생: 98, 98, 97 → 평균 97.67 / 2번째 학생: 86, 85, 79 → 평균 83.33</p>
-<pre class="c-source"><code><span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="directive">#ifdef</span> _MSC_VER</span>
+<span class="source-line"><span class="directive">#define</span> _CRT_SECURE_NO_WARNINGS</span>
+<span class="source-line"><span class="directive">#endif</span></span>
+<span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">define SR 2</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">define SC 3</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">define DR 3</span></span>
@@ -401,7 +414,8 @@ char det[DR][DC] = {&quot;국어 점수&quot;, &quot;영어 점수&quot;, &quot;
 <span class="source-line"><span class="guides">    </span><span class="type">char</span> det<span class="br1">[</span>DR<span class="br1">]</span><span class="br1">[</span>DC<span class="br1">]</span> <span class="op">=</span> <span class="br1">{</span><span class="str">"</span><span class="str">국어 점수</span><span class="str">"</span>, <span class="str">"</span><span class="str">영어 점수</span><span class="str">"</span>, <span class="str">"</span><span class="str">수학 점수</span><span class="str">"</span><span class="br1">}</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">for</span> <span class="br1">(</span><span class="type">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> SR; i<span class="op">+</span><span class="op">+</span><span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
-<span class="source-line"><span class="guides">        </span><span class="type">int</span> total <span class="op">=</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="type">long</span> <span class="type">long</span> total <span class="op">=</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="fn">printf</span><span class="br2">(</span><span class="str">"%d번째 학생<span class="escape">\n</span>"</span>, i <span class="op">+</span> <span class="num">1</span><span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">        </span><span class="kw">for</span> <span class="br2">(</span><span class="type">int</span> j <span class="op">=</span> <span class="num">0</span>; j <span class="op">&lt;</span> SC; j<span class="op">+</span><span class="op">+</span><span class="br2">)</span></span>
 <span class="source-line"><span class="guides">        </span><span class="br2">{</span></span>
 <span class="source-line"><span class="guides">            </span><span class="fn">printf</span><span class="br0">(</span><span class="str">"</span><span class="str">%s: </span><span class="str">"</span>, det<span class="br1">[</span>j<span class="br1">]</span><span class="br0">)</span>;</span>
@@ -459,7 +473,10 @@ char det[DR][DC] = {&quot;국어 점수&quot;, &quot;영어 점수&quot;, &quot;
 #define C 5
 int list[P][R][C];</code></pre>
 <p>[출력 예시] 두 면 각각 3행 5열의 난수를 출력하고 다시 시작 여부를 입력받는다.</p>
-<pre class="c-source"><code><span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="directive">#ifdef</span> _MSC_VER</span>
+<span class="source-line"><span class="directive">#define</span> _CRT_SECURE_NO_WARNINGS</span>
+<span class="source-line"><span class="directive">#endif</span></span>
+<span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdlib.h&gt;</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;time.h&gt;</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">define P 2</span></span>
@@ -487,6 +504,7 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">            </span><span class="br0">}</span></span>
 <span class="source-line"><span class="guides">        </span><span class="br2">}</span></span>
 <span class="source-line"><span class="guides">    </span>again:</span>
+<span class="source-line"><span class="guides">        </span><span class="fn">printf</span><span class="br2">(</span><span class="str">"다시 시작하시겠습니까? (Y/N): "</span><span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">        </span><span class="kw">if</span> <span class="br2">(</span><span class="fn">scanf</span><span class="br0">(</span><span class="str">"</span><span class="str"> %c</span><span class="str">"</span>, <span class="op">&amp;</span>ch<span class="br0">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">1</span><span class="br2">)</span></span>
 <span class="source-line"><span class="guides">        </span><span class="br2">{</span></span>
 <span class="source-line"><span class="guides">            </span><span class="kw">return</span> <span class="num">0</span>;</span>
@@ -509,7 +527,10 @@ int list[P][R][C];</code></pre>
 <p>• 하트 비중: 난수 0~99를 생성하여 20% 비중으로 하트 설정</p>
 <p>• 기타 사항은 출력 예시 참조</p>
 <p>[출력 예시] 1을 선택하면 10행 13열의 *와 ♥를 출력하고, 2를 선택하면 종료한다.</p>
-<pre class="c-source"><code><span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="directive">#ifdef</span> _MSC_VER</span>
+<span class="source-line"><span class="directive">#define</span> _CRT_SECURE_NO_WARNINGS</span>
+<span class="source-line"><span class="directive">#endif</span></span>
+<span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdlib.h&gt;</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;time.h&gt;</span></span>
 <span class="source-line"></span>
@@ -519,6 +540,7 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
 <span class="source-line"><span class="guides">    </span><span class="type">int</span> n;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">srand</span><span class="br1">(</span><span class="br2">(</span><span class="type">unsigned</span><span class="br2">)</span><span class="fn">time</span><span class="br2">(</span><span class="num">NULL</span><span class="br2">)</span><span class="br1">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">for</span> <span class="br1">(</span>;;<span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
 <span class="source-line"><span class="guides">        </span><span class="fn">menu</span><span class="br2">(</span><span class="br2">)</span>;</span>
@@ -541,13 +563,12 @@ int list[P][R][C];</code></pre>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">void</span> <span class="fn">menu</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
-<span class="source-line"><span class="guides">    </span><span class="fn">puts</span><span class="br1">(</span><span class="str">"</span><span class="str">1. 실행</span><span class="escape">\n</span><span class="str">2. 종료</span><span class="str">"</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">puts</span><span class="br1">(</span><span class="str">"1. 프로그램 실행<span class="escape">\n</span>2. 프로그램 종료"</span><span class="br1">)</span>;</span>
 <span class="source-line"><span class="br0">}</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">void</span> <span class="fn">hearts</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
 <span class="source-line"><span class="guides">    </span><span class="type">int</span> a<span class="br1">[</span><span class="num">10</span><span class="br1">]</span><span class="br1">[</span><span class="num">13</span><span class="br1">]</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="fn">srand</span><span class="br1">(</span><span class="br2">(</span><span class="type">unsigned</span><span class="br2">)</span><span class="fn">time</span><span class="br2">(</span><span class="num">NULL</span><span class="br2">)</span><span class="br1">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">for</span> <span class="br1">(</span><span class="type">int</span> r <span class="op">=</span> <span class="num">0</span>; r <span class="op">&lt;</span> <span class="num">10</span>; r<span class="op">+</span><span class="op">+</span><span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
 <span class="source-line"><span class="guides">        </span><span class="kw">for</span> <span class="br2">(</span><span class="type">int</span> c <span class="op">=</span> <span class="num">0</span>; c <span class="op">&lt;</span> <span class="num">13</span>; c<span class="op">+</span><span class="op">+</span><span class="br2">)</span></span>
@@ -576,7 +597,8 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
 <span class="source-line"><span class="guides">    </span><span class="type">int</span> a <span class="op">=</span> <span class="num">10</span>, b <span class="op">=</span> <span class="num">20</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"</span><span class="str">a * b = %d</span><span class="escape">\n</span><span class="str">"</span>, <span class="fn">Gob</span><span class="br2">(</span><span class="op">&amp;</span>a, <span class="op">&amp;</span>b<span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"주어진 값: a = %d, b = %d<span class="escape">\n</span>"</span>, a, b<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"반환된 값: a * b = %d<span class="escape">\n</span>"</span>, <span class="fn">Gob</span><span class="br2">(</span><span class="op">&amp;</span>a, <span class="op">&amp;</span>b<span class="br2">)</span><span class="br1">)</span>;</span>
 <span class="source-line"></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="br0">}</span></span>
@@ -622,7 +644,10 @@ int list[P][R][C];</code></pre>
 <p>• 기존 데이터를 대상으로 *(포인터 변수)++ 증감 연산 후 주소값과 데이터값을 각각 출력</p>
 <p>• 기타 사항은 출력 예시 참조</p>
 <p>[출력 예시] 실수 12.345 입력, 포인터 주소 5240960과 데이터 12.345000, 연산 후 주소 5240964와 데이터 12.345000 출력.</p>
-<pre class="c-source"><code><span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="directive">#ifdef</span> _MSC_VER</span>
+<span class="source-line"><span class="directive">#define</span> _CRT_SECURE_NO_WARNINGS</span>
+<span class="source-line"><span class="directive">#endif</span></span>
+<span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
@@ -676,7 +701,10 @@ int list[P][R][C];</code></pre>
 <p>• 숫자 4를 입력하면 프로그램 종료</p>
 <p>• 기타 사항은 출력 예시 참조</p>
 <p>[출력 예시] 1. Apple / 2. Tomato / 3. Pineapple / 4. Exit. 3을 선택하면 Pineapple을 출력한다.</p>
-<pre class="c-source"><code><span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="directive">#ifdef</span> _MSC_VER</span>
+<span class="source-line"><span class="directive">#define</span> _CRT_SECURE_NO_WARNINGS</span>
+<span class="source-line"><span class="directive">#endif</span></span>
+<span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
@@ -773,16 +801,20 @@ int list[P][R][C];</code></pre>
 <p>• 반복 여부는 알파벳 대소문자 구분 없이 Y는 재실행, N은 종료, 그 외는 goto 문으로 강제 분기</p>
 <p>• 기타 사항은 출력 예시 참조</p>
 <p>[출력 예시] 123a456 입력 → 정수형 123 / a123456 입력 → 정수형 0</p>
-<pre class="c-source"><code><span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="directive">#</span><span class="directive">ifdef _MSC_VER</span></span>
+<span class="source-line"><span class="directive">#define</span> _CRT_SECURE_NO_WARNINGS</span>
+<span class="source-line"><span class="directive">#</span><span class="directive">endif</span></span>
+<span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdlib.h&gt;</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;string.h&gt;</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">ifdef _MSC_VER</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;conio.h&gt;</span></span>
+<span class="source-line"><span class="directive">#include</span> <span class="str">&lt;io.h&gt;</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">endif</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
-<span class="source-line"><span class="guides">    </span><span class="type">char</span> text<span class="br1">[</span><span class="num">31</span><span class="br1">]</span>, c;</span>
+<span class="source-line"><span class="guides">    </span><span class="type">char</span> text<span class="br1">[</span><span class="num">32</span><span class="br1">]</span>, c;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">do</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">ifdef _MSC_VER</span></span>
@@ -797,22 +829,32 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">        </span><span class="br2">}</span></span>
 <span class="source-line"><span class="guides">        </span>text<span class="br2">[</span><span class="fn">strcspn</span><span class="br0">(</span>text, <span class="str">"</span><span class="escape">\n</span><span class="str">"</span><span class="br0">)</span><span class="br2">]</span> <span class="op">=</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="directive">#</span><span class="directive">endif</span></span>
+<span class="source-line"><span class="guides">        </span><span class="kw">if</span> <span class="br2">(</span><span class="fn">strlen</span><span class="br0">(</span>text<span class="br0">)</span> <span class="op">&gt;</span> <span class="num">30</span><span class="br2">)</span></span>
+<span class="source-line"><span class="guides">        </span><span class="br2">{</span></span>
+<span class="source-line"><span class="guides">            </span><span class="fn">puts</span><span class="br0">(</span><span class="str">"30바이트 이내로 입력하세요."</span><span class="br0">)</span>;</span>
+<span class="source-line"><span class="guides">            </span><span class="kw">return</span> <span class="num">1</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="br2">}</span></span>
 <span class="source-line"><span class="guides">        </span><span class="fn">printf</span><span class="br2">(</span><span class="str">"</span><span class="str">%d</span><span class="escape">\n</span><span class="str">"</span>, <span class="fn">atoi</span><span class="br0">(</span>text<span class="br0">)</span><span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">    </span>again:</span>
 <span class="source-line"><span class="guides">        </span><span class="fn">printf</span><span class="br2">(</span><span class="str">"</span><span class="str">계속? (Y/N): </span><span class="str">"</span><span class="br2">)</span>;</span>
 <span class="source-line"><span class="directive">#</span><span class="directive">ifdef _MSC_VER</span></span>
-<span class="source-line"><span class="guides">        </span>c <span class="op">=</span> <span class="br2">(</span><span class="type">char</span><span class="br2">)</span><span class="fn">_getche</span><span class="br2">(</span><span class="br2">)</span>;</span>
-<span class="source-line"><span class="guides">        </span><span class="fn">putchar</span><span class="br2">(</span><span class="str">'</span><span class="str">\n</span><span class="str">'</span><span class="br2">)</span>;</span>
-<span class="source-line"><span class="directive">#</span><span class="directive">else</span></span>
-<span class="source-line"><span class="guides">        </span><span class="kw">if</span> <span class="br2">(</span><span class="fn">scanf</span><span class="br0">(</span><span class="str">"</span><span class="str"> %c</span><span class="str">"</span>, <span class="op">&amp;</span>c<span class="br0">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">1</span><span class="br2">)</span></span>
+<span class="source-line"><span class="guides">        </span><span class="kw">if</span> <span class="br2">(</span><span class="fn">_isatty</span><span class="br0">(</span><span class="fn">_fileno</span><span class="br1">(</span>stdin<span class="br1">)</span><span class="br0">)</span><span class="br2">)</span></span>
 <span class="source-line"><span class="guides">        </span><span class="br2">{</span></span>
-<span class="source-line"><span class="guides">            </span><span class="kw">return</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">            </span>c <span class="op">=</span> <span class="br0">(</span><span class="type">char</span><span class="br0">)</span><span class="fn">_getche</span><span class="br0">(</span><span class="br0">)</span>;</span>
+<span class="source-line"><span class="guides">            </span><span class="fn">putchar</span><span class="br0">(</span><span class="str">'<span class="escape">\n</span>'</span><span class="br0">)</span>;</span>
 <span class="source-line"><span class="guides">        </span><span class="br2">}</span></span>
-<span class="source-line"><span class="guides">        </span><span class="type">int</span> k;</span>
-<span class="source-line"><span class="guides">        </span><span class="kw">while</span> <span class="br2">(</span><span class="br0">(</span>k <span class="op">=</span> <span class="fn">getchar</span><span class="br1">(</span><span class="br1">)</span><span class="br0">)</span> <span class="op">!</span><span class="op">=</span> <span class="str">'</span><span class="str">\n</span><span class="str">'</span> <span class="op">&amp;</span><span class="op">&amp;</span> k <span class="op">!</span><span class="op">=</span> <span class="num">EOF</span><span class="br2">)</span></span>
-<span class="source-line"><span class="guides">        </span><span class="br2">{</span></span>
-<span class="source-line"><span class="guides">        </span><span class="br2">}</span></span>
+<span class="source-line"><span class="guides">        </span><span class="kw">else</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">endif</span></span>
+<span class="source-line"><span class="guides">        </span><span class="br2">{</span></span>
+<span class="source-line"><span class="guides">            </span><span class="type">int</span> k;</span>
+<span class="source-line"><span class="guides">            </span><span class="kw">if</span> <span class="br0">(</span><span class="fn">scanf</span><span class="br1">(</span><span class="str">" %c"</span>, <span class="op">&amp;</span>c<span class="br1">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">1</span><span class="br0">)</span></span>
+<span class="source-line"><span class="guides">            </span><span class="br0">{</span></span>
+<span class="source-line"><span class="guides">                </span><span class="kw">return</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">            </span><span class="br0">}</span></span>
+<span class="source-line"><span class="guides">            </span><span class="kw">while</span> <span class="br0">(</span><span class="br1">(</span>k <span class="op">=</span> <span class="fn">getchar</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span> <span class="op">!</span><span class="op">=</span> <span class="str">'<span class="escape">\n</span>'</span> <span class="op">&amp;</span><span class="op">&amp;</span> k <span class="op">!</span><span class="op">=</span> EOF<span class="br0">)</span></span>
+<span class="source-line"><span class="guides">            </span><span class="br0">{</span></span>
+<span class="source-line"><span class="guides">            </span><span class="br0">}</span></span>
+<span class="source-line"><span class="guides">        </span><span class="br2">}</span></span>
 <span class="source-line"><span class="guides">        </span><span class="kw">if</span> <span class="br2">(</span>c <span class="op">!</span><span class="op">=</span> <span class="str">'</span><span class="str">Y</span><span class="str">'</span> <span class="op">&amp;</span><span class="op">&amp;</span> c <span class="op">!</span><span class="op">=</span> <span class="str">'</span><span class="str">y</span><span class="str">'</span> <span class="op">&amp;</span><span class="op">&amp;</span> c <span class="op">!</span><span class="op">=</span> <span class="str">'</span><span class="str">N</span><span class="str">'</span> <span class="op">&amp;</span><span class="op">&amp;</span> c <span class="op">!</span><span class="op">=</span> <span class="str">'</span><span class="str">n</span><span class="str">'</span><span class="br2">)</span></span>
 <span class="source-line"><span class="guides">        </span><span class="br2">{</span></span>
 <span class="source-line"><span class="guides">            </span><span class="kw">goto</span> again;</span>
@@ -894,12 +936,16 @@ int list[P][R][C];</code></pre>
 <p>• 각 품목별 금액은 입력받은 수량 * 단가로 산출</p>
 <p>• 기타 사항은 출력 예시 참조</p>
 <p>[출력 예시] 컴퓨터 8개 × 155 = 1240, 모니터 6개 × 89 = 534, 키보드 7개 × 23 = 161.</p>
-<pre class="c-source"><code><span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="directive">#ifdef</span> _MSC_VER</span>
+<span class="source-line"><span class="directive">#define</span> _CRT_SECURE_NO_WARNINGS</span>
+<span class="source-line"><span class="directive">#endif</span></span>
+<span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="kw">typedef</span> <span class="kw">struct</span></span>
 <span class="source-line"><span class="br0">{</span></span>
 <span class="source-line"><span class="guides">    </span><span class="type">char</span> name<span class="br1">[</span><span class="num">32</span><span class="br1">]</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="type">int</span> count, price, total;</span>
+<span class="source-line"><span class="guides">    </span><span class="type">int</span> count, price;</span>
+<span class="source-line"><span class="guides">    </span><span class="type">long</span> <span class="type">long</span> total;</span>
 <span class="source-line"><span class="br0">}</span> <span class="type">Item</span>;</span>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
@@ -911,11 +957,11 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">        </span><span class="br2">{</span></span>
 <span class="source-line"><span class="guides">            </span><span class="kw">return</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="guides">        </span><span class="br2">}</span></span>
-<span class="source-line"><span class="guides">        </span>a<span class="br2">[</span>i<span class="br2">]</span>.total <span class="op">=</span> a<span class="br2">[</span>i<span class="br2">]</span>.count <span class="op">*</span> a<span class="br2">[</span>i<span class="br2">]</span>.price;</span>
+<span class="source-line"><span class="guides">        </span>a<span class="br2">[</span>i<span class="br2">]</span>.total <span class="op">=</span> <span class="br2">(</span><span class="type">long</span> <span class="type">long</span><span class="br2">)</span>a<span class="br2">[</span>i<span class="br2">]</span>.count <span class="op">*</span> a<span class="br2">[</span>i<span class="br2">]</span>.price;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">for</span> <span class="br1">(</span><span class="type">int</span> i <span class="op">=</span> <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">3</span>; i<span class="op">+</span><span class="op">+</span><span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
-<span class="source-line"><span class="guides">        </span><span class="fn">printf</span><span class="br2">(</span><span class="str">"</span><span class="str">%s %d %d %d</span><span class="escape">\n</span><span class="str">"</span>, a<span class="br0">[</span>i<span class="br0">]</span>.name, a<span class="br0">[</span>i<span class="br0">]</span>.count, a<span class="br0">[</span>i<span class="br0">]</span>.price,</span>
+<span class="source-line"><span class="guides">        </span><span class="fn">printf</span><span class="br2">(</span><span class="str">"%s %d %d %lld<span class="escape">\n</span>"</span>, a<span class="br0">[</span>i<span class="br0">]</span>.name, a<span class="br0">[</span>i<span class="br0">]</span>.count, a<span class="br0">[</span>i<span class="br0">]</span>.price,</span>
 <span class="source-line"><span class="guides">            </span>   a<span class="br0">[</span>i<span class="br0">]</span>.total<span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"></span>
@@ -949,8 +995,8 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="br0">{</span></span>
 <span class="source-line"><span class="guides">    </span><span class="type">Date</span> d <span class="op">=</span> <span class="br1">{</span><span class="num">2002</span>, <span class="num">5</span>, <span class="num">5</span><span class="br1">}</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="type">Student</span> s <span class="op">=</span> <span class="br1">{</span><span class="num">20251234</span>, <span class="str">"</span><span class="str">홍길동</span><span class="str">"</span>, <span class="op">&amp;</span>d<span class="br1">}</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"</span><span class="str">%d %s</span><span class="escape">\n</span><span class="str">"</span>, s.id, s.name<span class="br1">)</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"</span><span class="str">%04d.%02d.%02d</span><span class="escape">\n</span><span class="str">"</span>, s.birth<span class="op">-</span><span class="op">&gt;</span>year, s.birth<span class="op">-</span><span class="op">&gt;</span>month, s.birth<span class="op">-</span><span class="op">&gt;</span>day<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"학번: %d<span class="escape">\n</span>성명: %s<span class="escape">\n</span>"</span>, s.id, s.name<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"생년월일: %04d. %02d. %02d.<span class="escape">\n</span>"</span>, s.birth<span class="op">-</span><span class="op">&gt;</span>year, s.birth<span class="op">-</span><span class="op">&gt;</span>month, s.birth<span class="op">-</span><span class="op">&gt;</span>day<span class="br1">)</span>;</span>
 <span class="source-line"></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="br0">}</span></span></code></pre>
@@ -1008,7 +1054,10 @@ int list[P][R][C];</code></pre>
 <p>• test05.txt 파일 전체 내용 출력</p>
 <p>• 기타 사항은 출력 예시 참조</p>
 <p>[출력 예시] test05.txt 내용: Welcome. Nice to meet you.</p>
-<pre class="c-source"><code><span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="directive">#ifdef</span> _MSC_VER</span>
+<span class="source-line"><span class="directive">#define</span> _CRT_SECURE_NO_WARNINGS</span>
+<span class="source-line"><span class="directive">#endif</span></span>
+<span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;string.h&gt;</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
@@ -1025,10 +1074,23 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">        </span><span class="fn">fclose</span><span class="br2">(</span>fp<span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">        </span><span class="kw">return</span> <span class="num">1</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="op">!</span><span class="fn">strchr</span><span class="br2">(</span>text, <span class="str">'<span class="escape">\n</span>'</span><span class="br2">)</span><span class="br1">)</span></span>
+<span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
+<span class="source-line"><span class="guides">        </span><span class="kw">while</span> <span class="br2">(</span><span class="br0">(</span>i <span class="op">=</span> <span class="fn">getchar</span><span class="br1">(</span><span class="br1">)</span><span class="br0">)</span> <span class="op">!</span><span class="op">=</span> <span class="str">'<span class="escape">\n</span>'</span> <span class="op">&amp;</span><span class="op">&amp;</span> i <span class="op">!</span><span class="op">=</span> EOF<span class="br2">)</span></span>
+<span class="source-line"><span class="guides">        </span><span class="br2">{</span></span>
+<span class="source-line"><span class="guides">        </span><span class="br2">}</span></span>
+<span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"><span class="guides">    </span>text<span class="br1">[</span><span class="fn">strcspn</span><span class="br2">(</span>text, <span class="str">"</span><span class="escape">\n</span><span class="str">"</span><span class="br2">)</span><span class="br1">]</span> <span class="op">=</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="fn">fputs</span><span class="br1">(</span>text, fp<span class="br1">)</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="fn">fputc</span><span class="br1">(</span><span class="str">'</span> <span class="str">'</span>, fp<span class="br1">)</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="fn">fclose</span><span class="br1">(</span>fp<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>text<span class="br2">[</span><span class="num">0</span><span class="br2">]</span> <span class="op">&amp;</span><span class="op">&amp;</span> text<span class="br2">[</span><span class="fn">strlen</span><span class="br0">(</span>text<span class="br0">)</span> <span class="op">-</span> <span class="num">1</span><span class="br2">]</span> <span class="op">!</span><span class="op">=</span> <span class="str">' '</span><span class="br1">)</span></span>
+<span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
+<span class="source-line"><span class="guides">        </span><span class="fn">fputc</span><span class="br2">(</span><span class="str">' '</span>, fp<span class="br2">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
+<span class="source-line"><span class="guides">    </span><span class="type">int</span> failed <span class="op">=</span> <span class="fn">ferror</span><span class="br1">(</span>fp<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="fn">fclose</span><span class="br2">(</span>fp<span class="br2">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span> <span class="op">|</span><span class="op">|</span> failed<span class="br1">)</span></span>
+<span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
+<span class="source-line"><span class="guides">        </span><span class="kw">return</span> <span class="num">1</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"><span class="guides">    </span>fp <span class="op">=</span> <span class="fn">fopen</span><span class="br1">(</span><span class="str">"</span><span class="str">test05.txt</span><span class="str">"</span>, <span class="str">"</span><span class="str">a</span><span class="str">"</span><span class="br1">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="op">!</span>fp<span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
@@ -1041,7 +1103,11 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"><span class="guides">    </span>text<span class="br1">[</span><span class="fn">strcspn</span><span class="br2">(</span>text, <span class="str">"</span><span class="escape">\n</span><span class="str">"</span><span class="br2">)</span><span class="br1">]</span> <span class="op">=</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="fn">fputs</span><span class="br1">(</span>text, fp<span class="br1">)</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="fn">fclose</span><span class="br1">(</span>fp<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span>failed <span class="op">=</span> <span class="fn">ferror</span><span class="br1">(</span>fp<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="fn">fclose</span><span class="br2">(</span>fp<span class="br2">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span> <span class="op">|</span><span class="op">|</span> failed<span class="br1">)</span></span>
+<span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
+<span class="source-line"><span class="guides">        </span><span class="kw">return</span> <span class="num">1</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"><span class="guides">    </span>fp <span class="op">=</span> <span class="fn">fopen</span><span class="br1">(</span><span class="str">"</span><span class="str">test05.txt</span><span class="str">"</span>, <span class="str">"</span><span class="str">r</span><span class="str">"</span><span class="br1">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="op">!</span>fp<span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
@@ -1081,6 +1147,7 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">    </span>err <span class="op">=</span> <span class="fn">fopen_s</span><span class="br1">(</span><span class="op">&amp;</span>fp, <span class="str">"</span><span class="str">input.txt</span><span class="str">"</span>, <span class="str">"</span><span class="str">w</span><span class="str">"</span><span class="br1">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>err <span class="op">|</span><span class="op">|</span> <span class="op">!</span>fp<span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
+<span class="source-line"><span class="guides">        </span><span class="fn">puts</span><span class="br2">(</span><span class="str">"파일 생성 실패"</span><span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">        </span><span class="kw">return</span> <span class="num">1</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="op">!</span><span class="fn">gets_s</span><span class="br2">(</span>s, <span class="kw">sizeof</span> s<span class="br2">)</span><span class="br1">)</span></span>
@@ -1093,6 +1160,7 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">    </span>err <span class="op">=</span> <span class="br1">(</span>fp <span class="op">=</span><span class="op">=</span> <span class="num">NULL</span><span class="br1">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>err<span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
+<span class="source-line"><span class="guides">        </span><span class="fn">puts</span><span class="br2">(</span><span class="str">"파일 생성 실패"</span><span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">        </span><span class="kw">return</span> <span class="num">1</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="op">!</span><span class="fn">fgets</span><span class="br2">(</span>s, <span class="kw">sizeof</span> s, <span class="num">stdin</span><span class="br2">)</span><span class="br1">)</span></span>
@@ -1102,18 +1170,19 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"><span class="guides">    </span>s<span class="br1">[</span><span class="fn">strcspn</span><span class="br2">(</span>s, <span class="str">"</span><span class="escape">\n</span><span class="str">"</span><span class="br2">)</span><span class="br1">]</span> <span class="op">=</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="directive">#</span><span class="directive">endif</span></span>
-<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"</span><span class="str">파일에 쓴 내용 출력 : %s</span><span class="escape">\n</span><span class="str">"</span>, s<span class="br1">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">for</span> <span class="br1">(</span><span class="type">size_t</span> i <span class="op">=</span> <span class="num">0</span>; s<span class="br2">[</span>i<span class="br2">]</span>; i<span class="op">+</span><span class="op">+</span><span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
 <span class="source-line"><span class="guides">        </span><span class="fn">fputc</span><span class="br2">(</span><span class="br0">(</span><span class="type">unsigned</span> <span class="type">char</span><span class="br0">)</span>s<span class="br0">[</span>i<span class="br0">]</span>, fp<span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
-<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="fn">fclose</span><span class="br2">(</span>fp<span class="br2">)</span> <span class="op">=</span><span class="op">=</span> <span class="num">0</span><span class="br1">)</span></span>
+<span class="source-line"><span class="guides">    </span><span class="type">int</span> failed <span class="op">=</span> <span class="fn">ferror</span><span class="br1">(</span>fp<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="fn">fclose</span><span class="br2">(</span>fp<span class="br2">)</span> <span class="op">=</span><span class="op">=</span> <span class="num">0</span> <span class="op">&amp;</span><span class="op">&amp;</span> <span class="op">!</span>failed<span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
-<span class="source-line"><span class="guides">        </span><span class="fn">puts</span><span class="br2">(</span><span class="str">"</span><span class="str">파일 생성 완료</span><span class="str">"</span><span class="br2">)</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="fn">printf</span><span class="br2">(</span><span class="str">"파일에 쓴 내용 출력 : %s<span class="escape">\n</span>파일 생성 완료<span class="escape">\n</span>"</span>, s<span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">else</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
-<span class="source-line"><span class="guides">        </span><span class="fn">puts</span><span class="br2">(</span><span class="str">"</span><span class="str">파일 닫기 실패</span><span class="str">"</span><span class="br2">)</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="fn">printf</span><span class="br2">(</span><span class="str">"파일 저장 실패<span class="escape">\n</span>"</span><span class="br2">)</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="kw">return</span> <span class="num">1</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="num">0</span>;</span>
@@ -1143,7 +1212,15 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
 <span class="source-line"><span class="guides">    </span><span class="fn">open</span><span class="br1">(</span><span class="br1">)</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="fn">data_p</span><span class="br1">(</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="op">!</span>err<span class="br1">)</span></span>
+<span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
+<span class="source-line"><span class="guides">        </span><span class="fn">data_p</span><span class="br2">(</span><span class="br2">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>err<span class="br1">)</span></span>
+<span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
+<span class="source-line"><span class="guides">        </span><span class="fn">puts</span><span class="br2">(</span><span class="str">"sample.dat 파일 처리 실패"</span><span class="br2">)</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="kw">return</span> <span class="num">1</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="br0">}</span></span>
@@ -1161,14 +1238,17 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
 <span class="source-line"><span class="guides">        </span><span class="kw">return</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
-<span class="source-line"><span class="guides">    </span><span class="fn">fwrite</span><span class="br1">(</span><span class="op">&amp;</span>su, <span class="kw">sizeof</span> su, <span class="num">1</span>, fb<span class="br1">)</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="fn">fclose</span><span class="br1">(</span>fb<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span>err <span class="op">=</span> <span class="br1">(</span><span class="fn">fwrite</span><span class="br2">(</span><span class="op">&amp;</span>su, <span class="kw">sizeof</span> su, <span class="num">1</span>, fb<span class="br2">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">1</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="fn">fclose</span><span class="br2">(</span>fb<span class="br2">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span><span class="br1">)</span></span>
+<span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
+<span class="source-line"><span class="guides">        </span>err <span class="op">=</span> <span class="num">1</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"><span class="guides">    </span>fb <span class="op">=</span> <span class="num">NULL</span>;</span>
 <span class="source-line"><span class="br0">}</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">void</span> <span class="fn">data_p</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
-<span class="source-line"><span class="guides">    </span><span class="type">int</span> data;</span>
+<span class="source-line"><span class="guides">    </span><span class="type">int</span> data <span class="op">=</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="directive">#</span><span class="directive">ifdef _MSC_VER</span></span>
 <span class="source-line"><span class="guides">    </span>err <span class="op">=</span> <span class="fn">fopen_s</span><span class="br1">(</span><span class="op">&amp;</span>fb, <span class="str">"</span><span class="str">sample.dat</span><span class="str">"</span>, <span class="str">"</span><span class="str">rb</span><span class="str">"</span><span class="br1">)</span>;</span>
 <span class="source-line"><span class="directive">#</span><span class="directive">else</span></span>
@@ -1179,11 +1259,16 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
 <span class="source-line"><span class="guides">        </span><span class="kw">return</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
-<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="fn">fread</span><span class="br2">(</span><span class="op">&amp;</span>data, <span class="kw">sizeof</span> data, <span class="num">1</span>, fb<span class="br2">)</span> <span class="op">=</span><span class="op">=</span> <span class="num">1</span><span class="br1">)</span></span>
+<span class="source-line"><span class="guides">    </span><span class="fn">puts</span><span class="br1">(</span><span class="str">"sample.dat 파일 열기 성공!"</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span>err <span class="op">=</span> <span class="br1">(</span><span class="fn">fread</span><span class="br2">(</span><span class="op">&amp;</span>data, <span class="kw">sizeof</span> data, <span class="num">1</span>, fb<span class="br2">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">1</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="op">!</span>err<span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
-<span class="source-line"><span class="guides">        </span><span class="fn">printf</span><span class="br2">(</span><span class="str">"</span><span class="str">%d (0x%04X)</span><span class="escape">\n</span><span class="str">"</span>, data, <span class="br0">(</span><span class="type">unsigned</span><span class="br0">)</span>data<span class="br2">)</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="fn">printf</span><span class="br2">(</span><span class="str">"읽어온 데이터: %d(0x%04X)<span class="escape">\n</span>"</span>, data, <span class="br0">(</span><span class="type">unsigned</span><span class="br0">)</span>data<span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
-<span class="source-line"><span class="guides">    </span><span class="fn">fclose</span><span class="br1">(</span>fb<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="fn">fclose</span><span class="br2">(</span>fb<span class="br2">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span><span class="br1">)</span></span>
+<span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
+<span class="source-line"><span class="guides">        </span>err <span class="op">=</span> <span class="num">1</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"><span class="guides">    </span>fb <span class="op">=</span> <span class="num">NULL</span>;</span>
 <span class="source-line"><span class="br0">}</span></span></code></pre>
 <a class="pair" href="/c-programs/#q15-3">문제로 돌아가기</a></div>
@@ -1215,7 +1300,7 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
 <span class="source-line"><span class="guides">    </span><span class="type">NODE</span> <span class="op">*</span>head <span class="op">=</span> <span class="num">NULL</span>, <span class="op">*</span><span class="op">*</span>tail <span class="op">=</span> <span class="op">&amp;</span>head;</span>
-<span class="source-line"><span class="guides">    </span><span class="type">char</span> name<span class="br1">[</span>LEN<span class="br1">]</span>, line<span class="br1">[</span><span class="num">40</span><span class="br1">]</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="type">char</span> name<span class="br1">[</span>LEN <span class="op">+</span> <span class="num">1</span><span class="br1">]</span>, line<span class="br1">[</span><span class="num">40</span><span class="br1">]</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">while</span> <span class="br1">(</span><span class="num">1</span><span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
 <span class="source-line"><span class="guides">        </span><span class="fn">printf</span><span class="br2">(</span><span class="str">"</span><span class="str">품목 (Q 종료): </span><span class="str">"</span><span class="br2">)</span>;</span>
@@ -1231,6 +1316,11 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">        </span><span class="br2">}</span></span>
 <span class="source-line"><span class="guides">        </span>name<span class="br2">[</span><span class="fn">strcspn</span><span class="br0">(</span>name, <span class="str">"</span><span class="escape">\n</span><span class="str">"</span><span class="br0">)</span><span class="br2">]</span> <span class="op">=</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="directive">#</span><span class="directive">endif</span></span>
+<span class="source-line"><span class="guides">        </span><span class="kw">if</span> <span class="br2">(</span><span class="fn">strlen</span><span class="br0">(</span>name<span class="br0">)</span> <span class="op">&gt;</span><span class="op">=</span> LEN<span class="br2">)</span></span>
+<span class="source-line"><span class="guides">        </span><span class="br2">{</span></span>
+<span class="source-line"><span class="guides">            </span><span class="fn">puts</span><span class="br0">(</span><span class="str">"품목명이 너무 깁니다."</span><span class="br0">)</span>;</span>
+<span class="source-line"><span class="guides">            </span><span class="kw">break</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="br2">}</span></span>
 <span class="source-line"><span class="guides">        </span><span class="kw">if</span> <span class="br2">(</span><span class="op">!</span><span class="fn">strcmp</span><span class="br0">(</span>name, <span class="str">"</span><span class="str">Q</span><span class="str">"</span><span class="br0">)</span> <span class="op">|</span><span class="op">|</span> <span class="op">!</span><span class="fn">strcmp</span><span class="br0">(</span>name, <span class="str">"</span><span class="str">q</span><span class="str">"</span><span class="br0">)</span><span class="br2">)</span></span>
 <span class="source-line"><span class="guides">        </span><span class="br2">{</span></span>
 <span class="source-line"><span class="guides">            </span><span class="kw">break</span>;</span>
@@ -1240,12 +1330,12 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">        </span><span class="br2">{</span></span>
 <span class="source-line"><span class="guides">            </span><span class="kw">break</span>;</span>
 <span class="source-line"><span class="guides">        </span><span class="br2">}</span></span>
-<span class="source-line"><span class="guides">        </span><span class="type">NODE</span> <span class="op">*</span>p <span class="op">=</span> <span class="fn">malloc</span><span class="br2">(</span><span class="kw">sizeof</span> <span class="op">*</span>p<span class="br2">)</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="type">NODE</span> <span class="op">*</span>p <span class="op">=</span> <span class="br2">(</span><span class="type">NODE</span> <span class="op">*</span><span class="br2">)</span><span class="fn">malloc</span><span class="br2">(</span><span class="kw">sizeof</span> <span class="op">*</span>p<span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">        </span><span class="kw">if</span> <span class="br2">(</span><span class="op">!</span>p<span class="br2">)</span></span>
 <span class="source-line"><span class="guides">        </span><span class="br2">{</span></span>
 <span class="source-line"><span class="guides">            </span><span class="kw">break</span>;</span>
 <span class="source-line"><span class="guides">        </span><span class="br2">}</span></span>
-<span class="source-line"><span class="guides">        </span><span class="fn">strcpy</span><span class="br2">(</span>p<span class="op">-</span><span class="op">&gt;</span>name, name<span class="br2">)</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="fn">memcpy</span><span class="br2">(</span>p<span class="op">-</span><span class="op">&gt;</span>name, name, <span class="fn">strlen</span><span class="br0">(</span>name<span class="br0">)</span> <span class="op">+</span> <span class="num">1</span><span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">        </span>p<span class="op">-</span><span class="op">&gt;</span>qty <span class="op">=</span> <span class="br2">(</span><span class="type">int</span><span class="br2">)</span><span class="fn">strtol</span><span class="br2">(</span>line, <span class="num">NULL</span>, <span class="num">10</span><span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">        </span>p<span class="op">-</span><span class="op">&gt;</span>next <span class="op">=</span> <span class="num">NULL</span>;</span>
 <span class="source-line"><span class="guides">        </span><span class="op">*</span>tail <span class="op">=</span> p;</span>
@@ -1272,8 +1362,12 @@ int list[P][R][C];</code></pre>
 <p>• 할당된 동적 메모리 공간 반환</p>
 <p>• 기타 사항은 출력 예시 참조</p>
 <p>[출력 예시] 운영체제 96, 프로그래밍 95 / 총점 191 / 평균 95.50</p>
-<pre class="c-source"><code><span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="directive">#ifdef</span> _MSC_VER</span>
+<span class="source-line"><span class="directive">#define</span> _CRT_SECURE_NO_WARNINGS</span>
+<span class="source-line"><span class="directive">#endif</span></span>
+<span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdlib.h&gt;</span></span>
+<span class="source-line"><span class="directive">#include</span> <span class="str">&lt;stdint.h&gt;</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="kw">typedef</span> <span class="kw">struct</span></span>
 <span class="source-line"><span class="br0">{</span></span>
@@ -1283,13 +1377,18 @@ int list[P][R][C];</code></pre>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
-<span class="source-line"><span class="guides">    </span><span class="type">int</span> n, total <span class="op">=</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="type">int</span> n;</span>
+<span class="source-line"><span class="guides">    </span><span class="type">long</span> <span class="type">long</span> total <span class="op">=</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="type">ST</span> <span class="op">*</span>p;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="fn">scanf</span><span class="br2">(</span><span class="str">"</span><span class="str">%d</span><span class="str">"</span>, <span class="op">&amp;</span>n<span class="br2">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">1</span> <span class="op">|</span><span class="op">|</span> n <span class="op">&lt;</span><span class="op">=</span> <span class="num">0</span><span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
 <span class="source-line"><span class="guides">        </span><span class="kw">return</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
-<span class="source-line"><span class="guides">    </span>p <span class="op">=</span> <span class="fn">malloc</span><span class="br1">(</span><span class="br2">(</span><span class="type">size_t</span><span class="br2">)</span>n <span class="op">*</span> <span class="kw">sizeof</span> <span class="op">*</span>p<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="br2">(</span><span class="type">size_t</span><span class="br2">)</span>n <span class="op">&gt;</span> SIZE_MAX <span class="op">/</span> <span class="kw">sizeof</span> <span class="op">*</span>p<span class="br1">)</span></span>
+<span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
+<span class="source-line"><span class="guides">        </span><span class="kw">return</span> <span class="num">1</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
+<span class="source-line"><span class="guides">    </span>p <span class="op">=</span> <span class="br1">(</span><span class="type">ST</span> <span class="op">*</span><span class="br1">)</span><span class="fn">malloc</span><span class="br1">(</span><span class="br2">(</span><span class="type">size_t</span><span class="br2">)</span>n <span class="op">*</span> <span class="kw">sizeof</span> <span class="op">*</span>p<span class="br1">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="op">!</span>p<span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
 <span class="source-line"><span class="guides">        </span><span class="kw">return</span> <span class="num">1</span>;</span>
@@ -1307,7 +1406,7 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
 <span class="source-line"><span class="guides">        </span><span class="fn">printf</span><span class="br2">(</span><span class="str">"</span><span class="str">%s %d</span><span class="escape">\n</span><span class="str">"</span>, p<span class="br0">[</span>i<span class="br0">]</span>.subject, p<span class="br0">[</span>i<span class="br0">]</span>.score<span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
-<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"</span><span class="str">총점: %d</span><span class="escape">\n</span><span class="str">평균: %.2f</span><span class="escape">\n</span><span class="str">"</span>, total, <span class="br2">(</span><span class="type">double</span><span class="br2">)</span>total <span class="op">/</span> n<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"총점: %lld<span class="escape">\n</span>평균: %.2f<span class="escape">\n</span>"</span>, total, <span class="br2">(</span><span class="type">double</span><span class="br2">)</span>total <span class="op">/</span> n<span class="br1">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="fn">free</span><span class="br1">(</span>p<span class="br1">)</span>;</span>
 <span class="source-line"></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="num">0</span>;</span>
@@ -1328,7 +1427,7 @@ int list[P][R][C];</code></pre>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
-<span class="source-line"><span class="guides">    </span><span class="type">int</span> i, <span class="op">*</span>p <span class="op">=</span> <span class="fn">malloc</span><span class="br1">(</span><span class="num">3</span> <span class="op">*</span> <span class="kw">sizeof</span> <span class="op">*</span>p<span class="br1">)</span>, <span class="op">*</span>tmp;</span>
+<span class="source-line"><span class="guides">    </span><span class="type">int</span> i, <span class="op">*</span>p <span class="op">=</span> <span class="br1">(</span><span class="type">int</span> <span class="op">*</span><span class="br1">)</span><span class="fn">malloc</span><span class="br1">(</span><span class="num">3</span> <span class="op">*</span> <span class="kw">sizeof</span> <span class="op">*</span>p<span class="br1">)</span>, <span class="op">*</span>tmp;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="op">!</span>p<span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
 <span class="source-line"><span class="guides">        </span><span class="kw">return</span> <span class="num">1</span>;</span>
@@ -1341,7 +1440,7 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="guides">        </span><span class="fn">printf</span><span class="br2">(</span><span class="str">"</span><span class="str">%d </span><span class="str">"</span>, p<span class="br0">[</span>i<span class="br0">]</span><span class="br2">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
 <span class="source-line"><span class="guides">    </span><span class="fn">putchar</span><span class="br1">(</span><span class="str">'</span><span class="str">\n</span><span class="str">'</span><span class="br1">)</span>;</span>
-<span class="source-line"><span class="guides">    </span>tmp <span class="op">=</span> <span class="fn">realloc</span><span class="br1">(</span>p, <span class="num">5</span> <span class="op">*</span> <span class="kw">sizeof</span> <span class="op">*</span>p<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span>tmp <span class="op">=</span> <span class="br1">(</span><span class="type">int</span> <span class="op">*</span><span class="br1">)</span><span class="fn">realloc</span><span class="br1">(</span>p, <span class="num">5</span> <span class="op">*</span> <span class="kw">sizeof</span> <span class="op">*</span>p<span class="br1">)</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span><span class="op">!</span>tmp<span class="br1">)</span></span>
 <span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
 <span class="source-line"><span class="guides">        </span><span class="fn">free</span><span class="br2">(</span>p<span class="br2">)</span>;</span>
@@ -1376,7 +1475,8 @@ int list[P][R][C];</code></pre>
 <span class="source-line"><span class="type">int</span> <span class="fn">main</span><span class="br0">(</span><span class="type">void</span><span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
 <span class="source-line"><span class="guides">    </span><span class="type">int</span> a <span class="op">=</span> <span class="num">10</span>, b <span class="op">=</span> <span class="num">20</span>;</span>
-<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"</span><span class="str">%d + %d = %d</span><span class="escape">\n</span><span class="str">"</span>, a, b, <span class="fn">add</span><span class="br2">(</span>a, b<span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"초깃값: a = %d, b = %d<span class="escape">\n</span>"</span>, a, b<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">printf</span><span class="br1">(</span><span class="str">"실행 결과: %d + %d = %d<span class="escape">\n</span>"</span>, a, b, <span class="fn">add</span><span class="br2">(</span>a, b<span class="br2">)</span><span class="br1">)</span>;</span>
 <span class="source-line"></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="br0">}</span></span></code></pre>
@@ -1426,10 +1526,13 @@ int list[P][R][C];</code></pre>
 <span class="source-line"></span>
 <span class="source-line"><span class="type">float</span> <span class="fn">avg</span><span class="br0">(</span><span class="type">int</span> a, <span class="type">int</span> b<span class="br0">)</span></span>
 <span class="source-line"><span class="br0">{</span></span>
-<span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="br1">(</span>a <span class="op">+</span> b<span class="br1">)</span> <span class="op">/</span> <span class="num">2.0f</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="br1">(</span><span class="type">float</span><span class="br1">)</span><span class="br1">(</span><span class="br2">(</span><span class="br0">(</span><span class="type">double</span><span class="br0">)</span>a <span class="op">+</span> b<span class="br2">)</span> <span class="op">/</span> <span class="num">2.0</span><span class="br1">)</span>;</span>
 <span class="source-line"><span class="br0">}</span></span>
 <span class="source-line"></span>
 <span class="source-line"><span class="comment">/* main.c */</span></span>
+<span class="source-line"><span class="directive">#ifdef</span> _MSC_VER</span>
+<span class="source-line"><span class="directive">#define</span> _CRT_SECURE_NO_WARNINGS</span>
+<span class="source-line"><span class="directive">#</span><span class="directive">endif</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">&lt;stdio.h&gt;</span></span>
 <span class="source-line"><span class="directive">#</span><span class="directive">include</span> <span class="str">"ab.h"</span></span>
 <span class="source-line"></span>
