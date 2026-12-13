@@ -6,7 +6,7 @@
     <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=2">
     {% if page.c_study or page.layout == 'home' %}
-    <link rel="stylesheet" href="{{ '/assets/css/search.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/search.css' | relative_url }}?v={{ site.github.build_revision | default: 'c-editor-2' }}">
     <script defer src="{{ '/assets/search.js' | relative_url }}"></script>
     {% endif %}
     <script>

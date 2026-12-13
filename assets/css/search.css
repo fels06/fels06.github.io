@@ -40,32 +40,41 @@ html[data-theme=dark] .c-study .solution { color: #ff939c; }
 .c-answers section h2 { color: var(--text-primary); }
 .c-answers .chapter-number { color: #195bcc; }
 html[data-theme=dark] .c-answers .chapter-number { color: #80baff; }
-.c-answers .c-source {
-    --keyword: #8231ad;
-    --type: #005fb8;
-    --function: #825000;
-    --string: #a12d18;
-    --number: #00765b;
-    --comment: #477044;
-    --escape: #a11b69;
-    color: var(--text-primary);
-    font-family: Consolas, 'D2Coding', monospace;
+
+.c-answers pre.c-source {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border: 1px solid #333;
+    padding: 1rem 1.25rem 1rem 0;
+    font: 16px/1.5 Consolas, 'D2Coding', 'Courier New', monospace;
+    font-variant-ligatures: none;
+    color-scheme: dark;
+    counter-reset: c-line;
 }
-html[data-theme=dark] .c-answers .c-source {
-    --keyword: #d8a0ed;
-    --type: #78bfff;
-    --function: #e4d99b;
-    --string: #f2ab8d;
-    --number: #86dfc2;
-    --comment: #92bc78;
-    --escape: #ffa2cf;
-    background: #171b22;
+.c-source .source-line::before {
+    counter-increment: c-line;
+    content: counter(c-line);
+    display: inline-block;
+    width: 3ch;
+    padding: 0 2ch 0 1ch;
+    text-align: right;
+    color: #9299a3;
+    user-select: none;
 }
-.c-source :is(.kw, .directive) { color: var(--keyword); }
-.c-source .type { color: var(--type); }
-.c-source .fn { color: var(--function); }
-.c-source .str { color: var(--string); }
-.c-source .num { color: var(--number); }
-.c-source .comment { color: var(--comment); font-style: italic; }
-.c-source .escape { color: var(--escape); }
-.c-source .op { color: var(--keyword); }
+.c-source .guides {
+    background: repeating-linear-gradient(to right, #414141 0 1px, transparent 1px 4ch);
+}
+.c-source :is(.kw, .directive) { color: #c586c0; }
+.c-source .type { color: #569cd6; }
+.c-source .fn { color: #dcdcaa; }
+.c-source .str { color: #ce9178; }
+.c-source .num { color: #b5cea8; }
+.c-source .comment { color: #80ad6b; }
+.c-source .escape { color: #d7ba7d; }
+.c-source .br0 { color: #ffd700; }
+.c-source .br1 { color: #da70d6; }
+.c-source .br2 { color: #179fff; }
+@media (max-width: 600px) {
+    .c-answers pre.c-source { font-size: 14px; }
+    .c-source .source-line::before { padding: 0 1ch 0 .5ch; }
+}
