@@ -54,7 +54,7 @@
             section.hidden = !section.querySelector('.problem:not([hidden])');
         }
         status.textContent = query || chapter?.value
-            ? (loading ? '검색 중…' : count ? count + (study ? '문항' : '개 게시글') : '검색 결과가 없습니다.')
+            ? (loading ? '검색 중…' : count ? count + (study ? (study.dataset.unit || '문항') : '개 게시글') : '검색 결과가 없습니다.')
             : '';
         if (failed && query) status.textContent += ' 본문을 불러오지 못해 글 목록에서만 검색했습니다.';
     }
