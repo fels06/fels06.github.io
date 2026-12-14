@@ -1,0 +1,125 @@
+---
+layout: post
+title: "자료구조 · 트리 삭제 코드"
+date: 2026-12-14 00:00:00 +0900
+categories: ["자료구조"]
+permalink: /data-structures-tree-delete/
+description: "특정 노드, 최댓값 노드, 서브트리와 전체 트리 삭제 · B-트리 삭제"
+c_study: true
+---
+<div class="c-study c-answers">
+<section data-chapter="10"><h2 id="ch10"><span class="chapter-number">10장</span> · 이진 트리와 이진 탐색 트리</h2>
+<div class="problem" id="bst-remove"><h3>특정 노드 삭제 · bst_remove()</h3>
+<p class="result">✓ 강의 의사코드 · C++</p>
+<pre class="c-source"><code><span class="source-line"><span class="fn">bst_remove</span><span class="br0">(</span>root_ptr, target<span class="br0">)</span></span>
+<span class="source-line"><span class="num">1</span>. <span class="kw">If</span> the tree is empty, <span class="kw">return</span></span>
+<span class="source-line"><span class="num">2</span>. <span class="kw">If</span> target &lt; root_ptr-&gt;<span class="fn">data</span><span class="br0">(</span><span class="br0">)</span>,</span>
+<span class="source-line"><span class="guides">       </span><span class="kw">call</span> <span class="fn">bst_remove</span><span class="br0">(</span>root_ptr-&gt;<span class="fn">left</span><span class="br1">(</span><span class="br1">)</span>, target<span class="br0">)</span></span>
+<span class="source-line"><span class="num">3</span>. <span class="kw">Else</span> <span class="kw">if</span> target &gt; root_ptr-&gt;<span class="fn">data</span><span class="br0">(</span><span class="br0">)</span>,</span>
+<span class="source-line"><span class="guides">       </span><span class="kw">call</span> <span class="fn">bst_remove</span><span class="br0">(</span>root_ptr-&gt;<span class="fn">right</span><span class="br1">(</span><span class="br1">)</span>, target<span class="br0">)</span></span>
+<span class="source-line"><span class="num">4</span>. <span class="kw">Else</span> <span class="comment">// target == root_ptr-&gt;data()</span></span>
+<span class="source-line"><span class="guides">       </span>case <span class="num">4</span>a: The root has no left child.</span>
+<span class="source-line"><span class="guides">           </span>oldroot_ptr = root_ptr;</span>
+<span class="source-line"><span class="guides">           </span>root_ptr = root_ptr-&gt;<span class="fn">right</span><span class="br0">(</span><span class="br0">)</span>;</span>
+<span class="source-line"><span class="guides">           </span><span class="type">delete</span> oldroot_ptr;</span>
+<span class="source-line"><span class="guides">       </span>case <span class="num">4</span>b: The root has a left child.</span>
+<span class="source-line"><span class="guides">           </span><span class="fn">bst_remove_max</span><span class="br0">(</span>root_ptr-&gt;<span class="fn">left</span><span class="br1">(</span><span class="br1">)</span>, root_ptr-&gt;<span class="fn">data</span><span class="br1">(</span><span class="br1">)</span><span class="br0">)</span>;</span></code></pre>
+</div>
+<div class="problem" id="bst-remove-max"><h3>최댓값 노드 삭제 · bst_remove_max()</h3>
+<p class="result">✓ 강의 의사코드 · C++</p>
+<pre class="c-source"><code><span class="source-line"><span class="fn">bst_remove_max</span><span class="br0">(</span>root_ptr, removed_Item<span class="br0">)</span></span>
+<span class="source-line">Case <span class="num">1</span>: The root has no right child.</span>
+<span class="source-line"><span class="guides">    </span>removed_Item = root_ptr-&gt;<span class="fn">data</span><span class="br0">(</span><span class="br0">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="comment">// the root data is max</span></span>
+<span class="source-line"><span class="guides">    </span>oldroot = root_ptr;</span>
+<span class="source-line"><span class="guides">    </span>root_ptr = root_ptr-&gt;<span class="fn">left</span><span class="br0">(</span><span class="br0">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="comment">// make the root&#x27;s left child the new root</span></span>
+<span class="source-line"><span class="guides">    </span><span class="type">delete</span> oldroot; <span class="comment">// Delete the old root.</span></span>
+<span class="source-line">Case <span class="num">2</span>: The root has a right child.</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">bst_remove_max</span><span class="br0">(</span>root_ptr-&gt;<span class="fn">right</span><span class="br1">(</span><span class="br1">)</span>, removed_Item<span class="br0">)</span>;</span></code></pre>
+</div>
+<div class="problem" id="subtree"><h3>왼쪽·오른쪽 서브트리 삭제 · tree_clear()</h3>
+<p class="result">✓ 강의 C++</p>
+<pre class="c-source"><code><span class="source-line"><span class="fn">tree_clear</span><span class="br0">(</span>root_ptr-&gt;<span class="fn">left</span><span class="br1">(</span><span class="br1">)</span><span class="br0">)</span>;</span>
+<span class="source-line"><span class="fn">tree_clear</span><span class="br0">(</span>root_ptr-&gt;<span class="fn">right</span><span class="br1">(</span><span class="br1">)</span><span class="br0">)</span>;</span></code></pre>
+</div>
+<div class="problem" id="tree-clear"><h3>전체 트리 삭제 · tree_clear()</h3>
+<p class="result">✓ 강의 C++</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">void</span> <span class="fn">tree_clear</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;*&amp; root_ptr<span class="br0">)</span></span>
+<span class="source-line"><span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>root_ptr != NULL<span class="br1">)</span></span>
+<span class="source-line"><span class="guides">    </span><span class="br1">{</span></span>
+<span class="source-line"><span class="guides">        </span><span class="fn">tree_clear</span><span class="br2">(</span>root_ptr-&gt;<span class="fn">left</span><span class="br0">(</span><span class="br0">)</span><span class="br2">)</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="fn">tree_clear</span><span class="br2">(</span>root_ptr-&gt;<span class="fn">right</span><span class="br0">(</span><span class="br0">)</span><span class="br2">)</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="type">delete</span> root_ptr;</span>
+<span class="source-line"><span class="guides">        </span>root_ptr = NULL;</span>
+<span class="source-line"><span class="guides">    </span><span class="br1">}</span></span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+</div>
+</section>
+<section data-chapter="11"><h2 id="ch11"><span class="chapter-number">11장</span> · B-트리</h2>
+<div class="problem" id="erase"><h3>항목 삭제 · erase()</h3>
+<p class="result">✓ 강의 의사코드</p>
+<pre class="c-source"><code><span class="source-line"><span class="num">1</span>. <span class="kw">If</span> <span class="br0">(</span>!<span class="fn">loose_erase</span><span class="br1">(</span>target<span class="br1">)</span><span class="br0">)</span></span>
+<span class="source-line"><span class="guides">       </span><span class="kw">return</span> <span class="type">false</span> <span class="comment">// since target wasn&#x27;t removed</span></span>
+<span class="source-line"><span class="num">2</span>. <span class="kw">If</span> <span class="br0">(</span><span class="br1">(</span>data_count == <span class="num">0</span><span class="br1">)</span> &amp;&amp; <span class="br1">(</span>child_count == <span class="num">1</span><span class="br1">)</span><span class="br0">)</span></span>
+<span class="source-line"><span class="guides">       </span>fix the root of the entire tree</span>
+<span class="source-line"><span class="num">3</span>. <span class="kw">return</span> <span class="type">true</span></span></code></pre>
+</div>
+<div class="problem" id="loose-erase"><h3>항목 찾기와 삭제 · loose_erase()</h3>
+<p class="result">✓ 강의 의사코드</p>
+<pre class="c-source"><code><span class="source-line"><span class="num">1</span>. In the root, find the first index i such that data<span class="br0">[</span>i<span class="br0">]</span> ≥ entry.</span>
+<span class="source-line"><span class="guides">   </span><span class="kw">If</span> no such i found, i=data_count;</span>
+<span class="source-line"><span class="num">2</span>a. <span class="kw">If</span> <span class="br0">(</span>the root has no child and target not found<span class="br0">)</span> <span class="kw">return</span> <span class="type">false</span>;</span>
+<span class="source-line"><span class="num">2</span>b. <span class="kw">if</span> <span class="br0">(</span>the root has no child and target found<span class="br0">)</span></span>
+<span class="source-line"><span class="guides">        </span>remove the target from the data array and <span class="kw">return</span> <span class="type">true</span>;</span>
+<span class="source-line"><span class="num">2</span>c,d. <span class="kw">Else</span> <span class="comment">// the root has children</span></span>
+<span class="source-line"><span class="guides">    </span><span class="num">2</span>.c. <span class="kw">if</span> the root has children and target not found</span>
+<span class="source-line"><span class="guides">        </span><span class="type">bool</span> b = subset<span class="br0">[</span>i<span class="br0">]</span>-&gt;<span class="fn">loose_erase</span><span class="br0">(</span>target<span class="br0">)</span>;</span>
+<span class="source-line"><span class="guides">        </span>Check <span class="kw">if</span> the root of subset<span class="br0">[</span>i<span class="br0">]</span> has MINIMUM-<span class="num">1</span> entries</span>
+<span class="source-line"><span class="guides">        </span><span class="kw">If</span> so, fix the subset<span class="br0">[</span>i<span class="br0">]</span> <span class="type">using</span> the fix_shortage function;</span>
+<span class="source-line"><span class="guides">    </span><span class="num">2</span>.d. <span class="kw">if</span> the root has children and target found</span>
+<span class="source-line"><span class="guides">        </span>subset<span class="br0">[</span>i<span class="br0">]</span>-&gt;<span class="fn">remove_biggest</span><span class="br0">(</span>data<span class="br1">[</span>i<span class="br1">]</span><span class="br0">)</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="kw">if</span> <span class="br0">(</span>subset<span class="br1">[</span>i<span class="br1">]</span>-&gt;data_count &lt; MINIMUM<span class="br0">)</span></span>
+<span class="source-line"><span class="guides">            </span><span class="fn">fix_shortage</span><span class="br0">(</span>i<span class="br0">)</span>;</span>
+<span class="source-line"><span class="guides">        </span><span class="kw">return</span> <span class="type">true</span>;</span></code></pre>
+</div>
+<div class="problem" id="fix-shortage"><h3>삭제 후 항목 부족 처리 · fix_shortage()</h3>
+<p class="result">✓ 강의 의사코드</p>
+<pre class="c-source"><code><span class="source-line">Subset<span class="br0">[</span>i<span class="br0">]</span> has only MINIMUM-<span class="num">1</span> entries:</span>
+<span class="source-line">Case <span class="num">1</span>. Transfer an extra entry from subset<span class="br0">[</span>i-<span class="num">1</span><span class="br0">]</span></span>
+<span class="source-line"><span class="guides">    </span><span class="num">1</span>. Transfer data<span class="br0">[</span>i-<span class="num">1</span><span class="br0">]</span> to the front of subset<span class="br0">[</span>i<span class="br0">]</span>-&gt;data</span>
+<span class="source-line"><span class="guides">    </span><span class="num">2</span>. Transfer the final item of subset<span class="br0">[</span>i-<span class="num">1</span><span class="br0">]</span>-&gt;data up to replace data<span class="br0">[</span>i-<span class="num">1</span><span class="br0">]</span></span>
+<span class="source-line"><span class="guides">       </span>and reduce subset<span class="br0">[</span>i-<span class="num">1</span><span class="br0">]</span>-&gt;data_count by <span class="num">1</span></span>
+<span class="source-line"><span class="guides">    </span><span class="num">3</span>. <span class="kw">If</span> subset<span class="br0">[</span>i-<span class="num">1</span><span class="br0">]</span> has children, transfer the final child of subset<span class="br0">[</span>i-<span class="num">1</span><span class="br0">]</span></span>
+<span class="source-line"><span class="guides">       </span>over to the front of the subset<span class="br0">[</span>i<span class="br0">]</span></span>
+<span class="source-line">Case <span class="num">2</span>. Transfer an extra entry from subset<span class="br0">[</span>i+<span class="num">1</span><span class="br0">]</span></span>
+<span class="source-line"><span class="guides">    </span><span class="num">1</span>. Transfer data<span class="br0">[</span>i<span class="br0">]</span> to the end of subset<span class="br0">[</span>i<span class="br0">]</span>-&gt;data</span>
+<span class="source-line"><span class="guides">    </span><span class="num">2</span>. Transfer the first item of subset<span class="br0">[</span>i+<span class="num">1</span><span class="br0">]</span>-&gt;data up to replace data<span class="br0">[</span>i<span class="br0">]</span></span>
+<span class="source-line"><span class="guides">       </span>and reduce subset<span class="br0">[</span>i+<span class="num">1</span><span class="br0">]</span>-&gt;data_count by <span class="num">1</span></span>
+<span class="source-line"><span class="guides">    </span><span class="num">3</span>. <span class="kw">If</span> subset<span class="br0">[</span>i<span class="br0">]</span> has children, transfer the first child of subset<span class="br0">[</span>i+<span class="num">1</span><span class="br0">]</span></span>
+<span class="source-line"><span class="guides">       </span>over to the end of the subset<span class="br0">[</span>i<span class="br0">]</span></span>
+<span class="source-line">Case <span class="num">3</span>. Combine subset<span class="br0">[</span>i<span class="br0">]</span> with subset<span class="br0">[</span>i-<span class="num">1</span><span class="br0">]</span></span>
+<span class="source-line"><span class="guides">    </span><span class="num">1</span>. Move data<span class="br0">[</span>i-<span class="num">1</span><span class="br0">]</span> to the end of subset<span class="br0">[</span>i-<span class="num">1</span><span class="br0">]</span>-&gt;data</span>
+<span class="source-line"><span class="guides">    </span><span class="num">2</span>. Transfer all the items and children of subset<span class="br0">[</span>i<span class="br0">]</span> to the end of subset<span class="br0">[</span>i-<span class="num">1</span><span class="br0">]</span>.</span>
+<span class="source-line"><span class="guides">    </span><span class="num">3</span>. Delete the node subset<span class="br0">[</span>i<span class="br0">]</span> and shift subset<span class="br0">[</span>i+<span class="num">1</span><span class="br0">]</span>, subset<span class="br0">[</span>i+<span class="num">2</span><span class="br0">]</span>, and so</span>
+<span class="source-line"><span class="guides">       </span>on leftward and reduce child_count by <span class="num">1</span>.</span>
+<span class="source-line">Case <span class="num">4</span>. Combine subset<span class="br0">[</span>i<span class="br0">]</span> with subset<span class="br0">[</span>i+<span class="num">1</span><span class="br0">]</span></span>
+<span class="source-line"><span class="guides">    </span><span class="num">1</span>. Move data<span class="br0">[</span>i<span class="br0">]</span> to the end of subset<span class="br0">[</span>i<span class="br0">]</span>-&gt;data</span>
+<span class="source-line"><span class="guides">    </span><span class="num">2</span>. Transfer all the items and children of subset<span class="br0">[</span>i+<span class="num">1</span><span class="br0">]</span> to the end of subset<span class="br0">[</span>i<span class="br0">]</span>.</span>
+<span class="source-line"><span class="guides">    </span><span class="num">3</span>. Delete the node subset<span class="br0">[</span>i+<span class="num">1</span><span class="br0">]</span> and shift subset<span class="br0">[</span>i+<span class="num">2</span><span class="br0">]</span>, subset<span class="br0">[</span>i+<span class="num">3</span><span class="br0">]</span>, and</span>
+<span class="source-line"><span class="guides">       </span>so on leftward and reduce child_count by <span class="num">1</span>.</span></code></pre>
+</div>
+<div class="problem" id="remove-biggest"><h3>최댓값 삭제 · remove_biggest()</h3>
+<p class="result">✓ 강의 의사코드</p>
+<pre class="c-source"><code><span class="source-line"><span class="fn">remove_biggest</span><span class="br0">(</span><span class="type">Item</span>&amp; removed_entry<span class="br0">)</span></span>
+<span class="source-line"><span class="num">1</span>. <span class="kw">If</span> the root has no children, copy the last item of data into</span>
+<span class="source-line"><span class="guides">   </span>removed_entry and reduce data_count by <span class="num">1</span>.</span>
+<span class="source-line"><span class="num">2</span>. <span class="kw">If</span> it has children, remove the biggest item from the rightmost child:</span>
+<span class="source-line"><span class="guides">   </span>subset<span class="br0">[</span>child_count-<span class="num">1</span><span class="br0">]</span>-&gt;<span class="fn">remove_biggest</span><span class="br0">(</span>removed_entry<span class="br0">)</span>;</span>
+<span class="source-line"><span class="guides">   </span><span class="kw">If</span><span class="br0">(</span>subset<span class="br1">[</span>child_count-<span class="num">1</span><span class="br1">]</span>-&gt;data_count &lt; MINIMUM<span class="br0">)</span></span>
+<span class="source-line"><span class="guides">       </span><span class="fn">fix_shortage</span><span class="br0">(</span>child_count-<span class="num">1</span><span class="br0">)</span>;</span></code></pre>
+</div>
+</section>
+</div>
