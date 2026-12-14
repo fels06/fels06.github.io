@@ -91,7 +91,8 @@ c_study: true
 <div class="problem" id="q10-8"><h3>8. 재귀 함수 구현 1: 모든 노드 값 1씩 증가 (increase)</h3>
 <p>루트 포인터 root_ptr을 입력받아 모든 노드의 데이터를 1씩 증가시키는 재귀 함수를 작성하라.</p>
 <p class="result"><strong>풀이:</strong></p>
-<pre class="c-source"><code><span class="source-line"><span class="type">void</span> <span class="fn">increase</span><span class="br0">(</span>BinaryTreeNode* root_ptr<span class="br0">)</span> <span class="br0">{</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">void</span> <span class="fn">increase</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* root_ptr<span class="br0">)</span> <span class="br0">{</span></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>root_ptr != NULL<span class="br1">)</span> <span class="br1">{</span></span>
 <span class="source-line"><span class="guides">        </span>root_ptr-&gt;<span class="fn">data</span><span class="br2">(</span><span class="br2">)</span>++;</span>
 <span class="source-line"><span class="guides">        </span><span class="fn">increase</span><span class="br2">(</span>root_ptr-&gt;<span class="fn">left</span><span class="br0">(</span><span class="br0">)</span><span class="br2">)</span>;</span>
@@ -102,7 +103,8 @@ c_study: true
 <div class="problem" id="q10-9"><h3>9. 재귀 함수 구현 2: 트리의 깊이 구하기 (tree_depth)</h3>
 <p>이진 트리의 깊이(depth)를 반환하는 재귀 함수를 작성하라. (단, 비어 있는 트리는 -1, 루트 노드만 있으면 0을 반환)</p>
 <p class="result"><strong>풀이:</strong></p>
-<pre class="c-source"><code><span class="source-line"><span class="type">int</span> <span class="fn">tree_depth</span><span class="br0">(</span>BinaryTreeNode* root_ptr<span class="br0">)</span> <span class="br0">{</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">int</span> <span class="fn">tree_depth</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* root_ptr<span class="br0">)</span> <span class="br0">{</span></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>root_ptr == NULL<span class="br1">)</span></span>
 <span class="source-line"><span class="guides">        </span><span class="kw">return</span> -<span class="num">1</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">else</span></span>
@@ -112,7 +114,8 @@ c_study: true
 <div class="problem" id="q10-10"><h3>10. 재귀 함수 구현 3: 리프 노드 개수 세기 (count_leaves)</h3>
 <p>이진 트리의 리프 노드(leaf node) 개수를 반환하는 재귀 함수를 작성하라.</p>
 <p class="result"><strong>풀이:</strong></p>
-<pre class="c-source"><code><span class="source-line"><span class="type">int</span> <span class="fn">count_leaves</span><span class="br0">(</span>BinaryTreeNode* root_ptr<span class="br0">)</span> <span class="br0">{</span></span>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">int</span> <span class="fn">count_leaves</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* root_ptr<span class="br0">)</span> <span class="br0">{</span></span>
 <span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>root_ptr == NULL<span class="br1">)</span></span>
 <span class="source-line"><span class="guides">        </span><span class="kw">return</span> <span class="num">0</span>;</span>
 <span class="source-line"><span class="guides">    </span><span class="kw">else</span> <span class="kw">if</span> <span class="br1">(</span>root_ptr-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span> == NULL &amp;&amp; root_ptr-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span> == NULL<span class="br1">)</span></span>
