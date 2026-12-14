@@ -1,0 +1,318 @@
+---
+layout: post
+title: "자료구조 · 7줄 이내로 푸는 이진 트리 재귀 20제"
+date: 2026-12-14 00:00:00 +0900
+categories: ["자료구조"]
+permalink: /data-structures-tree-recursion/
+description: "기존 연습문제 3개와 추가 문제 17개. 노드 개수, BST 탐색, 경로의 합, 트리 비교를 짧은 C++ 재귀 함수로 연습합니다."
+c_study: true
+---
+<div class="c-study c-answers">
+<nav class="study-links" aria-label="관련 자료">
+<a href="/data-structures-past-exam-answers/#q10-8">기출 재귀 3문제</a>
+<a href="/data-structures-functions/#q10-1">이진 트리 노드 정의</a>
+<a href="/assets/data-structures/tree-recursion.hpp" download>C++ 20개 다운로드</a>
+</nav>
+<p>1~3번은 기존 연습문제, 4~20번은 추가 문제다. 각 풀이의 p는 현재 노드를 가리킨다. 빈 트리의 개수와 합은 0이다.</p>
+<p><strong>공통 예시</strong>　루트는 8이다. 왼쪽 자식 4에는 왼쪽 2와 오른쪽 6이 있다. 오른쪽 자식 12에는 왼쪽 10만 있다. 각 문제는 원래 트리에서 시작한다.</p>
+<div class="study-filter"><input class="paper-search" type="search" placeholder="문제, 함수명, 코드 검색" aria-label="문제 검색">
+<select aria-label="유형 선택"><option value="">전체 유형</option>
+<option value="1">기존 연습문제</option>
+<option value="2">노드 개수 세기</option>
+<option value="3">값과 경로 찾기</option>
+<option value="4">트리 모양 비교</option>
+<option value="5">값 바꾸기</option>
+</select></div><div role="status"></div>
+<section data-chapter="1"><h2 id="group-1"><span class="chapter-number">01</span> · 기존 연습문제</h2>
+<div class="problem" id="q1">
+<h3>1. 모든 값의 합 · sum_tree()</h3>
+<p>정수 이진 트리의 모든 값을 더하라. 빈 트리의 합은 0이다.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 6줄</summary>
+<p>현재 값에 왼쪽과 오른쪽의 합을 더한다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">Item</span> <span class="fn">sum_tree</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* root_ptr<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!root_ptr<span class="br1">)</span> <span class="kw">return</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> root_ptr-&gt;<span class="fn">data</span><span class="br1">(</span><span class="br1">)</span> + <span class="fn">sum_tree</span><span class="br1">(</span>root_ptr-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span></span>
+<span class="source-line"><span class="guides">                            </span>+ <span class="fn">sum_tree</span><span class="br1">(</span>root_ptr-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　42</p>
+</details>
+</div>
+<div class="problem" id="q2">
+<h3>2. 자식이 하나인 노드 · count_single()</h3>
+<p>자식이 왼쪽이나 오른쪽에 하나만 있는 노드의 수를 구하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 6줄</summary>
+<p>왼쪽이 비었는지와 오른쪽이 비었는지의 결과가 다르면 자식이 하나다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">int</span> <span class="fn">count_single</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p<span class="br1">)</span> <span class="kw">return</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="type">bool</span> one = <span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span> == <span class="type">nullptr</span><span class="br1">)</span> != <span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span> == <span class="type">nullptr</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> one + <span class="fn">count_single</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span> + <span class="fn">count_single</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　1개 · 12</p>
+</details>
+</div>
+<div class="problem" id="q3">
+<h3>3. 좌우 뒤집기 · mirror()</h3>
+<p>모든 노드의 왼쪽 자식과 오른쪽 자식을 서로 바꾸어라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 7줄</summary>
+<p>두 자식의 연결을 바꾼 뒤 양쪽에 같은 작업을 한다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">void</span> <span class="fn">mirror</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p<span class="br1">)</span> <span class="kw">return</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="type">std</span>::<span class="kw">swap</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span>, p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">mirror</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">mirror</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　루트의 왼쪽은 12, 오른쪽은 4가 된다. 10은 12의 오른쪽으로 간다.</p>
+</details>
+</div>
+</section>
+<section data-chapter="2"><h2 id="group-2"><span class="chapter-number">02</span> · 노드 개수 세기</h2>
+<div class="problem" id="q4">
+<h3>4. 전체 노드 · count_nodes()</h3>
+<p>빈 트리는 0으로 보고 모든 노드의 수를 구하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 5줄</summary>
+<p>현재 노드를 한 번 세고 두 서브트리의 개수를 더한다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">int</span> <span class="fn">count_nodes</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p<span class="br1">)</span> <span class="kw">return</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="num">1</span> + <span class="fn">count_nodes</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span> + <span class="fn">count_nodes</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　6개</p>
+</details>
+</div>
+<div class="problem" id="q5">
+<h3>5. 내부 노드 · count_internal()</h3>
+<p>자식이 한 명 이상인 노드의 수를 구하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 5줄</summary>
+<p>빈 곳과 잎에서는 0을 반환한다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">int</span> <span class="fn">count_internal</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p || p-&gt;<span class="fn">is_leaf</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span> <span class="kw">return</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="num">1</span> + <span class="fn">count_internal</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span> + <span class="fn">count_internal</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　3개 · 8, 4, 12</p>
+</details>
+</div>
+<div class="problem" id="q6">
+<h3>6. 자식이 둘인 노드 · count_two()</h3>
+<p>왼쪽과 오른쪽 자식이 모두 있는 노드만 세어라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 6줄</summary>
+<p>두 연결이 모두 있을 때만 현재 노드가 1개로 계산된다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">int</span> <span class="fn">count_two</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p<span class="br1">)</span> <span class="kw">return</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="type">bool</span> two = p-&gt;<span class="fn">left</span><span class="br1">(</span><span class="br1">)</span> &amp;&amp; p-&gt;<span class="fn">right</span><span class="br1">(</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> two + <span class="fn">count_two</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span> + <span class="fn">count_two</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　2개 · 8, 4</p>
+</details>
+</div>
+<div class="problem" id="q7">
+<h3>7. 특정 깊이의 노드 · count_level()</h3>
+<p>루트의 깊이를 0으로 보고 깊이 k에 있는 노드 수를 구하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 6줄</summary>
+<p>한 층 내려갈 때마다 남은 깊이를 1 줄인다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">int</span> <span class="fn">count_level</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p, <span class="type">int</span> k<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p || k &lt; <span class="num">0</span><span class="br1">)</span> <span class="kw">return</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>k == <span class="num">0</span><span class="br1">)</span> <span class="kw">return</span> <span class="num">1</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="fn">count_level</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span>, k - <span class="num">1</span><span class="br1">)</span> + <span class="fn">count_level</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span>, k - <span class="num">1</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　깊이 2에서 3개 · 2, 6, 10</p>
+</details>
+</div>
+<div class="problem" id="q8">
+<h3>8. 특정 값의 개수 · count_value()</h3>
+<p>값이 x인 노드의 수를 중복까지 포함해 구하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 6줄</summary>
+<p>값이 일치해도 나머지 두 가지를 모두 살핀다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">int</span> <span class="fn">count_value</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p, <span class="type">Item</span> x<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p<span class="br1">)</span> <span class="kw">return</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="br1">(</span>p-&gt;<span class="fn">data</span><span class="br2">(</span><span class="br2">)</span> == x<span class="br1">)</span> + <span class="fn">count_value</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span>, x<span class="br1">)</span></span>
+<span class="source-line"><span class="guides">                            </span>+ <span class="fn">count_value</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span>, x<span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　x가 4이면 1개</p>
+</details>
+</div>
+<div class="problem" id="q9">
+<h3>9. 기준보다 큰 값 · count_greater()</h3>
+<p>값이 x보다 큰 노드의 수를 구하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 6줄</summary>
+<p>기준과 같은 값은 제외한다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">int</span> <span class="fn">count_greater</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p, <span class="type">Item</span> x<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p<span class="br1">)</span> <span class="kw">return</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="br1">(</span>p-&gt;<span class="fn">data</span><span class="br2">(</span><span class="br2">)</span> &gt; x<span class="br1">)</span> + <span class="fn">count_greater</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span>, x<span class="br1">)</span></span>
+<span class="source-line"><span class="guides">                           </span>+ <span class="fn">count_greater</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span>, x<span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　x가 6이면 3개 · 8, 12, 10</p>
+</details>
+</div>
+</section>
+<section data-chapter="3"><h2 id="group-3"><span class="chapter-number">03</span> · 값과 경로 찾기</h2>
+<div class="problem" id="q10">
+<h3>10. 값의 존재 여부 · contains()</h3>
+<p>일반 이진 트리에 x가 하나라도 있으면 true를 반환하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 6줄</summary>
+<p>현재 값이나 두 서브트리 중 한 곳에서 찾으면 끝난다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">bool</span> <span class="fn">contains</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p, <span class="type">Item</span> x<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p<span class="br1">)</span> <span class="kw">return</span> <span class="type">false</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> p-&gt;<span class="fn">data</span><span class="br1">(</span><span class="br1">)</span> == x || <span class="fn">contains</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span>, x<span class="br1">)</span></span>
+<span class="source-line"><span class="guides">                          </span>|| <span class="fn">contains</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span>, x<span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　x가 10이면 true, 7이면 false</p>
+</details>
+</div>
+<div class="problem" id="q11">
+<h3>11. BST에서 값 찾기 · bst_find()</h3>
+<p>이진 탐색 트리에서 x가 든 노드의 포인터를 반환하라. 없으면 nullptr를 반환하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 6줄</summary>
+<p>비교 결과에 따라 한쪽만 탐색한다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line">binary_tree_node&lt;<span class="type">Item</span>&gt;* <span class="fn">bst_find</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p, <span class="type">Item</span> x<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p || p-&gt;<span class="fn">data</span><span class="br2">(</span><span class="br2">)</span> == x<span class="br1">)</span> <span class="kw">return</span> p;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>x &lt; p-&gt;<span class="fn">data</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span> <span class="kw">return</span> <span class="fn">bst_find</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span>, x<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="fn">bst_find</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span>, x<span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　10을 찾을 때 8, 12, 10 순서로 확인한다.</p>
+</details>
+</div>
+<div class="problem" id="q12">
+<h3>12. BST의 최솟값 · bst_min()</h3>
+<p>BST에서 가장 작은 값을 가진 노드의 포인터를 구하라. 빈 트리에서는 nullptr를 반환하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 5줄</summary>
+<p>왼쪽 자식이 더 없을 때까지 내려간다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line">binary_tree_node&lt;<span class="type">Item</span>&gt;* <span class="fn">bst_min</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p || !p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span> <span class="kw">return</span> p;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="fn">bst_min</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　값이 2인 노드</p>
+</details>
+</div>
+<div class="problem" id="q13">
+<h3>13. BST의 최댓값 · bst_max()</h3>
+<p>BST에서 가장 큰 값을 가진 노드의 포인터를 구하라. 빈 트리에서는 nullptr를 반환하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 5줄</summary>
+<p>오른쪽 자식이 더 없을 때까지 내려간다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line">binary_tree_node&lt;<span class="type">Item</span>&gt;* <span class="fn">bst_max</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p || !p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span> <span class="kw">return</span> p;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="fn">bst_max</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　값이 12인 노드</p>
+</details>
+</div>
+<div class="problem" id="q14">
+<h3>14. 잎에 저장된 값의 합 · sum_leaves()</h3>
+<p>정수 이진 트리에서 잎의 값만 모두 더하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 6줄</summary>
+<p>잎이면 값을 반환하고 내부 노드에서는 두 결과만 더한다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">Item</span> <span class="fn">sum_leaves</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p<span class="br1">)</span> <span class="kw">return</span> <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>p-&gt;<span class="fn">is_leaf</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span> <span class="kw">return</span> p-&gt;<span class="fn">data</span><span class="br1">(</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="fn">sum_leaves</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span> + <span class="fn">sum_leaves</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　2와 6과 10을 더한 18</p>
+</details>
+</div>
+<div class="problem" id="q15">
+<h3>15. 루트에서 잎까지의 합 · has_sum()</h3>
+<p>정수 트리에서 루트부터 잎까지 값의 합이 s인 경로가 있는지 판별하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 7줄</summary>
+<p>현재 값을 빼며 내려간다. 남은 합이 0이어도 잎에 도착해야 성공이다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">bool</span> <span class="fn">has_sum</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p, <span class="type">Item</span> s<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p<span class="br1">)</span> <span class="kw">return</span> <span class="type">false</span>;</span>
+<span class="source-line"><span class="guides">    </span>s -= p-&gt;<span class="fn">data</span><span class="br1">(</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>p-&gt;<span class="fn">is_leaf</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span> <span class="kw">return</span> s == <span class="num">0</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="fn">has_sum</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span>, s<span class="br1">)</span> || <span class="fn">has_sum</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span>, s<span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　s가 14이면 8, 4, 2를 거쳐 true다. s가 12이면 false다.</p>
+</details>
+</div>
+</section>
+<section data-chapter="4"><h2 id="group-4"><span class="chapter-number">04</span> · 트리 모양 비교</h2>
+<div class="problem" id="q16">
+<h3>16. 두 트리의 모양 비교 · same_shape()</h3>
+<p>저장된 값은 무시하고 두 트리의 좌우 연결 모양이 같은지 판별하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 6줄</summary>
+<p>한쪽이 비었을 때는 다른 쪽도 비어 있어야 한다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">bool</span> <span class="fn">same_shape</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* a, binary_tree_node&lt;<span class="type">Item</span>&gt;* b<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!a || !b<span class="br1">)</span> <span class="kw">return</span> a == b;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> <span class="fn">same_shape</span><span class="br1">(</span>a-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span>, b-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span></span>
+<span class="source-line"><span class="guides">        </span>&amp;&amp; <span class="fn">same_shape</span><span class="br1">(</span>a-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span>, b-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　복사본의 루트 값만 바꾸어 비교하면 true</p>
+</details>
+</div>
+<div class="problem" id="q17">
+<h3>17. 두 트리의 모양과 값 비교 · same_tree()</h3>
+<p>두 트리의 구조와 각 위치의 값이 모두 같은지 판별하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 7줄</summary>
+<p>현재 값과 왼쪽 쌍, 오른쪽 쌍이 모두 같아야 한다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">bool</span> <span class="fn">same_tree</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* a, binary_tree_node&lt;<span class="type">Item</span>&gt;* b<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!a || !b<span class="br1">)</span> <span class="kw">return</span> a == b;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> a-&gt;<span class="fn">data</span><span class="br1">(</span><span class="br1">)</span> == b-&gt;<span class="fn">data</span><span class="br1">(</span><span class="br1">)</span></span>
+<span class="source-line"><span class="guides">        </span>&amp;&amp; <span class="fn">same_tree</span><span class="br1">(</span>a-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span>, b-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span></span>
+<span class="source-line"><span class="guides">        </span>&amp;&amp; <span class="fn">same_tree</span><span class="br1">(</span>a-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span>, b-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　복사본의 루트 값만 바꾸어 비교하면 false</p>
+</details>
+</div>
+<div class="problem" id="q18">
+<h3>18. 서로 거울 모양인 두 트리 · is_mirror()</h3>
+<p>두 트리에서 좌우를 반대로 대응시켰을 때 모양과 값이 모두 같은지 판별하라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 7줄</summary>
+<p>첫 트리의 왼쪽과 둘째 트리의 오른쪽을 짝지어 비교한다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">bool</span> <span class="fn">is_mirror</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* a, binary_tree_node&lt;<span class="type">Item</span>&gt;* b<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!a || !b<span class="br1">)</span> <span class="kw">return</span> a == b;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">return</span> a-&gt;<span class="fn">data</span><span class="br1">(</span><span class="br1">)</span> == b-&gt;<span class="fn">data</span><span class="br1">(</span><span class="br1">)</span></span>
+<span class="source-line"><span class="guides">        </span>&amp;&amp; <span class="fn">is_mirror</span><span class="br1">(</span>a-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span>, b-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span></span>
+<span class="source-line"><span class="guides">        </span>&amp;&amp; <span class="fn">is_mirror</span><span class="br1">(</span>a-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span>, b-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　원본과 좌우를 뒤집은 복사본을 비교하면 true</p>
+</details>
+</div>
+</section>
+<section data-chapter="5"><h2 id="group-5"><span class="chapter-number">05</span> · 값 바꾸기</h2>
+<div class="problem" id="q19">
+<h3>19. 특정 값 모두 바꾸기 · replace_all()</h3>
+<p>일반 이진 트리에서 값이 x인 모든 노드를 y로 바꾸어라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 7줄</summary>
+<p>현재 값이 다르더라도 양쪽 자식은 계속 살핀다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">void</span> <span class="fn">replace_all</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p, <span class="type">Item</span> x, <span class="type">Item</span> y<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p<span class="br1">)</span> <span class="kw">return</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>p-&gt;<span class="fn">data</span><span class="br2">(</span><span class="br2">)</span> == x<span class="br1">)</span> p-&gt;<span class="fn">data</span><span class="br1">(</span><span class="br1">)</span> = y;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">replace_all</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span>, x, y<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">replace_all</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span>, x, y<span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　4를 5로 바꾸면 루트의 왼쪽 값만 5가 된다.</p>
+</details>
+</div>
+<div class="problem" id="q20">
+<h3>20. 잎의 값만 바꾸기 · set_leaves()</h3>
+<p>모든 잎에 x를 저장하고 내부 노드의 값은 그대로 두어라.</p>
+<details><summary style="cursor:pointer; margin-top:.75rem; color:var(--accent-color)">++ 풀이와 C++ 코드 · 7줄</summary>
+<p>자식이 없는 노드에서만 값을 바꾼다.</p>
+<pre class="c-source"><code><span class="source-line"><span class="type">template</span> &lt;<span class="type">class</span> <span class="type">Item</span>&gt;</span>
+<span class="source-line"><span class="type">void</span> <span class="fn">set_leaves</span><span class="br0">(</span>binary_tree_node&lt;<span class="type">Item</span>&gt;* p, <span class="type">Item</span> x<span class="br0">)</span> <span class="br0">{</span></span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>!p<span class="br1">)</span> <span class="kw">return</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="kw">if</span> <span class="br1">(</span>p-&gt;<span class="fn">is_leaf</span><span class="br2">(</span><span class="br2">)</span><span class="br1">)</span> p-&gt;<span class="fn">data</span><span class="br1">(</span><span class="br1">)</span> = x;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">set_leaves</span><span class="br1">(</span>p-&gt;<span class="fn">left</span><span class="br2">(</span><span class="br2">)</span>, x<span class="br1">)</span>;</span>
+<span class="source-line"><span class="guides">    </span><span class="fn">set_leaves</span><span class="br1">(</span>p-&gt;<span class="fn">right</span><span class="br2">(</span><span class="br2">)</span>, x<span class="br1">)</span>;</span>
+<span class="source-line"><span class="br0">}</span></span></code></pre>
+<p><strong>예시 결과</strong>　x가 0이면 2, 6, 10이 모두 0으로 바뀐다.</p>
+</details>
+</div>
+</section>
+</div>
